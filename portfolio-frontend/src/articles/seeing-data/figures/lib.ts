@@ -62,6 +62,12 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 export const viridis = d3.interpolateViridis;
 
+/** Matplotlib's classic jet rainbow, as piecewise-linear RGB ramps. For figures about why it fails. */
+export function jet(t: number) {
+	const c = (x: number) => Math.round(255 * Math.max(0, Math.min(1, x)));
+	return d3.rgb(c(1.5 - Math.abs(4 * t - 3)), c(1.5 - Math.abs(4 * t - 2)), c(1.5 - Math.abs(4 * t - 1))).formatHex();
+}
+
 /** Diverging interpolator over t in [0, 1]: blue, neutral grey at 0.5, red. */
 export function diverging(): (t: number) => string {
 	return d3.piecewise(d3.interpolateLab, [token('div-low'), token('div-mid'), token('div-high')]);

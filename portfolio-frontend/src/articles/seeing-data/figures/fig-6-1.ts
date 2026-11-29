@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import { button, controls, dataTable, gridY, readout, styleAxis, svg, v, type Figure } from './lib';
+import { button, controls, dataTable, gridY, jet, readout, styleAxis, svg, v, type Figure } from './lib';
 
 // CIEDE2000 color difference: about 1 is one just-noticeable step.
 function de2000(c1: string, c2: string) {
@@ -50,9 +50,11 @@ function de2000(c1: string, c2: string) {
 const grey = (c: string) => d3.lab(d3.lab(c).l, 0, 0).formatHex();
 
 const MAPS = [
+	// The maps Cooper et al. (2021) compare, minus MATLAB's parula (not freely licensed).
 	{ id: 'viridis', label: 'Viridis', f: d3.interpolateViridis },
-	{ id: 'by', label: 'Navy to yellow, mixed in RGB', f: d3.interpolateRgb('#000080', '#ffff00') },
-	{ id: 'rg', label: 'Red to green, mixed in RGB', f: d3.interpolateRgb('#d7191c', '#1a9641') },
+	{ id: 'magma', label: 'Magma', f: d3.interpolateMagma },
+	{ id: 'jet', label: 'Jet (rainbow)', f: jet },
+	{ id: 'rdbu', label: 'Blue to red (diverging)', f: (t: number) => d3.interpolateRdBu(1 - t) },
 ];
 
 const STEPS = 16;
@@ -60,8 +62,8 @@ const STEPS = 16;
 const figure: Figure = {
 	title: 'Two tests for a colormap',
 	caption:
-		'Each colormap is cut into 16 equal steps. A good one gets lighter at every step, and every step looks about as different as the next (in the step chart, 1 is roughly one just-noticeable difference). Viridis passes both. The navy-to-yellow blend passes the first and fails the second. The red-to-green blend fails both.',
-	credit: 'Viridis: van der Walt and Smith 2015. Lightness is CIELAB L*; step size is the CIEDE2000 color difference.',
+		'Each colormap is cut into 16 equal steps. A good sequential map gets lighter at every step, and every step looks about as different as the next (in the step chart, 1 is roughly one just-noticeable difference). Viridis and magma pass both. Jet fails both: its lightness climbs to a peak near yellow and falls again, and its biggest steps are more than four times its smallest. Blue to red rises and falls on purpose, because it is a diverging map with its light midpoint at zero.',
+	credit: 'Choice of maps after Cooper et al. 2021; viridis and magma: van der Walt and Smith 2015; jet as defined in matplotlib; blue to red is ColorBrewer RdBu. Lightness is CIELAB L*; step size is the CIEDE2000 color difference.',
 	mount(el) {
 		const row = controls(el);
 		row.setAttribute('role', 'group');
@@ -97,7 +99,7 @@ const figure: Figure = {
 		const gR = chart('Bar chart of how big each of the 16 steps looks.');
 		const x = d3.scaleLinear().domain([0, 1]).range([0, cw]);
 		const yL = d3.scaleLinear().domain([0, 100]).range([ch, 0]);
-		const yR = d3.scaleLinear().domain([0, 16]).range([ch, 0]);
+		const yR = d3.scaleLinear().domain([0, 24]).range([ch, 0]);
 		gridY(gL.append('g'), yL, cw, 5);
 		gridY(gR.append('g'), yR, cw, 4);
 		styleAxis(gL.append('g').call(d3.axisLeft(yL).ticks(5)));
@@ -160,8 +162,8 @@ const figure: Figure = {
 				.join('rect')
 				.attr('x', (d) => x(d.t) + 1.5)
 				.attr('width', bw - 3)
-				.attr('y', (d) => yR(Math.min(16, d.d)))
-				.attr('height', (d) => ch - yR(Math.min(16, d.d)))
+				.attr('y', (d) => yR(Math.min(24, d.d)))
+				.attr('height', (d) => ch - yR(Math.min(24, d.d)))
 				.attr('rx', 1)
 				.style('fill', (d) => d.c)
 				.style('stroke', v('axis'))

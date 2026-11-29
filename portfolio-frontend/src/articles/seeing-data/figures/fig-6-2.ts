@@ -1,11 +1,5 @@
 import * as d3 from 'd3';
-import { controls, dataTable, gridY, isNarrow, readout, styleAxis, svg, toggle, v, type Figure } from './lib';
-
-// Matplotlib's classic jet, as piecewise-linear RGB ramps.
-function jet(t: number) {
-	const c = (x: number) => Math.round(255 * Math.max(0, Math.min(1, x)));
-	return d3.rgb(c(1.5 - Math.abs(4 * t - 3)), c(1.5 - Math.abs(4 * t - 2)), c(1.5 - Math.abs(4 * t - 1))).formatHex();
-}
+import { controls, dataTable, gridY, isNarrow, jet, readout, styleAxis, svg, toggle, v, type Figure } from './lib';
 
 const MAPS = [
 	{ id: 'jet', label: 'Jet (rainbow)', f: jet },
