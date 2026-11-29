@@ -299,6 +299,28 @@
 	color: var(--viz-ink);
 }
 
+/* Outline pulse when a "Figure x.y" link points here (fig-links.ts). Color only,
+   no movement, so it is fine under reduced motion. */
+.viz-fig {
+	scroll-margin-top: 1rem;
+}
+.viz-fig:focus {
+	outline: none;
+}
+.viz-fig.is-flash {
+	animation: viz-flash 1.6s ease-out;
+}
+@keyframes viz-flash {
+	0%,
+	40% {
+		border-color: var(--primary);
+		box-shadow: 0 0 0 3px var(--primary);
+	}
+	100% {
+		box-shadow: 0 0 0 3px transparent;
+	}
+}
+
 .viz-fig svg text {
 	font-family: 'Atkinson', sans-serif;
 }
