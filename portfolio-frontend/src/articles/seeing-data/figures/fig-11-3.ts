@@ -1,30 +1,179 @@
-import { type Figure } from './lib';
+import * as d3 from 'd3';
+import { controls, dataTable, isNarrow, readout, select, svg, type Figure } from './lib';
+import { brushHistogram, CELL, coolingField, fieldView, fitSliders, NX, NY, type Cell, type Range } from './fig-11-2';
 
-// The paper's figures are under the publisher's copyright, so this figure describes them and links to the paper.
+type Op = 'and' | 'or' | 'not';
+type Attr = 'speed' | 'grad';
+
+const OPS: Record<Op, { label: string; test: (a: boolean, b: boolean) => boolean; word: string }> = {
+	and: { label: 'A AND B (both)', test: (a, b) => a && b, word: 'AND' },
+	or: { label: 'A OR B (either)', test: (a, b) => a || b, word: 'OR' },
+	not: { label: 'A NOT B (subtract)', test: (a, b) => a && !b, word: 'NOT' },
+};
+
+const ATTRS: Record<Attr, { label: string; option: string; unit: string; step: number; digits: number; initial: (lo: number, hi: number) => Range }> = {
+	speed: {
+		label: 'Speed',
+		option: 'Speed (measured)',
+		unit: '× inlet',
+		step: 0.1,
+		digits: 2,
+		initial: (lo) => [lo, 0.4],
+	},
+	grad: {
+		label: 'Gradient',
+		option: 'Temperature gradient (derived, level three)',
+		unit: '°C per cell',
+		step: 1,
+		digits: 1,
+		initial: (_, hi) => [5, hi],
+	},
+};
+
 const figure: Figure = {
-	title: 'AVOCLA, a level-four tool',
+	title: 'Combining brushes',
 	caption:
-		'At the deepest level the tool is built around one domain. AVOCLA turns path lines of blood flow into vortex classes that cardiologists can compare between patients.',
-	credit: 'Described, not reproduced. Meuschke, Köhler, Preim, Preim and Lawonn 2016.',
+		'Level two. Hot AND slow leaves the places where coolant sits still behind each bore and heats up. Switch B to the temperature gradient, an attribute derived from the data, for a taste of level three.',
+	credit:
+		'Synthetic data: a made-up 2D stand-in for the engine cooling jacket, not simulation output. Levels after Muigg et al. 2008; brush logic after Doleisch, Gasser and Hauser 2003.',
 	mount(el) {
-		const card = document.createElement('div');
-		card.style.cssText =
-			'border: 1px solid var(--viz-axis); border-left: 4px solid var(--viz-highlight); border-radius: 6px; padding: 12px 14px;';
-		const h = document.createElement('p');
-		h.style.cssText = 'margin: 0; font-weight: 700; font-size: 16px;';
-		h.textContent = 'Semi-automatic Vortex Flow Classification in 4D PC-MRI Data of the Aorta';
-		const by = document.createElement('p');
-		by.style.cssText = 'margin: 2px 0 8px; color: var(--viz-muted); font-size: 13px;';
-		by.textContent = 'Meuschke et al., Computer Graphics Forum 35(3), EuroVis 2016';
-		const what = document.createElement('p');
-		what.style.cssText = 'margin: 0 0 8px;';
-		what.textContent =
-			'AVOCLA clusters the path lines that make up each swirl of blood in the 3D aorta, then labels every cluster step by step: helix or vortex, when in the heartbeat it happens, which section of the vessel it sits in, and whether the flow is minor or pronounced.';
-		const a = document.createElement('a');
-		a.href = 'https://doi.org/10.1111/cgf.12911';
-		a.textContent = 'See it: doi.org/10.1111/cgf.12911';
-		card.append(h, by, what, a);
-		el.append(card);
+		const narrow = isNarrow(el);
+		const W = narrow ? el.clientWidth : 680;
+		const cs = narrow ? (W - 2) / NX : CELL;
+		const cells = coolingField();
+		const ox = (W - NX * cs) / 2;
+		const FH = NY * cs + 26;
+		const HH = 110;
+		// Phones: histogram B goes under A, full width, instead of beside it.
+		const HW = narrow ? W - 44 - 12 : 270;
+		const BX = narrow ? 44 : 44 + HW + 56;
+		const BY = narrow ? FH + 34 + HH + 66 : FH + 34;
+		const H = BY + HH + 42;
+
+		const rowOps = controls(el);
+		const rowA = controls(el);
+		const rowB = controls(el);
+		const root = svg(
+			el,
+			W,
+			H,
+			'A 2D cooling jacket drawn as a grid of cells, with two histograms below: temperature (brush A) and a second attribute (brush B). Cells that match the combined brushes are highlighted.',
+		);
+		const paint = fieldView(root, cells, ox, 22, cs);
+		const out = readout(el);
+
+		let op: Op = 'and';
+		let attr: Attr = 'speed';
+		let ra: Range;
+		let rb: Range;
+		const valB = (c: Cell) => (attr === 'speed' ? c.speed : c.grad);
+		const inA = (c: Cell) => c.temp >= ra[0] && c.temp <= ra[1];
+		const inB = (c: Cell) => valB(c) >= rb[0] && valB(c) <= rb[1];
+
+		const ha = brushHistogram({
+			root,
+			row: rowA,
+			x: 44,
+			y: FH + 34,
+			w: HW,
+			h: HH,
+			label: 'A: Temperature',
+			unit: '°C',
+			values: cells.map((c) => c.temp),
+			step: 2,
+			digits: 0,
+			initial: [112, Math.ceil(d3.max(cells, (c) => c.temp)! / 2) * 2],
+			onChange: (r) => {
+				ra = r;
+				update();
+			},
+		});
+		ra = [112, ha.full[1]];
+		if (narrow) fitSliders(rowA);
+
+		let hb: ReturnType<typeof brushHistogram>;
+		function buildB() {
+			hb?.remove();
+			rowB.replaceChildren();
+			const a = ATTRS[attr];
+			const values = cells.map(valB);
+			const lo = Math.floor(d3.min(values)! / a.step) * a.step;
+			const hi = Math.ceil(d3.max(values)! / a.step) * a.step;
+			rb = a.initial(lo, hi);
+			hb = brushHistogram({
+				root,
+				row: rowB,
+				x: BX,
+				y: BY,
+				w: HW,
+				h: HH,
+				label: `B: ${a.label}`,
+				unit: a.unit,
+				values,
+				step: a.step,
+				digits: a.digits,
+				initial: rb,
+				onChange: (r) => {
+					rb = r;
+					update();
+				},
+			});
+			if (narrow) fitSliders(rowB);
+		}
+
+		function update() {
+			if (!hb) return;
+			const t = OPS[op].test;
+			const res = cells.filter((c) => t(inA(c), inB(c)));
+			paint((c) => t(inA(c), inB(c)));
+			ha.setOverlay(res.map((c) => c.temp));
+			hb.setOverlay(res.map(valB));
+			const nA = cells.filter(inA).length;
+			const nB = cells.filter(inB).length;
+			const a = ATTRS[attr];
+			const fr = (r: Range, d: number) => `${r[0].toFixed(d)}–${r[1].toFixed(d)}`;
+			out.textContent = `A (temperature ${fr(ra, 0)} °C) has ${nA} cells. B (${a.label.toLowerCase()} ${fr(rb, a.digits)} ${a.unit}) has ${nB}. A ${OPS[op].word} B: ${res.length} of ${cells.length} cells.`;
+			dataTable(
+				el,
+				[
+					{ label: 'Selection', value: (d: { k: string; n: number }) => d.k },
+					{ label: 'Cells', value: (d) => d.n, numeric: true },
+				],
+				[
+					{ k: `A: temperature ${fr(ra, 0)} °C`, n: nA },
+					{ k: `B: ${a.label.toLowerCase()} ${fr(rb, a.digits)} ${a.unit}`, n: nB },
+					...(Object.keys(OPS) as Op[]).map((o) => ({
+						k: OPS[o].label,
+						n: cells.filter((c) => OPS[o].test(inA(c), inB(c))).length,
+					})),
+				],
+			);
+		}
+
+		const selOp = select(
+			rowOps,
+			'Combine',
+			(Object.keys(OPS) as Op[]).map((k) => ({ value: k, label: OPS[k].label })),
+			(k) => {
+				op = k;
+				update();
+			},
+			op,
+		);
+		const selB = select(
+			rowOps,
+			'B is',
+			(Object.keys(ATTRS) as Attr[]).map((k) => ({ value: k, label: ATTRS[k].option })),
+			(k) => {
+				attr = k;
+				buildB();
+				update();
+			},
+			attr,
+		);
+		if (narrow) for (const s of [selOp, selB]) s.style.maxWidth = `${W - 70}px`;
+		buildB();
+		update();
 	},
 };
 

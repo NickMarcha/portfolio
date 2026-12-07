@@ -1,12 +1,14 @@
 import * as d3 from 'd3';
 import { controls, dataTable, isNarrow, readout, reducedMotion, svg, toggle, v, type Figure } from './lib';
 
-// Only the two numbers in the text: 21 million believe both claims, and 74% (about
-// 191 million) believe neither. The total and the middle group follow from them.
+// Pape (2021) states: 258 million US adults; 25% agree the election was stolen and
+// Biden is illegitimate; 9% agree force is justified to restore Trump; 8% agree with
+// both (his "21 million"). The other two groups follow from those shares:
+// one of the two = 25 + 9 - 2 x 8 = 18%, neither = 100 - (25 + 9 - 8) = 74%.
+const TOTAL = 258;
 const BOTH = 21;
-const NEITHER = 191;
-const TOTAL = Math.round(NEITHER / 0.74);
-const ONE = TOTAL - NEITHER - BOTH;
+const ONE = Math.round(TOTAL * 0.18);
+const NEITHER = TOTAL - BOTH - ONE;
 
 const PARTS = [
 	{ key: 'both', short: 'Both', label: 'Believe both', value: BOTH, color: v('highlight') },
@@ -20,7 +22,7 @@ const figure: Figure = {
 	caption:
 		'The headline number on its own fills the frame. Put it back into everyone the poll speaks for and it is about one person in twelve, next to the 74% who believe neither claim.',
 	credit:
-		'Poll numbers from Pape 2021: 21 million believe both, 74% (about 191 million) believe neither. The total (about 258 million) and the middle group are worked out from those two.',
+		'Poll numbers from Pape 2021: of 258 million US adults, 25% agree the election was stolen, 9% agree force is justified to restore Trump, and 8% (21 million) agree with both. The margin of error is 4 points, so the 21 million could be anywhere from 10 to 31 million. The “one of the two” and “neither” groups are worked out from those shares.',
 	mount(el) {
 		// Phone layout: the title wraps onto two lines and the 'Neither' label gets its own
 		// line under the bar, so it can't run into 'One of the two'.
@@ -89,7 +91,7 @@ const figure: Figure = {
 				.attr('y', (d) => (d.key === 'both' && whole ? by - 8 : narrow && d.key === 'neither' ? by + bh + 42 : by + bh + 20))
 				.text((d) =>
 					whole
-						? `${d.short}: ${d.key === 'one' ? '≈' : ''}${d.value}M (${Math.round((d.value / TOTAL) * 100)}%)`
+						? `${d.short}: ${d.key === 'both' ? '' : '≈'}${d.value}M (${Math.round((d.value / TOTAL) * 100)}%)`
 						: `${d.label}: ${d.value} million`,
 				);
 			root.attr(
@@ -112,7 +114,7 @@ const figure: Figure = {
 				{ label: 'Group', value: (d: Part) => d.label },
 				{ label: 'Millions', value: (d) => d.value, numeric: true },
 				{ label: 'Share', value: (d) => `${Math.round((d.value / TOTAL) * 100)}%`, numeric: true },
-				{ label: 'Source', value: (d) => (d.key === 'one' ? 'Worked out: total minus the other two' : 'Stated in the text') },
+				{ label: 'Source', value: (d) => (d.key === 'both' ? 'Stated by Pape' : d.key === 'one' ? 'Worked out: 25% + 9% − 2 × 8%' : 'Worked out: 100% − (25% + 9% − 8%)') },
 			],
 			PARTS,
 		);

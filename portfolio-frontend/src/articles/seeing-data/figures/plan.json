@@ -337,13 +337,21 @@
 	},
 	"11.1": {
 		"heading": "Four nested loops",
+		"what": "Diagram of the nested loops L1 to L4",
+		"status": "OWN",
+		"interactive": "Pick a level",
+		"data": "None",
+		"credit": "After Hauser and colleagues"
+	},
+	"11.2": {
+		"heading": "Four nested loops",
 		"what": "A stand-in for the engine example: a 2D synthetic temperature and velocity field, a histogram for each, and linked brushing with an AND mode. Level 3: a \"derive gradient\" button that adds a new histogram",
 		"status": "OWN",
 		"interactive": "Yes, the showpiece",
 		"data": "Synthetic field",
 		"credit": "Levels after Muigg et al. 2008. Don't use the original engine images"
 	},
-	"11.2": {
+	"11.3": {
 		"heading": "Four nested loops",
 		"what": "Diagram of the nested loops L1 to L4",
 		"status": "OWN",
@@ -351,7 +359,7 @@
 		"data": "None",
 		"credit": "After Hauser and colleagues"
 	},
-	"11.3": {
+	"11.4": {
 		"heading": "Four nested loops",
 		"what": "AVOCLA figures",
 		"status": "LINK",
