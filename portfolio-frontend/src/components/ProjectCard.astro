@@ -7,6 +7,8 @@ interface Props {
 	title: string;
 	description: string;
 	image: string;
+	/** ThumbHash of the image, decoded into a blurred preview shown while it loads. */
+	placeholder?: string;
 	href: string;
 	slug?: string;
 	pixelArt?: boolean;
@@ -15,14 +17,20 @@ interface Props {
 	lang?: Locale;
 }
 
-const { title, description, image, href, slug, pixelArt = false, useIcon = false, tags = [], lang = 'en' } = Astro.props;
+const { title, description, image, placeholder, href, slug, pixelArt = false, useIcon = false, tags = [], lang = 'en' } = Astro.props;
 ---
 
 <a href={href} class="project-card" data-project-slug={slug}>
 	{useIcon ? (
 		<div class="card-icon" aria-hidden="true" set:html={AcademicCapIcon} />
 	) : (
-		<img src={image} alt={title} loading="lazy" class:list={[{ 'pixel-art': pixelArt }]} />
+		<img
+			src={image}
+			alt={title}
+			loading="lazy"
+			class:list={[{ 'pixel-art': pixelArt }]}
+			data-thumbhash={placeholder}
+		/>
 	)}
 	<div class="card-content">
 		<h2>{title}</h2>
@@ -30,6 +38,18 @@ const { title, description, image, href, slug, pixelArt = false, useIcon = false
 		{tags.length > 0 && <TagList tags={tags} lang={lang} client:load />}
 	</div>
 </a>
+
+<script>
+	import { thumbHashToDataURL } from 'thumbhash';
+
+	// Paint each card's blurred preview behind its image until the image has loaded.
+	for (const img of document.querySelectorAll<HTMLImageElement>('.project-card img[data-thumbhash]')) {
+		if (img.complete && img.naturalWidth) continue;
+		const bytes = Uint8Array.from(atob(img.dataset.thumbhash!), (c) => c.charCodeAt(0));
+		img.style.backgroundImage = `url(${thumbHashToDataURL(bytes)})`;
+		img.addEventListener('load', () => (img.style.backgroundImage = ''), { once: true });
+	}
+</script>
 
 <style>
 	.project-card {
@@ -47,6 +67,8 @@ const { title, description, image, href, slug, pixelArt = false, useIcon = false
 		box-shadow: var(--shadow-hover);
 	}
 	.project-card img {
+		background-size: cover;
+		background-position: center;
 		width: 100%;
 		height: 180px;
 		object-fit: cover;

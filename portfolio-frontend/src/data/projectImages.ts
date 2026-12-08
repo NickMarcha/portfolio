@@ -10,14 +10,10 @@ import UgyJk8U from "../assets/images/UgyJk8U.png";
 import Wxuam7W from "../assets/images/Wxuam7W.png";
 import ninegFfLAO from "../assets/images/9gFfLAO.png";
 import dovreKamikaze from "../assets/images/dovre-kamikaze.png";
-import thumbInkypen from "../assets/images/thumbs/inkypen.webp";
-import thumbKriskogram from "../assets/images/thumbs/Kriskogram.webp";
-import thumbOslo from "../assets/images/thumbs/OsloOnTwoWheels.webp";
-import thumbXvYLPXT from "../assets/images/thumbs/xvYLPXT.webp";
-import thumbUgyJk8U from "../assets/images/thumbs/UgyJk8U.webp";
-import thumbWxuam7W from "../assets/images/thumbs/Wxuam7W.webp";
-import thumb9gFfLAO from "../assets/images/thumbs/9gFfLAO.webp";
-import thumbRaffle from "../assets/images/thumbs/raffle-dashboard.webp";
+import cardThumbHashes from "./cardThumbHashes.json";
+
+// Made by scripts/make-card-thumbs.mjs, named by project slug.
+const thumbFiles = import.meta.glob<{ default: ImageMetadata }>("../assets/images/thumbs/*.webp", { eager: true });
 
 const projectCardAssets: Record<string, ImageMetadata> = {
 	bio: iconMe,
@@ -47,24 +43,18 @@ export function getProjectCardImage(project: IProjectData): string {
 }
 
 /**
- * Card-sized thumbnails for the project grid: 720px-wide WebP copies of the card images
- * (cards are 180px tall and at most about 400px wide). The site uses Astro's passthrough
- * image service, so these are made ahead of time; regenerate one when its source changes.
- * The pixel-art bio icon has no thumbnail so it stays crisp.
+ * Card-sized thumbnail for the project grid: a 720px-wide WebP made ahead of time by
+ * `npm run make-card-thumbs` (the site's passthrough image service can't resize).
+ * Falls back to the full image when a card has no thumbnail, such as the pixel-art bio
+ * icon, which should stay crisp.
  */
-const projectCardThumbs: Record<string, ImageMetadata> = {
-	inkypen: thumbInkypen,
-	kriskogram: thumbKriskogram,
-	"oslo-on-two-wheels": thumbOslo,
-	"bachelors-project": thumbXvYLPXT,
-	games: thumbUgyJk8U,
-	badlands: thumbWxuam7W,
-	"school-assignments": thumb9gFfLAO,
-	"raffle-dashboard": thumbRaffle,
-};
-
 export function getProjectCardThumb(project: IProjectData): string {
-	return projectCardThumbs[project.slug]?.src ?? getProjectCardImage(project);
+	return thumbFiles[`../assets/images/thumbs/${project.slug}.webp`]?.default.src ?? getProjectCardImage(project);
+}
+
+/** ThumbHash (base64) of the card image; ProjectCard decodes it into a blurred preview. */
+export function getProjectCardPlaceholder(project: IProjectData): string | undefined {
+	return (cardThumbHashes as Record<string, string>)[project.slug];
 }
 
 export function resolveCarouselItemSrc(src: string): string {

@@ -9,7 +9,7 @@ import { GlobalSearch, SearchCommandTrigger } from '../../components/SearchComma
 import ProjectCard from '../../components/ProjectCard.astro';
 import { projectData } from '../../data/projectData';
 import { getProjectContent, t, withLang } from '../../i18n';
-import { getProjectCardThumb } from '../../data/projectImages';
+import { getProjectCardPlaceholder, getProjectCardThumb } from '../../data/projectImages';
 import WatermarkBackground from '../../components/WatermarkBackground.astro';
 
 const lang = 'es';
@@ -42,6 +42,7 @@ const siteDescription = t('siteDescription', lang);
 							title={content?.shortTitle ?? project.slug}
 							description={content?.shortDescription ?? ''}
 							image={getProjectCardThumb(project)}
+							placeholder={getProjectCardPlaceholder(project)}
 							href={withLang(`/projects/${project.slug}`, lang)}
 							slug={project.slug}
 							pixelArt={project.slug === 'bio'}
