@@ -192,7 +192,8 @@ hr {
 	.github-button,
 	.theme-toggle,
 	.toc-button {
-		transition: opacity 0.2s;
+		/* visibility flips at the end of the fade-out and at the start of the fade-in */
+		transition: opacity 0.2s, visibility 0.2s;
 	}
 	body[data-side-buttons-hidden] .toc-button,
 	body[data-side-buttons-hidden] .share-button,
@@ -200,6 +201,7 @@ hr {
 	body[data-side-buttons-hidden] .github-button,
 	body[data-side-buttons-hidden] .theme-toggle {
 		opacity: 0;
+		visibility: hidden; /* out of the tab order and the accessibility tree while hidden */
 		pointer-events: none;
 	}
 	/* First tap after unhide passes through to content underneath */
