@@ -9,18 +9,28 @@ import plan from './figures/plan.json';
 type PlanEntry = { heading: string; what: string; status: string; interactive: string; data: string; credit: string };
 
 const modules = import.meta.glob<{ default: Figure }>('./figures/fig-*.ts');
+
+// Translated pages (html lang nb or es) show translated titles, captions and credits.
+// The figures' own labels and buttons stay in English.
+type CaptionText = { title?: string; caption?: string; credit?: string };
+const lang = document.documentElement.lang.slice(0, 2);
+const captionFiles = import.meta.glob<{ default: Record<string, CaptionText> }>('./i18n/captions.*.json');
+const captionsReady: Promise<Record<string, CaptionText>> =
+	captionFiles[`./i18n/captions.${lang === 'nb' ? 'no' : lang}.json`]?.().then((m) => m.default) ?? Promise.resolve({});
+const FIGURE_WORD: Record<string, string> = { en: 'Figure', nb: 'Figur', es: 'Figura' };
 const modulePath = (id: string) => `./figures/fig-${id.replace('.', '-')}.ts`;
 
-function caption(fig: HTMLElement, id: string, f: Figure) {
+function caption(fig: HTMLElement, id: string, f: Figure, tr: CaptionText = {}) {
 	const cap = document.createElement('figcaption');
 	const num = document.createElement('span');
 	num.className = 'fig-num';
-	num.textContent = `Figure ${id}. ${f.title}. `;
-	cap.append(num, f.caption);
-	if (f.credit) {
+	num.textContent = `${FIGURE_WORD[lang] ?? 'Figure'} ${id}. ${tr.title ?? f.title}. `;
+	cap.append(num, tr.caption ?? f.caption);
+	const credit = tr.credit ?? f.credit;
+	if (credit) {
 		const c = document.createElement('span');
 		c.className = 'fig-credit';
-		c.textContent = f.credit;
+		c.textContent = credit;
 		cap.append(c);
 	}
 	fig.append(cap);
@@ -55,11 +65,11 @@ async function load(fig: HTMLElement) {
 	const loader = modules[modulePath(id)];
 	if (!loader) return placeholder(fig, id);
 	try {
-		const f = (await loader()).default;
+		const [f, captions] = await Promise.all([loader().then((m) => m.default), captionsReady]);
 		const body = document.createElement('div');
 		body.className = 'viz-body';
 		fig.append(body);
-		caption(fig, id, f);
+		caption(fig, id, f, captions[id]);
 		fig.id = `fig-${id.replace('.', '-')}`;
 		let cleanup = f.mount(body);
 		// Figures pick a phone or desktop layout at mount (isNarrow in lib.ts). When the

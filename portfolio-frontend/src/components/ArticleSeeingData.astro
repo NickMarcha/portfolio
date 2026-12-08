@@ -1,0 +1,210 @@
+---
+// The "Seeing data" article, in English or one of its AI translations. Pages under
+// /articles, /no/articles and /es/articles render this with their language.
+import BaseHead from './BaseHead.astro';
+import Footer from './Footer.astro';
+import GitHubButton from './GitHubButton.astro';
+import ShareButton from './ShareButton.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import type { Locale } from '../i18n';
+import articleEn from '../articles/seeing-data/article.html?raw';
+import articleNo from '../articles/seeing-data/i18n/no.article.html?raw';
+import articleEs from '../articles/seeing-data/i18n/es.article.html?raw';
+import '../articles/seeing-data/seeing-data.css';
+
+interface Props {
+	lang: Locale;
+}
+const { lang } = Astro.props;
+
+const TEXT = {
+	en: {
+		html: articleEn,
+		title: 'Seeing data: a long, plain-language guide to visualization',
+		description:
+			'What visualization is and how it works, from bar charts and color scales to volume rendering and flow, based on my visualization course work at the University of Bergen.',
+		home: '/',
+		back: '← Nick Marcha · Projects',
+		contents: 'Contents',
+		reading: 'Contents, now reading',
+		close: 'Close contents',
+		sections: 'Sections',
+		note: '',
+	},
+	no: {
+		html: articleNo,
+		title: 'Å se data: en lang og lettfattelig guide til visualisering',
+		description:
+			'Hva visualisering er og hvordan det fungerer, fra stolpediagrammer og fargeskalaer til volumvisualisering og strømning, basert på kursarbeidet mitt i visualisering ved Universitetet i Bergen.',
+		home: '/no/',
+		back: '← Nick Marcha · Prosjekter',
+		contents: 'Innhold',
+		reading: 'Innhold, leser nå',
+		close: 'Lukk innholdsfortegnelsen',
+		sections: 'Seksjoner',
+		note: 'Denne artikkelen er oversatt fra engelsk med KI. Jeg snakker selv både norsk og spansk flytende. Figurene og knappene i dem er på engelsk.',
+	},
+	es: {
+		html: articleEs,
+		title: 'Ver los datos: una guía larga y sencilla sobre visualización',
+		description:
+			'Qué es la visualización y cómo funciona, desde los gráficos de barras y las escalas de color hasta el renderizado de volumen y el flujo, basado en mi trabajo de curso en visualización en la Universidad de Bergen.',
+		home: '/es/',
+		back: '← Nick Marcha · Proyectos',
+		contents: 'Contenido',
+		reading: 'Contenido, leyendo ahora',
+		close: 'Cerrar el contenido',
+		sections: 'Secciones',
+		note: 'Este artículo fue traducido del inglés con IA. Hablo noruego y español con fluidez. Las figuras y sus botones están en inglés.',
+	},
+}[lang];
+const ORIGINAL_LINK = { en: '', no: 'Les originalen på engelsk', es: 'Lee el original en inglés' }[lang];
+
+// Wide tables scroll sideways on small screens instead of overflowing the page.
+const body = TEXT.html.replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, '</table></div>');
+
+const sections = [...TEXT.html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]
+	.map(([, id, text]) => ({ id, text: text.replace(/<[^>]+>/g, '') }))
+	.filter((s) => !['how-to-read-this', 'contents'].includes(s.id));
+
+const site = 'https://portfolio.nickmarcha.com';
+const alternates = [
+	{ hreflang: 'en', href: `${site}/articles/seeing-data/` },
+	{ hreflang: 'nb', href: `${site}/no/articles/seeing-data/` },
+	{ hreflang: 'es', href: `${site}/es/articles/seeing-data/` },
+	{ hreflang: 'x-default', href: `${site}/articles/seeing-data/` },
+];
+---
+
+<!doctype html>
+<html lang={lang === 'no' ? 'nb' : lang}>
+	<head>
+		<BaseHead title={TEXT.title} description={TEXT.description} image={{ src: '/articles/seeing-data/og.png' }} lang={lang} />
+		{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+	</head>
+	<body>
+		<div class="article-shell">
+			<nav class="article-toc" aria-label={TEXT.sections}>
+				<p class="toc-title">{TEXT.contents}</p>
+				<ol>
+					{sections.map((s) => (
+						<li>
+							<a href={`#${s.id}`}>{s.text}</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+			<main class="article">
+				<header class="article-header">
+					<a class="back-link" href={TEXT.home}>{TEXT.back}</a>
+					<h1>{TEXT.title}</h1>
+					{lang === 'en' && (
+						<p class="other-languages">
+							<a href="/no/articles/seeing-data/" hreflang="nb" lang="nb">Les på norsk</a> ·{' '}
+							<a href="/es/articles/seeing-data/" hreflang="es" lang="es">Leer en español</a>
+						</p>
+					)}
+					{TEXT.note && (
+						<aside class="translation-note">
+							<p>
+								{TEXT.note} <a href="/articles/seeing-data/" hreflang="en" lang="en">{ORIGINAL_LINK}</a>.
+							</p>
+						</aside>
+					)}
+				</header>
+				<article set:html={body} />
+			</main>
+		</div>
+		<!-- Contents on narrower screens, where the sidebar is hidden. -->
+		<button
+			type="button"
+			class="toc-button"
+			aria-haspopup="dialog"
+			aria-controls="toc-sheet"
+			data-label={TEXT.contents}
+			data-reading={TEXT.reading}
+		>
+			<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h8" /></svg>
+			<span class="toc-button-label">{TEXT.contents}</span>
+		</button>
+		<dialog id="toc-sheet" class="toc-sheet" aria-label={TEXT.sections}>
+			<div class="toc-sheet-head">
+				<p class="toc-title">{TEXT.contents}</p>
+				<button type="button" class="toc-sheet-close" aria-label={TEXT.close}>×</button>
+			</div>
+			<ol>
+				{sections.map((s) => (
+					<li>
+						<a href={`#${s.id}`}>{s.text}</a>
+					</li>
+				))}
+			</ol>
+		</dialog>
+		<Footer />
+		<ShareButton pathname={Astro.url.pathname} lang={lang} />
+		<GitHubButton lang={lang} />
+		<ThemeToggle lang={lang} />
+
+		<script>
+			import '../articles/seeing-data/load-figures';
+			import '../articles/seeing-data/citations';
+			import '../articles/seeing-data/fig-links';
+			import { scrollToSettled } from '../articles/seeing-data/scroll-settle';
+
+			// Highlight the section being read in the sidebar and the phone contents sheet.
+			const links = new Map(
+				[...document.querySelectorAll<HTMLAnchorElement>('.article-toc a')].map((a) => [
+					a.hash.slice(1),
+					a,
+				]),
+			);
+			const sheet = document.getElementById('toc-sheet') as HTMLDialogElement;
+			const sheetLinks = new Map(
+				[...sheet.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.hash.slice(1), a]),
+			);
+			const tocButton = document.querySelector<HTMLButtonElement>('.toc-button')!;
+			const tocLabel = tocButton.querySelector('.toc-button-label')!;
+			const labelDefault = tocButton.dataset.label ?? 'Contents';
+			const labelReading = tocButton.dataset.reading ?? 'Contents, now reading';
+			const headings = [...links.keys()]
+				.map((id) => document.getElementById(id))
+				.filter((h): h is HTMLElement => h !== null);
+			const mark = () => {
+				let current = headings[0];
+				for (const h of headings) if (h.getBoundingClientRect().top < 120) current = h;
+				for (const a of [...links.values(), ...sheetLinks.values()]) a.removeAttribute('aria-current');
+				links.get(current?.id ?? '')?.setAttribute('aria-current', 'true');
+				sheetLinks.get(current?.id ?? '')?.setAttribute('aria-current', 'true');
+				// Above the first section (the intro), the button just says Contents.
+				const reading = current && current.getBoundingClientRect().top < 120 ? links.get(current.id)?.textContent : null;
+				tocLabel.textContent = reading ?? labelDefault;
+				tocButton.setAttribute('aria-label', reading ? `${labelReading} ${reading}` : labelDefault);
+			};
+
+			tocButton.addEventListener('click', () => {
+				sheet.showModal();
+				sheet.querySelector<HTMLElement>('a[aria-current="true"]')?.scrollIntoView({ block: 'center' });
+			});
+			sheet.querySelector('.toc-sheet-close')!.addEventListener('click', () => sheet.close());
+			// A tap on the backdrop (the dialog element itself, outside its content) closes it.
+			sheet.addEventListener('click', (e) => {
+				if (e.target === sheet) sheet.close();
+			});
+			for (const a of sheetLinks.values()) {
+				a.addEventListener('click', (e) => {
+					e.preventDefault();
+					sheet.close();
+					history.pushState(null, '', a.hash);
+					const h = document.getElementById(a.hash.slice(1));
+					if (h)
+						scrollToSettled(h, {
+							block: 'start',
+							placed: () => Math.abs(h.getBoundingClientRect().top) < 40,
+						});
+				});
+			}
+			addEventListener('scroll', mark, { passive: true });
+			mark();
+		</script>
+	</body>
+</html>

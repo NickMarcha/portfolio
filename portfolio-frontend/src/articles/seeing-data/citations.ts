@@ -1,3 +1,10 @@
+
+// Popup text in the page's language (the article is also published in Norwegian and Spanish).
+const T = {
+	en: { open: 'Open the source', scholar: 'Search for it on Google Scholar', all: 'All sources' },
+	nb: { open: 'Åpne kilden', scholar: 'Søk etter den i Google Scholar', all: 'Alle kilder' },
+	es: { open: 'Abrir la fuente', scholar: 'Buscarla en Google Scholar', all: 'Todas las fuentes' },
+}[document.documentElement.lang.slice(0, 2) as 'en' | 'nb' | 'es'] ?? { open: 'Open the source', scholar: 'Search for it on Google Scholar', all: 'All sources' };
 // Inline citations ([Munzner 2014]) link to their entry in the source list. This
 // shows that entry in a popover next to the citation instead, so readers don't have
 // to scroll to the bottom. Click, tap or Enter opens it; on devices with a mouse,
@@ -43,12 +50,12 @@ function open(a: HTMLAnchorElement, byHover: boolean) {
 	actions.className = 'cite-pop-actions';
 	const src = document.createElement('a');
 	src.href = link?.href ?? scholarLink(li);
-	src.textContent = link ? `Open the source (${link.textContent})` : 'Search for it on Google Scholar';
+	src.textContent = link ? `${T.open} (${link.textContent})` : T.scholar;
 	src.target = '_blank';
 	src.rel = 'noopener';
 	const all = document.createElement('a');
 	all.href = a.hash;
-	all.textContent = 'All sources';
+	all.textContent = T.all;
 	all.addEventListener('click', () => pop.hidePopover());
 	actions.append(src, all);
 	pop.append(text, actions);

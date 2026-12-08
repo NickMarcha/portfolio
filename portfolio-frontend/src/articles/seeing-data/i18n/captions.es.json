@@ -1,0 +1,346 @@
+{
+	"1.1": {
+		"title": "Contar leyendo, y luego viendo",
+		"caption": "Las mismas 42 letras, sin formato y con cada V en rojo y negrita. Las letras no cambian.",
+		"credit": "Idea de la demostración basada en Munzner 2014."
+	},
+	"1.2": {
+		"title": "El cuarteto de Anscombe",
+		"caption": "Cuatro conjuntos de datos de once puntos cada uno. Los números bajo los gráficos se calculan a partir de los datos: las mismas medias, correlación y recta de regresión, y varianzas que difieren como mucho en 0,01. Solo cambian las imágenes.",
+		"credit": "Datos: Anscombe 1973."
+	},
+	"1.3": {
+		"title": "The Datasaurus Dozen",
+		"caption": "Trece conjuntos de datos de 142 puntos cada uno. Las estadísticas de resumen de abajo se calculan a partir de los puntos mostrados y, truncadas a dos decimales como en el artículo original, nunca cambian.",
+		"credit": "Datos: Alberto Cairo; Matejka y Fitzmaurice 2017, vía el paquete de R datasauRus (licencia MIT)."
+	},
+	"1.4": {
+		"title": "El mapa del cólera de John Snow",
+		"caption": "Cada muerte es una pequeña barra negra, apilada en la casa donde ocurrió. Las pilas se agolpan alrededor de la bomba de agua de Broad Street y se van espaciando a medida que uno se aleja de ella. Haz zoom para ver la bomba.",
+		"credit": "John Snow, 1854, de On the Mode of Communication of Cholera (2.ª ed., 1855). Dominio público, vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg"
+	},
+	"2.1": {
+		"title": "La cadena de visualización",
+		"caption": "Cada paso convierte un producto de datos en el siguiente. El conocimiento del dominio y la tarea abarcan toda la cadena, y las decisiones tomadas al principio, en el análisis y el filtrado, ya dan forma a la imagen. Las notas grises siguen mi mapa de horas de sol, descrito más abajo.",
+		"credit": "Basado en las diapositivas del curso INF252."
+	},
+	"2.2": {
+		"title": "Horas de sol por país, de dos maneras",
+		"caption": "Horas de sol al año, con cada país coloreado según la última ciudad de la hoja de cálculo o según el promedio de sus ciudades. La franja de abajo muestra las 54 ciudades de EE. UU.",
+		"credit": "Datos: Wikipedia, List of cities by sunshine duration, vía Prasert Kanawattanachai en Kaggle (CC BY-SA 4.0). Mapa: Natural Earth vía world-atlas (dominio público). Ejercicio propio, redibujado."
+	},
+	"2.3": {
+		"title": "Una tabla, tres gráficos",
+		"caption": "La misma tabla de Palmer Penguins dibujada de tres maneras. Cada gráfico es una elección de marca (punto, línea, área) y de los canales que llevan las columnas.",
+		"credit": "Datos: Palmer Penguins, Horst, Hill y Gorman 2020 (CC0)."
+	},
+	"2.4": {
+		"title": "Cinco números, cinco canales",
+		"caption": "Los mismos cinco valores dibujados con posición, longitud, ángulo, área y color, en el orden de la clasificación de Cleveland y McGill. Juzgar cuántas veces mayor es E que A suele volverse más difícil a medida que bajas por la lista.",
+		"credit": "Basado en Cleveland y McGill 1984. Valores inventados."
+	},
+	"2.5": {
+		"title": "El mapa de Minard de la campaña de Napoleón en Rusia",
+		"caption": "La banda color canela es el ejército camino de Moscú; la banda negra, su retirada. La línea de temperatura de la parte inferior desciende a medida que la banda se estrecha.",
+		"credit": "Charles Joseph Minard, 1869. Dominio público, vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Minard.png"
+	},
+	"2.6": {
+		"title": "Cambia el signo, intercambia los colores",
+		"caption": "Un paisaje inventado, por encima y por debajo del nivel del mar, en una escala de colores divergente: rojo sobre el nivel del mar, azul por debajo, gris en la costa. Invierte el signo de los datos y la tierra se vuelve mar. Los colores se intercambian y la línea de costa se queda donde está, así que la imagen cambia exactamente tanto como cambiaron los datos.",
+		"credit": "Basado en Kindlmann y Scheidegger 2014. Datos sintéticos."
+	},
+	"3.1": {
+		"title": "Encuentra el cuadrado rojo",
+		"caption": "Solo con color, el cuadrado rojo salta a la vista y el tiempo apenas cambia con el número de elementos. Con color y forma, se esconde entre círculos rojos y cuadrados azules, y tienes que buscarlo.",
+		"credit": "Basado en los experimentos de búsqueda visual de Treisman, vía Munzner 2014."
+	},
+	"3.2": {
+		"title": "Cinco maneras en que agrupamos lo que vemos",
+		"caption": "Cada panel usa un principio de la Gestalt y nada más. Nadie tiene que decirte dónde están los grupos."
+	},
+	"3.3": {
+		"title": "Encuentra la segunda porción más grande",
+		"caption": "Cinco proporciones entre el 17 % y el 23 %. En el gráfico circular tienes que comparar ángulos y áreas, y el orden es una conjetura. Las barras ordenadas sobre una línea base común hacen evidente el orden.",
+		"credit": "Valores inventados. Basado en Skau y Kosara 2016."
+	},
+	"4.1": {
+		"title": "Una guía de campo en miniaturas",
+		"caption": "Un pequeño ejemplo de cada gráfico de la guía de campo de abajo. Cada uno es una elección de marca y canales para una forma concreta de datos: cuántas claves, cuántos valores y si están ordenados.",
+		"credit": "Clasificación basada en Munzner 2014. Datos de Palmer Penguins de Horst, Hill y Gorman (CC0). Temperatura: NASA GISTEMP v4 (dominio público). Los datos del streamgraph son sintéticos."
+	},
+	"4.2": {
+		"title": "Una línea entre categorías inventa una tendencia",
+		"caption": "Los mismos cinco números dos veces. La línea sugiere que puedes leer valores entre las manzanas y las naranjas, y que algo sube y baja por el camino. Las barras dicen que son cosas separadas.",
+		"credit": "Datos inventados."
+	},
+	"4.3": {
+		"title": "Cinco hojas de diseño",
+		"caption": "Nuestras hojas para Oslo on Two Wheels: una lluvia de ideas, tres diseños distintos, uno de cada uno de nosotros tres, y el diseño final en que se convirtieron.",
+		"credit": "Hojas de Nick, Truls y Emil. Método: Roberts et al. 2016. Selecciona una imagen para abrirla a tamaño completo."
+	},
+	"5.1": {
+		"title": "Mover la línea base",
+		"caption": "Los mismos dos números, 6 millones de inscripciones frente a un objetivo de 7 millones. Cuanto más arriba empieza el eje, más grande parece la diferencia. El factor de mentira compara la diferencia que muestran las barras con la real.",
+		"credit": "Ejemplo de Franconeri et al. 2021. Factor de mentira según Tufte 1983."
+	},
+	"5.2": {
+		"title": "Honesto con el cero, deshonesto con el cambio",
+		"caption": "El mismo registro de la NASA de la temperatura global, de 1880 a 2025. Dibujado desde 0 °F, un calentamiento de más de 2 °F es una línea plana. Como anomalías respecto al promedio de 1951–1980, con la banda de incertidumbre del 95 %, se ven tanto el cambio como lo seguros que estamos de él.",
+		"credit": "Datos: NASA GISS Surface Temperature Analysis (GISTEMP v4), medias globales anuales e incertidumbre total del 95 % (Lenssen et al. 2019), dominio público. Los valores absolutos asumen la estimación de GISS de unos 14 °C (57,2 °F) para 1951–1980. Idea basada en el ensayo de Correll «An inconvenient graph»."
+	},
+	"5.3": {
+		"title": "Cada número bien, cada porción del tamaño equivocado",
+		"caption": "El gráfico de CPOST sobre quién tiene opiniones insurreccionistas, redibujado. El semicírculo está cortado con líneas verticales rectas, así que la porción del 8 % cubre un tercio de la figura y la del 74 %, menos de la mitad. Con el tamaño ajustado a los datos, el 8 % es una astilla en el borde.",
+		"credit": "Basado en Chicago Project on Security and Threats (CPOST) 2021, diapositiva 16; áreas de las porciones medidas en la diapositiva. Encuesta: CPOST/NORC, junio de 2021, 255 millones de adultos de EE. UU. (Pape 2021)."
+	},
+	"5.4": {
+		"title": "Un conjunto de datos, un gráfico honesto y uno engañoso",
+		"caption": "Ambas versiones usan los mismos trece números y solo difieren en decisiones de diseño.",
+		"credit": "Nick Marcha, ejercicio de programación 2 de INF252. Promedios por género calculados a partir del «IMDB Movies Dataset» de las 1000 mejores películas en Kaggle (Harshit Shankhdhar); aquí solo se muestran los agregados, no el conjunto de datos subyacente."
+	},
+	"6.1": {
+		"title": "Mapas de colores lado a lado",
+		"caption": "Cada fila es un mapa de colores. La franja es la imagen de prueba de Kovesi: una onda fina sobre el mapa de colores que se desvanece hacia abajo. En un mapa uniforme, la onda se ve igual de bien de un extremo a otro; donde se desvanece, el mapa tiene una zona plana. El gráfico del medio es la luminosidad a lo largo del mapa; el de la derecha, lo grande que parece cada uno de 16 pasos iguales (1 es aproximadamente una diferencia apenas perceptible). Viridis y magma suben de forma constante con pasos parejos. La luminosidad de jet sube hasta un pico y vuelve a bajar, y sus pasos dan saltos. Azul a rojo sube y baja a propósito, como mapa divergente. Las dos últimas filas mezclan el mismo azul marino y el mismo amarillo: en sRGB los pasos del medio son enormes y los de los extremos, diminutos; en OKLab se igualan.",
+		"credit": "Mapas basados en Cooper et al. 2021; imagen de prueba basada en Kovesi 2015; OKLab según Ottosson 2020. Viridis y magma: van der Walt y Smith 2015; jet como en matplotlib; azul a rojo es ColorBrewer RdBu. La luminosidad es CIELAB L*; el tamaño del paso es la diferencia de color CIEDE2000."
+	},
+	"6.2": {
+		"title": "La misma superficie suave en jet y en viridis",
+		"caption": "Ambos mapas muestran una superficie de curvas suaves con una sola colina y una sola cuenca. Jet pinta bandas brillantes alrededor del amarillo y el cian que no están en los datos. En escala de grises, la colina y la cuenca de jet se vuelven oscuras las dos, porque su luminosidad sube y luego vuelve a bajar, mientras que viridis mantiene oscuro lo bajo y claro lo alto.",
+		"credit": "Datos sintéticos. Jet tal como se define en matplotlib; viridis: van der Walt y Smith 2015. La luminosidad es CIELAB L*."
+	},
+	"6.3": {
+		"title": "Elige el color más cercano",
+		"caption": "Unas rondas del experimento de Liu y Heer. Cada ronda muestra un color de referencia y dos colores del mismo mapa de colores, uno de valor más bajo y otro más alto; elige el más cercano a la referencia. Uno siempre está el doble de lejos que el otro. Tras 15 rondas obtienes tu precisión con cada mapa de colores. En su estudio, con unas 55 personas por experimento, viridis dio las respuestas más precisas y jet las menos precisas.",
+		"credit": "Tarea basada en Liu y Heer 2018 (juicios de tripletes; distancias de 30, 45 y 60). Viridis: van der Walt y Smith 2015; Blues: ColorBrewer; jet como en matplotlib."
+	},
+	"6.4": {
+		"title": "Una paleta rojo-verde vista con daltonismo",
+		"caption": "La misma encuesta inventada dibujada dos veces. Con protanopía o deuteranopía, “disagree” y “agree” de la paleta rojo-verde se vuelven casi el mismo marrón amarillento, y con deuteranopía también los dos extremos. La paleta rojo-azul mantiene separados todos los pares. Las etiquetas dentro de las barras lo resuelven con cualquier paleta.",
+		"credit": "Datos inventados. Paletas: ColorBrewer, Harrower y Brewer 2003. Simulación: Machado, Oliveira y Fernandes 2009, severidad máxima. La diferencia es CIEDE2000, donde 1 es aproximadamente un paso apenas perceptible."
+	},
+	"7.1": {
+		"title": "Vista general, zoom y filtro, detalles a demanda",
+		"caption": "Primero los 342 pingüinos medidos, luego filtrados por especie o isla, luego los detalles de un ave. Con “Keep axes fixed” desactivado, los ejes saltan para ajustarse a lo que queda, y el mismo punto acaba en otro sitio cada vez.",
+		"credit": "Datos: Palmer Penguins, Gorman, Williams y Fraser 2014, vía Horst, Hill y Gorman 2020 (CC0). Mantra: Shneiderman 1996."
+	},
+	"7.2": {
+		"title": "Quién actúa con quién",
+		"caption": "Una reconstrucción del diagrama de cuerdas de mi tercer ejercicio de programación, sin la cuadrícula de pósteres que tenía al lado. Cada arco es un actor, y cada cinta, una pareja de actores que comparten películas entre las mejor valoradas de IMDB de 2000 a 2020.",
+		"credit": "Trabajo propio, ejercicio 3 de INF252. Datos: IMDB top 1000 movies, recopilado por Harshit Shankhdhar en Kaggle (CC0). Colores simplificados respecto al original, que daba a cada actor su propio tono."
+	},
+	"7.3": {
+		"title": "Superponer o yuxtaponer",
+		"caption": "Los mismos tres histogramas, uno por especie de pingüino. Superpuestos, comparten un mismo par de ejes y su solapamiento se ve fácilmente, pero las capas empiezan a taparse entre sí. Yuxtapuestos como small multiples, los datos se reparten por especie en paneles separados con los mismos ejes, así que cada forma se ve con claridad y compararlas cuesta una mirada de un panel a otro.",
+		"credit": "Datos: Palmer Penguins, Gorman, Williams y Fraser 2014, vía Horst, Hill y Gorman 2020 (CC0). Términos: Munzner 2014."
+	},
+	"7.4": {
+		"title": "Brushing y vistas enlazadas",
+		"caption": "Tres vistas de los mismos 342 pingüinos, cada una con dos medidas. Una selección en una vista ilumina las mismas aves en las otras dos, y un grupo que se solapa en una vista puede quedar aparte en otra.",
+		"credit": "Datos: Palmer Penguins, Gorman, Williams y Fraser 2014, vía Horst, Hill y Gorman 2020 (CC0)."
+	},
+	"7.5": {
+		"title": "Foco más contexto",
+		"caption": "Dióxido de carbono en el aire de Mauna Loa, un valor por mes desde 1958. La franja delgada muestra todo el registro; la ventana sobre ella elige el tramo que muestra el gráfico grande. Con el zoom en unos pocos años, ves el ciclo anual a medida que las plantas del hemisferio norte absorben CO₂ cada verano; la franja mantiene a la vista la larga subida.",
+		"credit": "Datos: NOAA Global Monitoring Laboratory y Scripps Institution of Oceanography (C. D. Keeling), media mensual de CO₂ en Mauna Loa, gml.noaa.gov/ccgg/trends, de libre acceso para el público. Patrón basado en el clásico ejemplo de D3 focus + context (Bostock)."
+	},
+	"8.1": {
+		"title": "Les Misérables como puntos y líneas",
+		"caption": "Personajes de la novela de Victor Hugo, enlazados cuando aparecen en el mismo capítulo. Una disposición dirigida por fuerzas acerca a los personajes enlazados, y los grupos se forman solos.",
+		"credit": "Datos: red de coapariciones de Les Misérables de D. E. Knuth, The Stanford GraphBase (1993), vía vega-datasets. Disposición: d3-force."
+	},
+	"8.2": {
+		"title": "La misma red como cuadrícula",
+		"caption": "Cada fila y cada columna es un personaje, y una celda rellena significa que los dos aparecen en el mismo capítulo. Un color más intenso significa más capítulos compartidos. Los bloques a lo largo de la diagonal aparecen y desaparecen según el orden de las filas.",
+		"credit": "Basado en la matriz de coocurrencias de Les Misérables de Mike Bostock (bost.ocks.org/mike/miserables). Datos: D. E. Knuth, The Stanford GraphBase (1993), vía vega-datasets."
+	},
+	"8.3": {
+		"title": "Viajes en bici entre los distritos de Oslo",
+		"caption": "Todos los viajes de Oslo Bysykkel en 2025, contados por el distrito donde empezaron (filas) y el distrito donde terminaron (columnas). Recorre una fila para ver adónde van los viajes de un distrito. La diagonal son los viajes que empiezan y terminan en el mismo distrito. La escala de colores es logarítmica, porque la celda con más viajes tiene decenas de miles de veces más que la más tranquila.",
+		"credit": "Datos: Oslo Bysykkel, NLOD. Reconstruido a partir de la matriz origen-destino de Oslo on Two Wheels (proyecto de equipo de INF252), nickmarcha.github.io/INF252-Course-Project."
+	},
+	"8.4": {
+		"title": "Un pequeño kriskograma de mudanzas entre estados del oeste",
+		"caption": "Siete estados del oeste de EE. UU. están sobre una línea, más o menos de oeste a este. Cada arco representa a las personas que se mudaron de un estado a otro en 2023, y su grosor indica cuántas. Los arcos por encima de la línea van de izquierda a derecha (hacia el este); los de abajo, de derecha a izquierda (hacia el oeste).",
+		"credit": "Datos: U.S. Census Bureau, American Community Survey 2023 1-year state-to-state migration flows (dominio público). Kriskograma basado en Xiao y Chun 2009."
+	},
+	"8.5": {
+		"title": "Una carpeta, dibujada de cinco maneras",
+		"caption": "Un pequeño proyecto de sitio web: tres carpetas, algunas subcarpetas y quince archivos, con su tamaño en kilobytes. Dibujado como sangría, un árbol nodo-enlace ordenado (tidy tree), un mapa de árbol, un diagrama de carámbanos (icicle) y un sunburst. Los datos nunca cambian; lo que puedes ver con facilidad, sí."
+	},
+	"8.6": {
+		"title": "Mapas de árbol planos y acolchados",
+		"caption": "Un proyecto de videojuego inventado con unos cientos de archivos en carpetas de hasta cuatro niveles de profundidad, como mapa de árbol sin bordes entre niveles. En plano, los rectángulos son un mosaico y las carpetas son invisibles. Con sombreado de cojín, cada nivel añade un relieve a la superficie, así que los archivos de una misma carpeta se abomban juntos y los contornos de las carpetas aparecen como pliegues.",
+		"credit": "Sombreado basado en van Wijk y van de Wetering 1999."
+	},
+	"9.1": {
+		"title": "El tiempo como tiempo, o el tiempo como espacio",
+		"caption": "Viajes en las bicis compartidas de Oslo iniciados por hora del día, promediados para cada mes de 2025. La animación reproduce los meses uno tras otro. Los small multiples ponen los doce uno al lado del otro.",
+		"credit": "Datos: Oslo Bysykkel, NLOD. Horas en hora local de Oslo."
+	},
+	"9.2": {
+		"title": "Seis maneras de transmitir el tiempo",
+		"caption": "Los mismos cinco pasos de una semana laboral inventada, mostrados con cada una de las propiedades visuales que pueden transmitir el tiempo: posición, longitud, ángulo, conexión, etiquetas y brillo."
+	},
+	"9.3": {
+		"title": "Un cubo espacio-tiempo",
+		"caption": "Un mapa en el suelo y el tiempo hacia arriba, aquí una hora, de 20:00 a 21:00. Cada trayecto de taxi inventado se convierte en una línea que sube por el cubo. Un tramo vertical es un taxi parado; uno casi plano es un taxi que va rápido. El punto rojo es un cruce a las 20:33.",
+		"credit": "Trayectos sintéticos. Cubo espacio-tiempo basado en Hägerstrand 1970; ejemplo de taxis basado en Kapler y Wright 2004."
+	},
+	"10.1": {
+		"title": "Cuatro maneras de aplanar el mundo",
+		"caption": "Los mismos países y los mismos circulitos, todos de 500 km de diámetro sobre el globo, en cuatro proyecciones. En Mercator, Groenlandia rivaliza con África.",
+		"credit": "Datos del mapa: Natural Earth vía world-atlas (dominio público). Círculos de distorsión: indicatriz de Tissot. Proyecciones: d3-geo."
+	},
+	"10.2": {
+		"title": "Contar personas o comparar estados",
+		"caption": "Personas de 65 años o más en cada estado de EE. UU. Como recuento bruto, el mapa muestra sobre todo dónde vive la gente: California, Texas, Florida y Nueva York. Como proporción de la población de cada estado muestra otra cosa, con Maine, Vermont y Hawái a la cabeza.",
+		"credit": "Datos: US Census Bureau, estimaciones de población Vintage 2024 (población civil, 1 de julio de 2024). Límites: Census cartographic boundary files vía us-atlas. Ambos de dominio público."
+	},
+	"10.3": {
+		"title": "«Heatmap», de xkcd",
+		"caption": "Un mapa que colorea regiones según un recuento bruto suele mostrar solo dónde vive la gente. Normaliza primero, por ejemplo por cada 100 personas.",
+		"credit": "Descrito, no reproducido. Cómic de Randall Munroe, xkcd.com, CC BY-NC 2.5."
+	},
+	"10.4": {
+		"title": "Dos alternativas al mapa coroplético",
+		"caption": "De nuevo los datos de la Figura 10.2. El mapa de símbolos da a cada círculo un tamaño según el número de personas de 65 años o más, con el área, no el radio, proporcional al recuento. La cuadrícula de teselas da a cada estado el mismo cuadrado y lo colorea según la proporción, así que Montana ya no eclipsa a Rhode Island.",
+		"credit": "Datos: US Census Bureau, estimaciones de población Vintage 2024. Límites: Census cartographic boundary files vía us-atlas. Ambos de dominio público."
+	},
+	"11.1": {
+		"title": "Cuatro bucles anidados del análisis visual interactivo",
+		"caption": "Cada bucle empieza y termina en “Show”. El bucle interior es rápido y sencillo; cada bucle exterior tarda más y llega más lejos, y lo que produce vuelve para mostrarse y seleccionarse de nuevo.",
+		"credit": "Niveles basados en Muigg et al. 2008. Dibujo basado en el diagrama de bucles anidados de las clases de analítica visual del grupo de Helwig Hauser en la Universidad de Bergen."
+	},
+	"11.2": {
+		"title": "Mostrar y seleccionar",
+		"caption": "Nivel uno del análisis visual interactivo. Seleccionar valores en el histograma (brushing) y ver dónde aparecen en la camisa de refrigeración es localización de características.",
+		"credit": "Datos sintéticos: un sustituto 2D inventado de la camisa de refrigeración del motor usada en el curso, no resultados de una simulación. Niveles basados en Muigg et al. 2008."
+	},
+	"11.3": {
+		"title": "Combinar selecciones",
+		"caption": "Nivel dos. Caliente Y lento deja los lugares donde el refrigerante se queda quieto detrás de cada cilindro y se calienta. Cambia B al gradiente de temperatura, un atributo derivado de los datos, para probar un poco del nivel tres.",
+		"credit": "Datos sintéticos: un sustituto 2D inventado de la camisa de refrigeración del motor, no resultados de una simulación. Niveles basados en Muigg et al. 2008; lógica de selección basada en Doleisch, Gasser y Hauser 2003."
+	},
+	"11.4": {
+		"title": "AVOCLA, una herramienta de nivel cuatro",
+		"caption": "En el nivel más profundo, la herramienta se construye en torno a un solo dominio. AVOCLA convierte trayectorias del flujo sanguíneo en clases de vórtices que los cardiólogos pueden comparar entre pacientes.",
+		"credit": "Descrito, no reproducido. Meuschke, Köhler, Preim, Preim y Lawonn 2016."
+	},
+	"12.1": {
+		"title": "Venn y Euler",
+		"caption": "Los mismos tres conjuntos. El diagrama de Venn dibuja las siete regiones dentro de los círculos, y cuatro de ellas están vacías. El diagrama de Euler dibuja solo lo que existe.",
+		"credit": "Ejemplo y miembros inventados."
+	},
+	"12.2": {
+		"title": "Un gráfico UpSet de géneros cinematográficos",
+		"caption": "Cada fila es una combinación de géneros, marcada por sus puntos, y la barra a su derecha cuenta las películas con exactamente esa combinación. Las barras sobre los nombres de los géneros dan el tamaño de cada género. Cinco conjuntos necesitarían 31 regiones en un diagrama de Venn; aquí solo ocupan espacio las 13 que existen.",
+		"credit": "Colección inventada de 124 películas. Técnica: Lex et al. 2014."
+	},
+	"12.3": {
+		"title": "Una nube de palabras y un gráfico de barras de las mismas palabras",
+		"caption": "Las 40 palabras más frecuentes de Alice’s Adventures in Wonderland, como nube y como gráfico de barras ordenado con las 20 primeras.",
+		"credit": "Texto: Lewis Carroll, Alice’s Adventures in Wonderland (1865), Project Gutenberg eBook #11, dominio público."
+	},
+	"12.4": {
+		"title": "Un árbol de palabras",
+		"caption": "Cada frase de Alice’s Adventures in Wonderland que sigue a la palabra elegida, fusionadas donde las frases empiezan igual. Un texto más grande significa que más frases siguen ese camino. Solo se dibujan las ramas más comunes.",
+		"credit": "Texto: Lewis Carroll, Alice’s Adventures in Wonderland, Project Gutenberg eBook #11, dominio público. Técnica basada en Wattenberg y Viégas 2008."
+	},
+	"13.1": {
+		"title": "Tres maneras de mostrar un campo escalar",
+		"caption": "Un volumen sintético de 64 × 64 × 64 vóxeles, mostrado de tres maneras. Un corte es exacto pero plano. Una isolínea (en 3D, una isosuperficie) solo delimita un valor. El renderizado de volumen directo muestra varias capas a la vez, de forma semitransparente.",
+		"credit": "Fantoma sintético: elipsoides anidados que hacen de piel, hueso y tejido. Sin datos de escáneres reales."
+	},
+	"13.2": {
+		"title": "Cómo un volumen se convierte en imagen",
+		"caption": "Un rayo sale del ojo, atraviesa un píxel de la pantalla y el volumen, y toma muestras a intervalos regulares. Cada muestra pasa por los mismos cuatro pasos, y el rayo termina como el color de un píxel.",
+		"credit": "Basado en Levoy 1988."
+	},
+	"13.3": {
+		"title": "Clasificar tras interpolar, componer de delante hacia atrás",
+		"caption": "Arriba: si coloreas primero dos vóxeles y mezclas los colores, se pierde la membrana que hay entre ellos; si mezclas primero las densidades, aparece. Abajo: la composición de delante hacia atrás puede detenerse cuando el píxel es casi opaco.",
+		"credit": "Composición basada en Levoy 1988."
+	},
+	"13.4": {
+		"title": "Editar una función de transferencia",
+		"caption": "La función de transferencia decide lo opaca que es cada densidad. Sube un pico y ese material aparece; bájalo y el rayo pasa de largo. La intensidad máxima y el promedio la ignoran por completo.",
+		"credit": "El mismo fantoma sintético que en la Figura 13.1. Lanzamiento de rayos (ray casting) basado en Levoy 1988."
+	},
+	"14.1": {
+		"title": "Tres maneras de dar un paso",
+		"caption": "Partiendo del punto, cada método sigue un flujo que gira en círculos, durante exactamente una vuelta. Euler se pasa en cada paso y se aleja en espiral; Runge-Kutta 2 y 4 se mantienen cerca del círculo. Con pasos más grandes, Runge-Kutta 2 también empieza a desviarse, mientras que Runge-Kutta 4 aguanta más."
+	},
+	"14.2": {
+		"title": "Cuatro tipos de líneas desde una chimenea",
+		"caption": "El viento oscila arriba y abajo con el tiempo y sopla más fuerte cuanto más alto, así que las cuatro líneas son todas distintas."
+	},
+	"14.3": {
+		"title": "Flechas frente a textura",
+		"caption": "El mismo flujo, dos vórtices en un viento suave, dibujado como un erizo de flechas y como convolución integral de línea (LIC). Las flechas muestran la dirección pero dejan huecos; la textura muestra cada remolino, pero no en qué sentido va el flujo a lo largo de una estela.",
+		"credit": "LIC basada en Cabral y Leedom 1993."
+	},
+	"14.4": {
+		"title": "Visualización de flujo basada en imágenes, desde la fuente",
+		"caption": "La página de Jarke van Wijk sobre IBFV tiene el artículo, código de ejemplo en C y animaciones cortas de un flujo dibujado como spot noise, LIC, partículas, líneas de corriente, líneas de tiempo y topología, todo hecho con el mismo método.",
+		"credit": "van Wijk 2002. Enlazado, no reproducido."
+	},
+	"15.1": {
+		"title": "Banking a 45 grados",
+		"caption": "Veinte años de mediciones mensuales de CO₂ en Mauna Loa. Con la proporción ajustada para que el segmento típico de la línea quede a 45 grados, se ve la forma del ciclo anual: el CO₂ baja rápido cada verano y vuelve a subir despacio.",
+		"credit": "Datos: media mensual de CO₂ en Mauna Loa, Xin Lan, NOAA Global Monitoring Laboratory (gml.noaa.gov/ccgg/trends), y Ralph Keeling, Scripps Institution of Oceanography; datos del gobierno de EE. UU. de libre acceso. Método basado en Cleveland, McGill y McGill 1988."
+	},
+	"15.2": {
+		"title": "Leyenda o etiquetas directas",
+		"caption": "Las mismas cuatro líneas, nombradas de dos maneras. Con una leyenda, emparejas cada color con su línea mirando de un lado a otro. Con el nombre escrito al final de cada línea, simplemente lo lees.",
+		"credit": "Datos inventados. Consejo de Franconeri et al. 2021."
+	},
+	"15.3": {
+		"title": "Dos gráficos adornados famosos",
+		"caption": "Los dos siguen siendo gráficos de barras por debajo. El monstruo añade una imagen encima de los datos; las barras que gotean sacan su emoción de las propias marcas de los datos.",
+		"credit": "Descritos, no reproducidos. Sigue los enlaces para ver los originales."
+	},
+	"15.4": {
+		"title": "De guiado por el autor a guiado por el lector",
+		"caption": "Segel y Heer sitúan las historias de datos en un espectro. Tres estructuras comunes quedan en medio, y cada una mezcla un recorrido fijo marcado por el autor con margen para que el lector explore.",
+		"credit": "Basado en Segel y Heer 2010."
+	},
+	"16.1": {
+		"title": "Exactitud y precisión",
+		"caption": "Diez dardos en cada diana. La exactitud es lo cerca del centro que caen los dardos de media; la precisión es lo agrupados que quedan."
+	},
+	"16.2": {
+		"title": "La misma caja, datos distintos",
+		"caption": "Dos grupos con mínimo, cuartiles, mediana y máximo idénticos. Los diagramas de caja son idénticos, y las barras de error solo dicen que B está algo más disperso. El violín y los valores brutos muestran lo que ambos esconden: el grupo B tiene dos picos y pocos valores cerca de su mediana.",
+		"credit": "Datos sintéticos. Estrategias basadas en Weiskopf 2022."
+	},
+	"16.3": {
+		"title": "Donde se dibuja un límite, la gente ve una categoría",
+		"caption": "Arriba: los puntos A y B están igual de lejos de la media, pero el que está dentro de la barra parece pertenecer al grupo y el de encima parece un valor atípico. Abajo: un pronóstico de huracán inventado, dibujado como un cono y como una muestra de trayectorias posibles. El contorno del cono se lee fácilmente como una tormenta que crece; las trayectorias muestran una dispersión de rutas.",
+		"credit": "Datos sintéticos, sin tormenta ni mapa reales. Demostración de barras de error basada en Newman y Scholl 2012; trayectorias basadas en Liu et al. 2019."
+	},
+	"16.4": {
+		"title": "Matrices de iconos",
+		"caption": "Un riesgo de 3 de cada 100, dibujado como 100 personas con 3 de ellas marcadas. Al comparar dos riesgos, los totales distintos engañan y un mismo total te permite contar.",
+		"credit": "Consejo de Franconeri et al. 2021."
+	},
+	"17.1": {
+		"title": "El modelo anidado de Munzner",
+		"caption": "Cuatro niveles, cada uno dentro del anterior. Cada nivel tiene su propia amenaza y sus propias comprobaciones, durante el desarrollo y después. Un error en un nivel exterior inutiliza todo lo que hay dentro, por bien hechos que estén los niveles interiores.",
+		"credit": "Basado en Munzner 2009."
+	},
+	"17.2": {
+		"title": "Oslo on Two Wheels",
+		"caption": "La pantalla de título de la historia de datos que construyó mi equipo sobre las bicicletas compartidas de Oslo. Ábrela y júzgala tú mismo con el modelo anidado.",
+		"credit": "Proyecto de equipo para INF252 en la Universidad de Bergen. Mapa base © OpenStreetMap contributors © CARTO."
+	},
+	"18.1": {
+		"title": "El mismo gráfico, inaccesible y accesible",
+		"caption": "Dos versiones de un mismo gráfico de barras. La primera solo funciona para alguien con buena vista y un mouse. La segunda pasa las mismas comprobaciones con un título, un resumen, un contraste fuerte, etiquetas en las barras, foco de teclado y una tabla de datos.",
+		"credit": "Datos: Palmer Penguins (Horst, Hill y Gorman 2020), CC0. Comprobaciones de WCAG y Chartability (Elavsky, Bennett y Moritz 2022)."
+	},
+	"18.2": {
+		"title": "Escuchar un gráfico",
+		"caption": "La temperatura global desde 1880, dibujada como una línea y reproducida como un tono. Más temperatura significa un tono más agudo, así que las últimas décadas suben de forma audible. Nada suena por sí solo.",
+		"credit": "Datos: NASA GISS Surface Temperature Analysis (GISTEMP v4), medias globales anuales respecto a 1951–1980, dominio público. Idea basada en Loud Numbers."
+	}
+}

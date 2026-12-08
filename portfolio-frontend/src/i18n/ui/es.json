@@ -26,5 +26,7 @@
   "articles": "Artículos",
   "articleSeeingDataDescription": "Qué es la visualización y cómo funciona, desde gráficos de barras y escalas de color hasta renderizado de volúmenes y flujos. Basado en mi trabajo de curso en la Universidad de Bergen.",
   "inEnglish": "en inglés",
-  "articleSeeingDataCard": "Artículo (en inglés): una guía sencilla de visualización, con figuras interactivas."
+  "articleSeeingDataCard": "Artículo: una guía sencilla de visualización, con figuras interactivas.",
+  "articleSeeingDataTitle": "Ver los datos",
+  "translationNote": "El texto de esta página fue traducido del inglés con IA. Hablo noruego y español con fluidez."
 }

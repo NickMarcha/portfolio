@@ -1,0 +1,963 @@
+<p>Estoy cursando un máster en informática en la Universidad de Bergen, con especialización en visualización. El programa combina gráficos por computadora, programación de GPU, algoritmos y mucha lectura de artículos de investigación, y el curso introductorio de visualización está en el centro de todo. Fue en ese curso donde lo demás empezó a tener sentido para mí. Los gráficos por computadora, el manejo de datos, la estadística y los estudios con usuarios se encuentran en la visualización, justo en el punto en que una persona intenta entender algo.</p>
+<p>Este artículo es mi intento de explicarle el campo a cualquiera. Empieza con cosas que ya conoces, como los mapas del tiempo y los gráficos de barras. Poco a poco llega a los tres ejemplos que el propio programa usa para describir el campo: cómo el escáner de un hospital convierte una pila de cortes de rayos X en una imagen 3D de un cráneo, cómo los ingenieros dibujan el flujo invisible del aire alrededor de un coche y cómo se muestra una jerarquía enorme como el sistema de archivos de tu computadora.</p>
+<p>Es largo a propósito. No hace falta leerlo en orden.</p>
+<h2 id="how-to-read-this">Cómo leer esto</h2>
+<p>Cada sección se sostiene por sí sola. Si solo te interesan los mapas, salta a los mapas. Si alguien te pregunta por qué las escalas de colores arcoíris son mala idea, mándalo a la sección sobre el color.</p>
+<p>Cada sección empieza con una versión breve en lenguaje sencillo. Luego profundiza, con los términos que usan los investigadores, ejemplos reales y algunas cosas que construí yo mismo durante el curso. Las fuentes aparecen al final, agrupadas por sección, para que puedas comprobar cualquier cosa que afirme.</p>
+<p>He intentado dejar la jerga fuera de las versiones breves. Cuando aparece un término técnico, lo explico la primera vez.</p>
+<h2 id="contents">Contenido</h2>
+<ol>
+<li><a href="#1-what-visualization-is">Qué es la visualización</a></li>
+<li><a href="#2-from-data-to-picture">De los datos a la imagen</a></li>
+<li><a href="#3-how-your-eyes-and-brain-read-a-chart">Cómo leen un gráfico tus ojos y tu cerebro</a></li>
+<li><a href="#4-choosing-the-right-chart">Elegir el gráfico adecuado</a></li>
+<li><a href="#5-honest-and-dishonest-charts">Gráficos honestos y deshonestos</a></li>
+<li><a href="#6-color">El color</a></li>
+<li><a href="#7-interaction">La interacción</a></li>
+<li><a href="#8-networks-and-trees">Redes y árboles</a></li>
+<li><a href="#9-time">El tiempo</a></li>
+<li><a href="#10-maps">Mapas</a></li>
+<li><a href="#11-visual-analytics">Analítica visual</a></li>
+<li><a href="#12-sets-and-text">Conjuntos y texto</a></li>
+<li><a href="#13-fields-and-volumes-seeing-inside-things">Campos y volúmenes: ver el interior de las cosas</a></li>
+<li><a href="#14-flow">El flujo</a></li>
+<li><a href="#15-communicating-with-data">Comunicar con datos</a></li>
+<li><a href="#16-uncertainty">La incertidumbre</a></li>
+<li><a href="#17-how-do-you-know-a-visualization-works">¿Cómo sabes si una visualización funciona?</a></li>
+<li><a href="#18-accessibility">Accesibilidad</a></li>
+<li><a href="#19-what-i-took-away">Lo que me llevo</a></li>
+<li><a href="#sources-and-further-reading">Fuentes y lecturas adicionales</a></li>
+</ol>
+<h2 id="1-what-visualization-is">1. Qué es la visualización</h2>
+<p><strong>La versión breve.</strong> Una visualización es una imagen hecha a partir de datos para que una persona pueda hacer algo con ella. Consultar el tiempo, detectar un problema, comparar opciones, convencer a un amigo. Si la imagen no ayuda a alguien a hacer algo mejor de lo que podría sin ella, es decoración.</p>
+<h3 id="a-working-definition">Una definición práctica</h3>
+<p>La definición que usa la mayoría de la gente del campo viene de Tamara Munzner, cuyo libro de texto fue la columna vertebral del curso:</p>
+<blockquote>
+<p>Los sistemas de visualización basados en computadora ofrecen representaciones visuales de conjuntos de datos, diseñadas para ayudar a las personas a realizar tareas de forma más eficaz. [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]</p>
+</blockquote>
+<p>Cada parte de esa frase importa. «Conjuntos de datos» significa que la imagen sale de los datos, no está dibujada a mano. «Personas» significa que hay un ser humano mirándola. «Tareas» significa que esa persona intenta hacer algo concreto. Y «de forma más eficaz» es la verdadera prueba. Un gráfico tiene que superar a la alternativa, que a menudo es simplemente leer una tabla.</p>
+<p>Una versión más antigua y más poética viene del cartógrafo francés Jacques Bertin, que describió los gráficos como la búsqueda de la «memoria artificial» que mejor apoya nuestros medios naturales de percepción [<a class="cite" href="#ref-bertin-1967">Bertin 1967</a>]. Una imagen te permite guardar información fuera de tu cabeza y recuperarla con los ojos.</p>
+<h3 id="why-pictures-work-perception-versus-cognition">Por qué funcionan las imágenes: percepción frente a cognición</h3>
+<p>Tu cerebro tiene dos formas muy distintas de manejar la información.</p>
+<p>La percepción es rápida, automática y paralela. Ves que un punto es rojo, o que una nube de puntos sube hacia la derecha, antes de haber decidido mirar. La cognición es lenta y cuesta esfuerzo. Es leer números uno por uno, retenerlos en la memoria y compararlos.</p>
+<p>Pruébalo en la <a href="#fig-1-1">Figura 1.1</a>. Cuenta las V y luego pulsa el botón para mostrar todas las V en rojo.</p>
+<figure class="viz-fig" id="fig-1-1" data-fig="1.1"></figure>
+<p>La primera vez tienes que recorrerlas letra por letra. Con las V en rojo, las cuentas de un vistazo. Los datos no cambiaron en nada. La tarea pasó de la cognición a la percepción.</p>
+<p>En eso consiste todo, en una sola frase y en palabras de Tamara Munzner: sustituir la cognición por la percepción [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>].</p>
+<h3 id="same-numbers-different-stories">Los mismos números, historias distintas</h3>
+<p>En 1973 el estadístico Francis Anscombe publicó cuatro pequeños conjuntos de datos [<a class="cite" href="#ref-anscombe-1973">Anscombe 1973</a>]. Tienen la misma media, la misma varianza, la misma correlación y la misma recta de regresión. Sobre el papel son idénticos. Representados en la <a href="#fig-1-2">Figura 1.2</a>, uno es una línea recta limpia, otro es una curva, otro es una recta desviada por un solo valor atípico y el último es una columna vertical de puntos con un punto muy alejado.</p>
+<figure class="viz-fig" id="fig-1-2" data-fig="1.2"></figure>
+<p>En 2017 Justin Matejka y George Fitzmaurice llevaron la idea más lejos con el <a href="https://www.research.autodesk.com/publications/same-stats-different-graphs/">Datasaurus Dozen</a>: trece conjuntos de datos con los mismos estadísticos resumen hasta dos decimales, uno de los cuales es el dibujo de un dinosaurio [<a class="cite" href="#ref-matejka-2017">Matejka y Fitzmaurice 2017</a>]. Cambia entre ellos en la <a href="#fig-1-3">Figura 1.3</a> y observa los estadísticos de abajo.</p>
+<figure class="viz-fig" id="fig-1-3" data-fig="1.3"></figure>
+<p>La lección es sencilla. Los resúmenes pueden perder información. Los detalles importan.</p>
+<h3 id="why-we-visualize-at-all">Para qué visualizamos</h3>
+<p>Hay varias razones para visualizar, y vale la pena conocerlas por separado:</p>
+<ul>
+<li>Para registrar información. Un sismógrafo es una visualización que se escribe sola.</li>
+<li>Para ampliar las capacidades humanas. Muchos problemas reales están mal definidos. No sabes qué buscas hasta que lo ves.</li>
+<li>Para generar preguntas nuevas. ¿Qué aspecto tienen mis datos? ¿Puedo fiarme de este modelo?</li>
+<li>Para confirmar una hipótesis. En 1854 el médico John Snow marcó las muertes por cólera en un plano de las calles de Londres (<a href="#fig-1-4">Figura 1.4</a>). Las muertes se concentraban alrededor de una bomba de agua de Broad Street. En aquella época casi todo el mundo creía que el cólera se transmitía por el aire viciado, y el mapa fue una prueba sólida de que venía del agua contaminada [<a class="cite" href="#ref-snow-1855">Snow 1855</a>; consulta el <a href="https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak">artículo de Wikipedia sobre el brote</a>].</li>
+<li>Para comunicar. La gente valora las figuras bien diseñadas como más interesantes y más rigurosas, y los artículos científicos muy citados suelen tener más diagramas por página.</li>
+</ul>
+<figure class="viz-fig" id="fig-1-4" data-fig="1.4"></figure>
+<h3 id="the-human-in-the-loop">El ser humano en el ciclo</h3>
+<p>Quizá te preguntes por qué no dejamos simplemente que las computadoras encuentren las respuestas. A veces deberíamos. Tamara Munzner lo dice sin rodeos: la visualización no hace falta cuando existe una solución automática fiable que ahorra tiempo [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]. Un filtro de spam no necesita un gráfico.</p>
+<p>Pero el análisis automático solo funciona de forma fiable con problemas bien definidos y bien entendidos [<a class="cite" href="#ref-keim-2008">Keim et al. 2008</a>]. Los datos reales son desordenados, y modelos distintos pueden contar historias distintas sobre los mismos números. Una persona que mira los datos aporta un conocimiento que el algoritmo no tiene. Puede notar aquello que nadie le dijo que buscara. Keim lo resume diciendo que el ser humano puede «detectar lo esperado y descubrir lo inesperado».</p>
+<p>Así que «el ser humano en el ciclo» se refiere a un ciclo de verdad. La computadora muestra algo. La persona lo lee, se forma una idea y actúa filtrando, seleccionando o cambiando un ajuste. La computadora se actualiza. Y vuelta a empezar. La visualización amplía las capacidades de las personas. No las sustituye.</p>
+<h2 id="2-from-data-to-picture">2. De los datos a la imagen</h2>
+<p><strong>La versión breve.</strong> Todo gráfico pasa por los mismos pocos pasos. Limpias los datos, eliges la parte que te interesa, decides qué propiedad visual muestra cada número y luego lo dibujas. Cada paso implica decisiones, y esas decisiones determinan lo que la gente acaba viendo.</p>
+<h3 id="the-visualization-pipeline">La cadena de visualización</h3>
+<figure class="viz-fig" id="fig-2-1" data-fig="2.1"></figure>
+<p>Selan dos Santos y Ken Brodlie describen la cadena como una sucesión de productos de datos, cada uno generado por un paso [<a class="cite" href="#ref-dos-santos-2004">dos Santos y Brodlie 2004</a>] (<a href="#fig-2-1">Figura 2.1</a>):</p>
+<ol>
+<li>Los datos en bruto pasan por el <strong>análisis de datos</strong> y salen procesados y limpios.</li>
+<li>El <strong>filtrado</strong> selecciona los datos de interés, la parte que de verdad quieres mostrar.</li>
+<li>El <strong>mapeo</strong> convierte los datos en marcas y propiedades visuales: puntos, líneas, colores, tamaños.</li>
+<li>El <strong>renderizado</strong> los convierte en píxeles.</li>
+</ol>
+<p>Hay dos cosas que están por encima de toda la cadena. El dominio da significado a los datos. ¿Los números 5001, 5007 y 5009 son cantidades, identificadores o códigos postales? Los números por sí solos no te lo dicen. La tarea es la pregunta que intentas responder.</p>
+<p>Hay una advertencia sobre la cadena que se me quedó grabada. Las decisiones de procesamiento y filtrado ya determinan lo que ves, y no son automáticamente objetivas.</p>
+<h3 id="an-example-from-my-own-work">Un ejemplo de mi propio trabajo</h3>
+<p>Mi primer ejercicio de programación fue un mapa mundial de horas de sol. Los datos eran una hoja de cálculo con las horas de sol mensuales de 382 ciudades en 140 países, una fila por ciudad y una columna por mes. Recorriendo la cadena:</p>
+<ul>
+<li><strong>Análisis.</strong> Transformé la tabla de formato «ancho» a «largo», con una fila por ciudad y mes, y corregí los nombres de los países para que coincidieran con el archivo del mapa. «United States» en los datos tenía que pasar a ser «United States of America» en el mapa. También dividí las horas mensuales por el número de días del mes, para que febrero no saliera penalizado por ser corto.</li>
+<li><strong>Filtrado.</strong> Un control deslizante elegía un mes a la vez.</li>
+<li><strong>Mapeo.</strong> Cada país se convirtió en una forma rellena sobre una proyección Equal Earth, coloreada de negro para poco sol a amarillo para mucho.</li>
+<li><strong>Renderizado.</strong> Observable Plot lo dibujó, con leyenda e información emergente.</li>
+</ul>
+<p>Se veía bien. Y también estaba mal, de una forma que no noté hasta mucho después. Los datos tenían muchas ciudades por país, 54 en el caso de Estados Unidos, y mi código se quedaba en silencio con la última de la lista para cada país. Todo Estados Unidos quedó coloreado según Yuma, en Arizona, uno de los lugares más soleados de la Tierra, con unas 4000 horas al año. La media de las 54 ciudades estadounidenses se acerca más a 2800. Una decisión de procesamiento en la que no pensé cambió la imagen. La solución es promediar las ciudades de cada país, o prescindir de las formas de los países y dibujar un punto por ciudad.</p>
+<p>En la <a href="#fig-2-2">Figura 2.2</a>, cambia “Color by” (colorear según) a la media de las ciudades de cada país y compara Estados Unidos con sus 54 ciudades en la franja bajo el mapa.</p>
+<figure class="viz-fig" id="fig-2-2" data-fig="2.2"></figure>
+<p>Es exactamente la advertencia de arriba, y caí de lleno en ella.</p>
+<h3 id="what-kind-of-data-is-it">¿Qué tipo de datos son?</h3>
+<p>Antes de dibujar nada, necesitas saber qué tipo de datos tienes. Munzner agrupa los conjuntos de datos en unos pocos tipos [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]:</p>
+<ul>
+<li><strong>Tablas.</strong> Las filas son elementos y las columnas son atributos. Una hoja de cálculo.</li>
+<li><strong>Redes.</strong> Cosas conectadas con otras cosas. Amigos, vuelos, páginas web.</li>
+<li><strong>Árboles.</strong> Una red con jerarquía, en la que cada hijo tiene exactamente un padre. Las carpetas de tu computadora.</li>
+<li><strong>Campos.</strong> Mediciones continuas muestreadas en una cuadrícula. La temperatura de una región, o la densidad dentro de un cuerpo en una tomografía computarizada.</li>
+<li><strong>Geometría.</strong> Formas con posición. Fronteras de países, carreteras.</li>
+</ul>
+<p>Los tres primeros son abstractos. Tú eliges dónde va cada cosa en la página. Los dos últimos son espaciales. Sus posiciones vienen del mundo real, así que la posición ya está ocupada.</p>
+<p>Las columnas también son de distintos tipos. Los datos categóricos no tienen orden, como las razas de perro. Los datos ordinales tienen orden pero no una distancia con sentido, como pequeño, mediano y grande. Los datos cuantitativos son números con los que puedes hacer cuentas, como el peso. Los datos ordenados tienen además una dirección. Pueden ser secuenciales, de bajo a alto. Pueden ser divergentes, en torno a un punto medio con significado, como el cero. O pueden ser cíclicos, como los meses o las horas del día.</p>
+<p>Hay una distinción más que resultará muy útil después. Una <strong>clave</strong> es un atributo por el que buscas cosas. Es independiente y te dice qué elemento estás mirando. Un <strong>valor</strong> es lo que buscas. Es dependiente y te dice cuánto. En una tabla con el número de pingüinos por especie, la especie es la clave y el número es el valor.</p>
+<h3 id="marks-and-channels">Marcas y canales</h3>
+<p>Cualquier gráfico puede descomponerse en <strong>marcas</strong> y <strong>canales</strong>. Una marca es el elemento geométrico que representa un elemento de los datos: un punto, una línea, un área. Un canal es una propiedad visual que codifica un atributo: posición, longitud, color, tamaño, forma.</p>
+<p>Un diagrama de dispersión usa marcas de punto con posición horizontal y vertical. Un gráfico de barras usa marcas de línea, algo que sorprende a la gente, con la longitud codificando el valor. Un mapa de calor usa marcas de área con color. La <a href="#fig-2-3">Figura 2.3</a> dibuja los tres a partir de la misma tabla.</p>
+<figure class="viz-fig" id="fig-2-3" data-fig="2.3"></figure>
+<p>Suena académico, pero es la herramienta más útil del campo. Cuando empiezas a ver los gráficos como marcas y canales, puedes describir cualquier gráfico, comparar dos gráficos y diseñar otros nuevos.</p>
+<h3 id="some-channels-are-better-than-others">Unos canales son mejores que otros</h3>
+<p>En 1984 William Cleveland y Robert McGill pidieron a varias personas que compararan valores mostrados de distintas formas y midieron su precisión [<a class="cite" href="#ref-cleveland-1984">Cleveland y McGill 1984</a>]. La clasificación que salió de ahí, refinada más tarde, es más o menos esta:</p>
+<ol>
+<li>Posición sobre una escala común</li>
+<li>Posición sobre escalas separadas pero idénticas</li>
+<li>Longitud</li>
+<li>Ángulo y pendiente</li>
+<li>Área</li>
+<li>Volumen, intensidad del color</li>
+</ol>
+<p>Ponte a prueba con la <a href="#fig-2-4">Figura 2.4</a>. Adivina cuántas veces mayor es E que A en cada panel y luego pulsa “Show the values” (mostrar los valores).</p>
+<figure class="viz-fig" id="fig-2-4" data-fig="2.4"></figure>
+<p>Por eso los gráficos de barras ganan a los gráficos circulares cuando hace falta comparar con precisión, y por eso la mayoría de los buenos gráficos ponen el número importante en un eje de posición.</p>
+<p>Dos principios guían la elección. La <strong>expresividad</strong> significa que el gráfico muestra todos los datos y solo los datos. No traces una línea entre categorías que no tienen orden. La <strong>eficacia</strong> significa que el atributo más importante recibe el canal más eficaz. Usa canales de magnitud, como la posición y la longitud, para datos ordenados, y canales de identidad, como el tono y la forma, para categorías.</p>
+<h3 id="the-most-famous-chart">El gráfico más famoso</h3>
+<figure class="viz-fig" id="fig-2-5" data-fig="2.5"></figure>
+<p>El mapa de Charles Minard de 1869 sobre la campaña de Napoleón en Rusia suele considerarse el mejor gráfico estadístico jamás dibujado [<a class="cite" href="#ref-tufte-1983">Tufte 1983</a>]. Codifica seis variables a la vez (<a href="#fig-2-5">Figura 2.5</a>). El ancho de la banda es el tamaño del ejército. Su posición es la ruta sobre el mapa. Su color separa el avance de la retirada. Un gráfico de líneas en la parte inferior muestra la temperatura durante la retirada, con fechas. Puedes leer la destrucción de un ejército de más de 400 000 hombres hasta quedar en unos 10 000 sin leer un solo número. <a href="https://en.wikipedia.org/wiki/Charles_Joseph_Minard">Wikipedia tiene una buena reproducción</a>.</p>
+<h3 id="a-test-for-whether-a-chart-is-grammatically-correct">Una prueba para saber si un gráfico es «gramaticalmente correcto»</h3>
+<p>Gordon Kindlmann y Carlos Scheidegger propusieron una forma ingeniosa de revisar un diseño [<a class="cite" href="#ref-kindlmann-2014">Kindlmann y Scheidegger 2014</a>]. Su pregunta es sencilla: cuando los datos cambian de forma importante, ¿la imagen cambia de forma evidente y con sentido? La dividen en tres principios:</p>
+<ol>
+<li><strong>Invariancia de representación.</strong> Los mismos datos deberían dar siempre la misma imagen. Si al reordenar las filas de tu hoja de cálculo cambia el gráfico, has creado un patrón de la nada. Ellos lo llaman un alucinador.</li>
+<li><strong>Representación inequívoca de los datos.</strong> Si los datos cambian de forma importante, la imagen tiene que cambiar de forma visible. Si no cambia, el cambio queda oculto. Eso es un confusor.</li>
+<li><strong>Correspondencia entre lo visual y los datos.</strong> El tamaño y el tipo de cambio visual deberían corresponder al cambio en los datos. Un gran cambio en los datos mostrado como un cambio visual minúsculo es un revoltijo. Un cambio minúsculo en los datos mostrado como un cambio visual dramático es un engaño. Su ejemplo es la altitud por encima y por debajo del nivel del mar en una escala de colores divergente. Invierte el signo de los datos con “Negate the data” (negar los datos) en la <a href="#fig-2-6">Figura 2.6</a> y los dos colores se intercambian, que es justo lo que pasó.</li>
+</ol>
+<figure class="viz-fig" id="fig-2-6" data-fig="2.6"></figure>
+<p>Lo llaman algebraico porque escriben estas reglas como ecuaciones sobre cambios en los datos y cambios visuales. No necesitas las matemáticas para usarlo. Funciona como lista de comprobación.</p>
+<h2 id="3-how-your-eyes-and-brain-read-a-chart">3. Cómo leen un gráfico tus ojos y tu cerebro</h2>
+<p><strong>La versión breve.</strong> Algunas cosas saltan a la vista al instante, como un punto rojo entre puntos grises. Otras cuestan esfuerzo, como comparar dos barras en extremos opuestos de un gráfico. El buen diseño coloca lo importante donde tus ojos lo captan sin esfuerzo.</p>
+<h3 id="things-that-pop-out">Lo que salta a la vista</h3>
+<p>La <a href="#fig-3-1">Figura 3.1</a> es una versión pequeña del experimento. Pulsa “Start trial” (empezar prueba) y responde lo más rápido que puedas: ¿hay un cuadrado rojo? Con “Color only” (solo color) lo encuentras de inmediato, y tardas lo mismo tanto si hay diez elementos como si hay mil. Esto se llama <strong>procesamiento preatentivo</strong>. Ocurre en menos de unos 200 milisegundos y, a pesar del nombre, sigue implicando atención. Jeremy Wolfe e Igor Utochkin definen un rasgo preatentivo como uno que guía la atención [<a class="cite" href="#ref-wolfe-2019">Wolfe y Utochkin 2019</a>]. Lo que cuenta es el contraste. El cuadrado rojo destaca porque es distinto de sus vecinos, no porque el rojo tenga algo especial.</p>
+<figure class="viz-fig" id="fig-3-1" data-fig="3.1"></figure>
+<p>Entre los rasgos que destacan están el color, el tamaño, la orientación, la longitud y el grosor de las líneas, el movimiento y el parpadeo. Las combinaciones no destacan. Cambia la figura a “Color and shape” (color y forma). Encontrar el único cuadrado rojo entre círculos rojos y cuadrados azules obliga a revisar los elementos uno por uno, porque el objetivo solo se diferencia por la combinación de color y forma.</p>
+<p>Para el diseño, esto significa elegir un solo rasgo para que destaque lo más importante. Si resaltas todo, nada destaca.</p>
+<h3 id="grouping-gestalt-principles">Agrupación: los principios de la Gestalt</h3>
+<figure class="viz-fig" id="fig-3-2" data-fig="3.2"></figure>
+<p>Gestalt es «forma» en alemán. La idea de la psicología de la Gestalt es que vemos totalidades, no partes, y que agrupamos las cosas automáticamente (<a href="#fig-3-2">Figura 3.2</a>):</p>
+<ul>
+<li><strong>Proximidad.</strong> Las cosas que están cerca parecen un grupo.</li>
+<li><strong>Similitud.</strong> Las cosas con el mismo color o la misma forma parecen ir juntas.</li>
+<li><strong>Simetría.</strong> Las formas simétricas se leen como un solo objeto.</li>
+<li><strong>Paralelismo.</strong> Las líneas paralelas se agrupan.</li>
+<li><strong>Figura y fondo.</strong> Dividimos la escena en un objeto en primer plano y un fondo.</li>
+</ul>
+<p>Los gráficos dependen de estos principios. Las barras contiguas son las que se comparan primero. Los puntos del mismo color se leen como una sola serie. Las líneas de cuadrícula gruesas son malas en parte porque compiten con los datos por el papel de «figura».</p>
+<p>Un matiz: los investigadores han encontrado que estos principios varían entre culturas, así que en parte son aprendidos y no leyes universales del ojo [<a class="cite" href="#ref-kroupin-2025">Kroupin et al. 2025</a>].</p>
+<h3 id="quick-impressions-versus-careful-comparisons">Impresiones rápidas frente a comparaciones cuidadosas</h3>
+<p>Steven Franconeri y sus colegas revisaron décadas de investigación sobre cómo lee la gente los gráficos [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>]. Una de sus conclusiones es que la estadística visual es rápida. De un vistazo puedes saber el tamaño medio de un montón de burbujas, el rango, la tendencia general. Las comparaciones son lentas. «Esta barra es más alta que aquella» exige que tus ojos salten entre las dos, y solo puedes hacer unas pocas comparaciones a la vez.</p>
+<p>Así que quien diseña tiene que guiar la comparación. Si quieres que la gente compare A y B, ponlos uno al lado del otro sobre una línea base común. La posición y la proximidad son señales fuertes. Dar el mismo color a dos barras pero colocarlas lejos una de otra es una señal débil.</p>
+<p>Franconeri también advierte sobre la «maldición del conocimiento». Una vez que conoces el patrón de tu gráfico, ya no puedes dejar de verlo, y das por hecho que tu público también lo ve. A menudo no es así. Resáltalo y escríbelo.</p>
+<h3 id="the-trouble-with-pie-charts">El problema de los gráficos circulares</h3>
+<p>Los gráficos circulares están pensados para mostrar proporciones mediante el ángulo. Pero cuando Drew Skau y Robert Kosara probaron gráficos circulares y de anillo en los que solo una propiedad llevaba los datos, la gente parecía leerlos sobre todo por la longitud del arco y el área, no por el ángulo [<a class="cite" href="#ref-skau-2016">Skau y Kosara 2016</a>]. Las tres son menos precisas que comparar longitudes.</p>
+<p>Antes de seguir leyendo, elige la segunda porción más grande en la <a href="#fig-3-3">Figura 3.3</a> y luego pulsa “Show as sorted bars” (mostrar como barras ordenadas).</p>
+<figure class="viz-fig" id="fig-3-3" data-fig="3.3"></figure>
+<p>Aun así, los gráficos circulares no siempre son malos. Una regla práctica habitual dice que sirven para mostrar las partes de un todo cuando hay menos de cinco porciones. Para cualquier cosa que exija una comparación precisa, usa barras.</p>
+<h2 id="4-choosing-the-right-chart">4. Elegir el gráfico adecuado</h2>
+<p><strong>La versión breve.</strong> El gráfico adecuado depende de dos cosas: cómo son tus datos y qué pregunta te haces. Cuenta las categorías por las que divides, decide qué quieres que la gente compare y la elección casi se hace sola.</p>
+<h3 id="start-with-the-task">Empieza por la tarea</h3>
+<p>Munzner describe las tareas como pares de acción y objetivo [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]. La acción es lo que haces. El objetivo es aquello sobre lo que lo haces.</p>
+<p>Las acciones tienen niveles. En lo más alto, analizas, lo que significa consumir información o producir información nueva. En el medio, buscas. En lo más bajo, consultas: identificar una cosa, comparar algunas o resumirlas todas.</p>
+<p>La búsqueda tiene una estructura ordenada de dos por dos que me resulta útil en la vida diaria:</p>
+<ul>
+<li>Sabes qué quieres y dónde está: <strong>consulta directa</strong>. Buscar una palabra en un diccionario.</li>
+<li>Sabes qué quieres pero no dónde: <strong>localizar</strong>. Encontrar el nombre de un amigo en un gran diagrama de red.</li>
+<li>No sabes qué quieres, pero sabes dónde mirar: <strong>hojear</strong>. Recorrer el principio de una lista ordenada.</li>
+<li>No sabes ninguna de las dos cosas: <strong>explorar</strong>. Mirar un diagrama de dispersión nuevo para ver si hay algo.</li>
+</ul>
+<p>Los objetivos pueden ser el conjunto de datos completo, con tendencias, valores atípicos y rasgos. O un atributo, con su distribución y sus extremos. O las relaciones entre atributos, como la correlación.</p>
+<h3 id="four-ways-to-arrange-a-table">Cuatro formas de organizar una tabla</h3>
+<p>La mayoría de los gráficos cotidianos muestran tablas. Munzner propone cuatro decisiones de diseño para organizarlas, y el número de claves decide en gran parte cuál usar [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>].</p>
+<ol>
+<li><strong>Expresar valores.</strong> Cero claves. Simplemente colocas cada elemento donde dicen sus valores. Con dos valores cuantitativos, eso es un diagrama de dispersión.</li>
+<li><strong>Separar, ordenar y alinear regiones.</strong> Una o más claves. Da a cada categoría su propia región del espacio, pon las regiones en un orden razonable y alinéalas sobre una línea base común. Con una clave categórica y un valor, eso es un gráfico de barras.</li>
+<li><strong>Orientación de los ejes.</strong> Rectilínea, con los ejes x e y de siempre. Paralela, como en las coordenadas paralelas. O radial, como en los gráficos circulares y de radar.</li>
+<li><strong>Densidad de la disposición.</strong> Las disposiciones densas reducen las marcas a píxeles sueltos para que quepan enormes cantidades de datos. Las que llenan el espacio aprovechan cada píxel, como los mapas de árbol (treemaps).</li>
+</ol>
+<h3 id="a-field-guide-to-common-charts">Guía de campo de los gráficos habituales</h3>
+<p>Estos son los idiomas visuales del curso, descritos con el mismo desglose de datos, marca, canales y tarea. El desglose sirve para cualquier gráfico que te encuentres. La <a href="#fig-4-1">Figura 4.1</a> tiene un pequeño ejemplo de cada uno.</p>
+<figure class="viz-fig" id="fig-4-1" data-fig="4.1"></figure>
+
+<table><thead><tr><th>Gráfico</th><th>Datos</th><th>Marca</th><th>Canales</th><th>Útil para</th></tr></thead><tbody><tr><td>Diagrama de dispersión</td><td>0 claves, 2 valores cuantitativos</td><td>Puntos</td><td>Posición horizontal y vertical</td><td>Correlación, grupos, valores atípicos. Cientos de elementos</td></tr><tr><td>Gráfico de barras</td><td>1 clave categórica, 1 valor</td><td>Líneas</td><td>Longitud, más una región por barra</td><td>Comparar y ordenar. De decenas a cientos de barras</td></tr><tr><td>Gráfico de líneas</td><td>1 clave ordenada, 1 valor</td><td>Puntos unidos por líneas</td><td>Posición</td><td>Tendencias a lo largo de una clave ordenada, normalmente el tiempo</td></tr><tr><td>Barras apiladas</td><td>2 claves categóricas, 1 valor</td><td>Líneas apiladas</td><td>Longitud, color para la segunda clave</td><td>Parte del todo por categoría. Solo el segmento inferior es fácil de comparar</td></tr><tr><td>Mapa de calor</td><td>2 claves categóricas, 1 valor</td><td>Áreas</td><td>Color</td><td>Muchas categorías a la vez, pero solo un puñado de tonos de color distinguibles</td></tr><tr><td>Gráfico de flujo (streamgraph)</td><td>1 clave ordenada, 1 clave categórica, 1 valor</td><td>Áreas</td><td>Grosor apilado</td><td>Cómo suben y bajan muchas series con el tiempo</td></tr><tr><td>Matriz de diagramas de dispersión</td><td>Muchos atributos cuantitativos</td><td>Puntos</td><td>Posición, un pequeño diagrama de dispersión por cada par</td><td>Encontrar correlaciones entre muchos atributos</td></tr><tr><td>Coordenadas paralelas</td><td>Muchos atributos cuantitativos</td><td>Líneas</td><td>Posición sobre ejes paralelos</td><td>Patrones entre muchos atributos. El orden de los ejes cambia lo que puedes ver</td></tr><tr><td>Gráfico circular</td><td>1 clave categórica, 1 valor</td><td>Porciones</td><td>Ángulo, área, longitud del arco</td><td>Parte del todo con pocas porciones</td></tr></tbody></table>
+<h3 id="bars-or-lines">¿Barras o líneas?</h3>
+<figure class="viz-fig" id="fig-4-2" data-fig="4.2"></figure>
+<p>Una línea sugiere que lo que hay en el eje horizontal es continuo o al menos ordenado, de modo que se puede leer entre los puntos. Las líneas entre categorías como «manzanas, naranjas, plátanos» insinúan una tendencia que no existe (<a href="#fig-4-2">Figura 4.2</a>). Las barras dicen «estas cosas están separadas». La pregunta que hay que hacerse es si el significado de los datos coincide con lo que da a entender el gráfico.</p>
+<p>Un histograma parece un gráfico de barras, pero no lo es. Un gráfico de barras cuenta cosas por categoría. Un histograma primero corta un número continuo en intervalos y luego cuenta por intervalo, así que el ancho del intervalo es una decisión de diseño que puede ocultar o crear patrones.</p>
+<h3 id="sketch-before-you-build">Bocetar antes de construir</h3>
+<figure class="viz-fig" id="fig-4-3" data-fig="4.3"></figure>
+<p>Para el proyecto de mi equipo Oslo on Two Wheels, una historia de datos sobre las bicicletas públicas de Oslo, usamos el método Five Design-Sheet de Jonathan Roberts y sus colegas [<a class="cite" href="#ref-roberts-2016">Roberts et al. 2016</a>]. Empiezas con una hoja de bocetos rápidos de lluvia de ideas, luego dibujas tres diseños principales distintos y después refinas uno hasta llegar al diseño final. Te obliga a considerar alternativas antes de escribir una sola línea de código, y es barato. El papel es más rápido que cualquier framework.</p>
+<h2 id="5-honest-and-dishonest-charts">5. Gráficos honestos y deshonestos</h2>
+<p><strong>La versión breve.</strong> Un gráfico puede estar hecho con números verdaderos y aun así engañarte. Los trucos habituales son cortar la parte inferior de un eje, omitir el contexto y elegir colores o escalas que exageran. También existe el error contrario. A veces la opción «segura» oculta lo que importa.</p>
+<h3 id="tuftes-lie-factor">El factor de mentira de Tufte</h3>
+<p>Edward Tufte definió una medida sencilla de la honestidad [<a class="cite" href="#ref-tufte-1983">Tufte 1983</a>]:</p>
+<div class="equation" role="math" aria-label="Factor de mentira igual a tamaño del efecto mostrado en el gráfico, dividido entre tamaño del efecto en los datos">
+<span class="eq-lhs" aria-hidden="true">Factor de mentira =</span>
+<math display="block" aria-hidden="true">
+<mfrac>
+<mtext>tamaño del efecto mostrado en el gráfico</mtext>
+<mtext>tamaño del efecto en los datos</mtext>
+</mfrac>
+</math>
+</div>
+<p>Un factor de mentira de alrededor de 1 es honesto. Si las ventas crecieron un 10 % y las barras hacen que parezca un 300 %, el factor de mentira es 30. El principio más amplio de Tufte es la integridad gráfica: mostrar la variación de los datos, no la variación del diseño, y dar contexto.</p>
+<h3 id="cutting-off-the-axis">Cortar el eje</h3>
+<p>El truco clásico es truncar el eje y para que no empiece en cero. Franconeri y sus colegas describen un ejemplo real: un gráfico de inscripciones en un seguro médico que mostraba 6 millones frente a un objetivo de 7 millones [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>]. La proporción real es de 6 a 7. Las barras truncadas hacían que pareciera más bien de 1 a 3.</p>
+<p>Sube el control deslizante “Axis starts at” (el eje empieza en) de la <a href="#fig-5-1">Figura 5.1</a> y observa el factor de mentira.</p>
+<figure class="viz-fig" id="fig-5-1" data-fig="5.1"></figure>
+<p>Michael Correll y sus colegas lo pusieron a prueba directamente. La gente juzgaba las diferencias como mayores en los gráficos truncados, y el efecto se mantenía incluso cuando los gráficos llevaban un símbolo de eje cortado [<a class="cite" href="#ref-correll-2020">Correll et al. 2020</a>]. Señalar el truncamiento no lo deshace.</p>
+<h3 id="but-zero-isnt-always-honest-either">Pero el cero tampoco es siempre honesto</h3>
+<p>Correll también escribió sobre el caso contrario, un gráfico de la temperatura global dibujado sobre un eje que empieza en cero grados Fahrenheit <a href="https://mcorrell.medium.com/an-inconvenient-graph-addc218579e9">consulta su ensayo «An inconvenient graph»</a>. Su factor de mentira es de alrededor de 1. Pero también hace que el calentamiento global parezca una línea plana, lo que oculta un cambio de uno o dos grados con consecuencias enormes. La versión más fiel a la realidad muestra las anomalías de temperatura sobre un eje truncado, con la incertidumbre dibujada. Cambia entre “From 0 °F” (desde 0 °F) y “As anomalies” (como anomalías) en la <a href="#fig-5-2">Figura 5.2</a> para ver las dos.</p>
+<figure class="viz-fig" id="fig-5-2" data-fig="5.2"></figure>
+<p>Así que no hay una regla sencilla. El consejo de Correll y sus colegas se reduce a tres preguntas [<a class="cite" href="#ref-correll-2020">Correll et al. 2020</a>]:</p>
+<ol>
+<li>Asume de forma activa la responsabilidad de elegir el tamaño visual del efecto.</li>
+<li>Pregúntate qué cuenta como un cambio importante en este dominio.</li>
+<li>Pregúntate si el cero es un punto de referencia con sentido. Para recuentos, dinero e inscripciones lo es. Para temperaturas en grados Fahrenheit no lo es.</li>
+</ol>
+<p>El tipo de gráfico también importa. La longitud de una barra codifica su valor, así que una barra truncada miente sobre su propia longitud. Un gráfico de líneas codifica el cambio mediante la posición y la pendiente, así que truncarlo es más fácil de defender.</p>
+<h3 id="months-arent-the-same-length">Los meses no duran lo mismo</h3>
+<p>Algunas distorsiones vienen del calendario y no del gráfico. Febrero tiene 28 días y marzo tiene 31. Imagina una tienda que vende exactamente 100 cosas cada día. Sus totales mensuales son 3100 en enero, 2800 en febrero y 3100 en marzo. En barras, eso se lee como una caída del 10 % en febrero y una recuperación del 11 % en marzo, cuando en realidad no cambió nada. Divide cada total por los días de su mes y obtienes 100 al día, una línea plana, que es lo que de verdad pasó.</p>
+<p>El mismo problema afecta a todo lo que se cuenta en periodos desiguales: un mes con cinco fines de semana en lugar de cuatro, la Semana Santa que cae unas veces en marzo y otras en abril, el 29 de febrero de un año bisiesto. Las estadísticas oficiales lo corrigen. La Oficina del Censo de Estados Unidos ajusta sus ventas minoristas mensuales por «diferencias de festivos y días hábiles», para que un mes corto o un sábado de más no aparezcan como un cambio en el gasto (<a href="https://www.census.gov/retail/marts/how_surveys_are_collected.html">consulta cómo se ajusta la encuesta</a>). Cuando un gráfico compara meses, comprueba si muestra totales o una tasa por día. Por esa razón, en mi mapa de horas de sol de la <a href="#an-example-from-my-own-work">sección 2</a> dividí las horas mensuales por los días de cada mes.</p>
+<h3 id="slices-the-wrong-size">Porciones del tamaño equivocado</h3>
+<p>El Chicago Project on Security and Threats (CPOST) encuestó a adultos estadounidenses sobre la violencia política en junio de 2021 y presentó el resultado como un semicírculo dividido en tres porciones [<a class="cite" href="#ref-cpost-2021">CPOST 2021</a>]. 21 millones de personas, el 8 %, estaban de acuerdo a la vez con que Biden era un presidente ilegítimo y con que el uso de la fuerza estaba justificado para devolver a Trump al poder. El 18 % estaba de acuerdo con una de las dos afirmaciones, y el 74 % con ninguna [<a class="cite" href="#ref-pape-2021">Pape 2021</a>]. Todos los números del gráfico son correctos, y la encuesta aparece completa. Pero las porciones están cortadas con líneas verticales rectas, y un semicírculo es más ancho en el centro, así que sus áreas no siguen a los números. La porción del 8 % ocupa alrededor de un tercio de la figura, un factor de mentira de alrededor de 4. La porción del 74 % ocupa menos de la mitad. Pulsa “Size the slices to the data” (ajustar las porciones a los datos) en la <a href="#fig-5-3">Figura 5.3</a> para ver el mismo gráfico dibujado con honestidad.</p>
+<figure class="viz-fig" id="fig-5-3" data-fig="5.3"></figure>
+<h3 id="leaving-out-the-whole-picture">Dejar fuera el panorama completo</h3>
+<p>A veces el problema está en lo que el gráfico omite, y ese contexto suele perderse por accidente más que por mala intención. Mi mapa de horas de sol de la <a href="#2-from-data-to-picture">sección 2</a> es un ejemplo. Nadie intentaba engañar a nadie. Simplemente yo no sabía que los datos tenían muchas ciudades por país.</p>
+<h3 id="i-built-a-deceptive-chart-on-purpose">Hice un gráfico engañoso a propósito</h3>
+<p>El segundo ejercicio de programación nos pedía hacer un gráfico honesto y luego otro deliberadamente engañoso a partir de los mismos datos. Usé las 1000 mejores películas de IMDB y calculé, por género, la diferencia entre la valoración del público y la puntuación de la crítica.</p>
+<p>La versión honesta era un gráfico de barras divergente en torno a cero, ordenado según la diferencia. El azul indicaba que al público le gustaba más el género, y el rojo que le gustaba más a la crítica. El número de películas detrás de cada barra aparecía impreso sobre ella, y un pie de figura advertía de que algunos géneros tenían muy pocas películas.</p>
+<p>La versión engañosa usaba los mismos números y solo cambiaba decisiones de diseño:</p>
+<ul>
+<li>Ordené por el tamaño de la diferencia, sin tener en cuenta su dirección, y lo titulé «¿Qué géneros son los más polémicos?».</li>
+<li>Eliminé los tamaños de muestra.</li>
+<li>Coloreé las barras como un semáforo, verde, amarillo y rojo, según el tamaño de la diferencia, lo que ocultaba qué lado prefería el género.</li>
+</ul>
+<p>Cambia entre “Honest” (honesto) y “Deceptive” (engañoso) en la <a href="#fig-5-4">Figura 5.4</a>.</p>
+<figure class="viz-fig" id="fig-5-4" data-fig="5.4"></figure>
+<p>Film-Noir, con tres películas, y Thriller, con una, acabaron pareciendo los géneros más polémicos del cine. Todos los números del gráfico eran verdaderos.</p>
+<p>Hacer esto cambió mi forma de leer gráficos. Cada parámetro de codificación y cada transformación de los datos es un punto por donde se puede escapar la honestidad.</p>
+<h2 id="6-color">6. El color</h2>
+<p><strong>La versión breve.</strong> El color son en realidad tres cosas: luminosidad, viveza y tipo de color. La luminosidad y la viveza sirven para «cuánto». El tipo de color, rojo frente a verde frente a azul, sirve para «de qué clase». La popular escala de colores arcoíris incumple ambas reglas, y alrededor de uno de cada doce hombres no distingue algunos de sus colores.</p>
+<h3 id="three-channels-not-one">Tres canales, no uno</h3>
+<p>El color tiene tres canales separados:</p>
+<ul>
+<li>La <strong>luminancia</strong> es lo claro u oscuro que es algo.</li>
+<li>La <strong>saturación</strong> es lo vivo que es, del gris al color pleno.</li>
+<li>El <strong>tono</strong> es lo que solemos llamar «color»: rojo, verde, azul.</li>
+</ul>
+<p>La luminancia y la saturación tienen un orden natural. Más oscuro puede significar más. Por eso son canales de magnitud, adecuados para datos ordenados y cuantitativos. El tono no tiene orden natural. ¿El verde es más que el rojo? Por eso el tono es un canal de identidad, adecuado para categorías.</p>
+<p>Usa pocos colores. Lo ideal son entre tres y nueve pasos, porque quien mira tiene que retener la correspondencia en la memoria de trabajo mientras lee el gráfico.</p>
+<h3 id="what-makes-a-good-color-scale">Qué hace buena una escala de colores</h3>
+<figure class="viz-fig" id="fig-6-1" data-fig="6.1"></figure>
+<p>Para datos continuos necesitas un mapa de colores, un degradado suave de bajo a alto. Dos propiedades son las que más importan (<a href="#fig-6-1">Figura 6.1</a>):</p>
+<ol>
+<li><strong>Luminancia que solo va en una dirección.</strong> De oscuro a claro, sin volver nunca atrás. Así el orden se conserva cuando el gráfico se imprime en escala de grises, y también para la mayoría de los lectores con daltonismo.</li>
+<li><strong>Uniformidad perceptual.</strong> Pasos iguales en los datos deberían verse como pasos iguales en el color. Los investigadores lo miden en espacios de color construidos a partir de experimentos sobre la visión humana, en los que una distancia de uno equivale aproximadamente a una diferencia apenas perceptible.</li>
+</ol>
+<p>El mapa de colores <a href="https://bids.github.io/colormap/">viridis</a>, que va del morado al amarillo pasando por el azul y el verde, se diseñó para cumplir ambas, y por eso se convirtió en el predeterminado de matplotlib [<a class="cite" href="#ref-van-der-walt-2015">van der Walt y Smith 2015</a>]. Sus diseñadores lo comprobaron igual que lo hace el gráfico de pasos de la <a href="#fig-6-1">Figura 6.1</a>: se mide cuánto se desplaza cada pequeño paso a lo largo del mapa en un espacio de color perceptual y se representa. En viridis la línea es casi plana. En jet da saltos. Patrick Cooper y sus colegas hicieron la misma comparación con datos de registros cerebrales: dibujaron un mismo espectrograma en escala de grises, arcoíris, parula de MATLAB, magma, viridis y un mapa divergente rojo–azul, con la curva de luminosidad de cada uno debajo [<a class="cite" href="#ref-cooper-2021">Cooper et al. 2021</a>]. Solo la curva del arcoíris sube y vuelve a bajar sin que los datos den motivo para ello. Compara las filas de jet y magma en la <a href="#fig-6-1">Figura 6.1</a>.</p>
+<p>La imagen de prueba de Peter Kovesi hace visible la misma comprobación sin ningún gráfico [<a class="cite" href="#ref-kovesi-2015">Kovesi 2015</a>]. Superpone una onda fina sobre el mapa de colores y la va desvaneciendo hacia abajo. En un mapa uniforme, la onda se ve igual de bien de un extremo a otro. Donde el mapa tiene un tramo plano, la onda desaparece; donde el mapa da un salto, la onda parece más intensa. Esa es la franja rayada de cada fila de la Figura 6.1: en viridis la onda se ve más o menos igual en todo el recorrido, mientras que en jet casi desaparece en el tramo del cian al verde y destaca en el azul y en el amarillo anaranjado.</p>
+<p>El mismo problema aparece cada vez que un programa mezcla dos colores, ya sea en un degradado, en una animación o en un gráfico que elige colores intermedios. Durante décadas, lo habitual fue mezclar directamente los valores de rojo, verde y azul, y eso produce pasos desiguales y un centro apagado y grisáceo. CIELAB, de 1976, fue el primer espacio de color construido para que las distancias se correspondieran aproximadamente con lo que ve la gente, pero maneja mal los tonos azules. OKLab, que Björn Ottosson publicó en 2020, corrige buena parte de eso sin dejar de ser sencillo de calcular [<a class="cite" href="#ref-ottosson-2020">Ottosson 2020</a>]. Se extendió rápidamente y ahora forma parte de CSS, así que una página web puede pedir directamente <code>linear-gradient(in oklab, …)</code> o colores <code>oklch()</code> [<a class="cite" href="#ref-w3c-css-color-4">W3C 2026</a>]. Las dos últimas filas de la Figura 6.1 mezclan el mismo azul marino y el mismo amarillo de las dos maneras. Mezclado en sRGB, el paso más grande parece casi cinco veces mayor que el más pequeño. Mezclado en OKLab, menos de dos veces, cerca de viridis.</p>
+<h3 id="why-the-rainbow-scale-is-a-problem">Por qué la escala arcoíris es un problema</h3>
+<p>El mapa de colores arcoíris, o «jet», no pasa ninguna de las dos pruebas. Su luminancia sube del azul oscuro al amarillo brillante y luego vuelve a bajar hasta el rojo oscuro, así que en escala de grises los extremos alto y bajo se ven iguales. Sus pasos perceptuales son desiguales. Algunos tramos apenas cambian, mientras que otros, alrededor del amarillo y del cian, dan saltos. Los lectores ven límites nítidos en datos que cambian de forma suave. Compara jet y viridis sobre la misma superficie suave en la <a href="#fig-6-2">Figura 6.2</a> y luego pulsa “Show in greyscale” (mostrar en escala de grises).</p>
+<figure class="viz-fig" id="fig-6-2" data-fig="6.2"></figure>
+<p>Matt Hall mostró el fondo marino frente a Nueva Escocia dibujado con mapas de colores arcoíris, donde las bandas de color parecen curvas de nivel [<a class="cite" href="#ref-hall-2017">Hall 2017</a>]. La estructura venía de la escala de colores, no del fondo marino.</p>
+<p>Las fórmulas, las curvas de luminosidad y las imágenes de prueba son todas aproximaciones de lo que ve la gente. Yang Liu y Jeffrey Heer probaron los mapas de colores directamente con personas [<a class="cite" href="#ref-liu-2018">Liu y Heer 2018</a>]. En tres experimentos en línea con unas 55 personas cada uno, los participantes veían un color de referencia y otros dos colores del mismo mapa, uno con un valor más bajo y otro con uno más alto, y elegían el que estaba más cerca de la referencia. Viridis dio las respuestas más precisas. Jet fue el más lento y el que más errores provocó, y los autores «confirman que un mapa de colores arcoíris ingenuo es el que peor funciona de todos los considerados». Los mapas de un solo tono, como el de azul claro a azul oscuro, aguantaban bien con diferencias grandes pero fallaban más con las pequeñas, así que un mapa bien diseñado que añade tono a la luminosidad sí aporta resolución adicional. Los colores oscuros sobre fondo blanco eran mucho más difíciles de distinguir de lo que predicen las fórmulas de diferencia de color, lo que pone un límite a comprobaciones como el gráfico de pasos de la <a href="#fig-6-1">Figura 6.1</a>. Prueba unas cuantas rondas de su tarea en la <a href="#fig-6-3">Figura 6.3</a>.</p>
+<figure class="viz-fig" id="fig-6-3" data-fig="6.3"></figure>
+<p>Aun así, eso no significa prohibir el arcoíris. Colin Ware, Maureen Stone y Danielle Albers Szafir sostienen que los mapas arcoíris no son del todo malos [<a class="cite" href="#ref-ware-2023">Ware, Stone y Szafir 2023</a>]. Como sus tonos son fáciles de nombrar, sirven para leer un valor concreto con ayuda de una leyenda, y se pueden rediseñar para que tengan uniformidad perceptual.</p>
+<p>El color también tiene significado. El azul para el frío y el rojo para el calor es algo tan familiar que invertirlo le cuesta esfuerzo al lector sin ganar nada a cambio.</p>
+<h3 id="color-blindness">Daltonismo</h3>
+<p>Vemos el color con tres tipos de conos en el ojo, sensibles a longitudes de onda cortas, medias y largas. A grandes rasgos, azul, verde y rojo. Cuando falta un tipo o funciona de otra manera, algunos colores se vuelven difíciles de distinguir. Las formas más comunes son las deficiencias rojo-verde. La protanopía afecta a los conos de onda larga y la deuteranopía a los de onda media. Afectan aproximadamente a 1 de cada 12 hombres y a 1 de cada 200 mujeres de ascendencia del norte de Europa. Usa Simulate (simular) en la <a href="#fig-6-4">Figura 6.4</a> para ver una paleta rojo-verde a través de sus ojos.</p>
+<figure class="viz-fig" id="fig-6-4" data-fig="6.4"></figure>
+<p>Diseñar teniendo esto en cuenta consiste sobre todo en no depender solo del tono:</p>
+<ul>
+<li>Evita combinar rojo con verde, y morado con azul.</li>
+<li>Usa un canal redundante. Varía la luminancia además del tono, o añade formas, patrones o etiquetas directas.</li>
+<li>Usa paletas pensadas para ello, como los esquemas aptos para daltonismo de <a href="https://colorbrewer2.org">ColorBrewer</a>.</li>
+<li>Revisa tu gráfico con un simulador de daltonismo, y también en escala de grises.</li>
+</ul>
+<p>Un mapa de colores cuya luminancia aumenta de forma constante, como viridis, supera la mayoría de estas comprobaciones automáticamente.</p>
+<h2 id="7-interaction">7. Interacción</h2>
+<p><strong>En pocas palabras.</strong> Un gráfico estático te dice algo. Uno interactivo te deja preguntarle cosas. Puedes filtrar, hacer zoom, pasar el cursor para ver detalles, o hacer clic en algo de un gráfico y ver cómo se ilumina en otro. La interacción también cuesta tiempo y atención, y la mayoría de la gente nunca la usa, así que tiene que valer la pena.</p>
+<h3 id="why-make-it-interactive">¿Por qué hacerlo interactivo?</h3>
+<p>Una forma de resumirlo: la visualización le muestra cosas al usuario, la interacción le dice cosas al ordenador. Los argumentos a favor de la interacción:</p>
+<ul>
+<li>Engancha a la gente.</li>
+<li>Ayuda a manejar la complejidad. No puedes mostrarlo todo a la vez, así que dejas que la gente filtre y profundice.</li>
+<li>Permite poner a prueba hipótesis sobre la marcha. Cambias un parámetro y ves qué pasa.</li>
+<li>Puede registrar lo que hiciste, para que puedas volver sobre tus pasos.</li>
+</ul>
+<p>También hay argumentos en contra. La interacción cuesta tiempo. Añade carga cognitiva. Muchos usuarios no interactúan en absoluto. La cifra de que alrededor del 85 % de los lectores no interactúa suele atribuirse al ensayo de Gregor Aisch de 2017 sobre los gráficos interactivos del New York Times [<a class="cite" href="#ref-aisch-2017">Aisch 2017</a>]. Y hay una tensión entre los controles visibles, que ocupan espacio, y los invisibles como pasar el cursor, que nadie descubre.</p>
+<p>Christian Tominski y Heidrun Schumann resumen el equilibrio en una sola regla que llaman el principio de eficiencia: «Las ganancias de usar un enfoque visual interactivo deben superar los recursos computacionales y el esfuerzo humano necesarios para llevar a cabo el análisis» [<a class="cite" href="#ref-tominski-2020">Tominski y Schumann 2020</a>].</p>
+<h3 id="the-mantra">El mantra</h3>
+<p>El mantra de búsqueda visual de información de Ben Shneiderman es probablemente la frase más citada del campo [<a class="cite" href="#ref-shneiderman-1996">Shneiderman 1996</a>]:</p>
+<blockquote>
+<p>Primero una vista general, luego zoom y filtrado, y después detalles bajo demanda.</p>
+</blockquote>
+<p>Muéstralo todo a grandes rasgos. Deja que la gente acote. Da todos los detalles de un elemento solo cuando lo pidan. La <a href="#fig-7-1">Figura 7.1</a> funciona así. Filtra por especie o isla y luego haz clic en un pingüino para ver sus detalles.</p>
+<figure class="viz-fig" id="fig-7-1" data-fig="7.1"></figure>
+<p>Mi tercer ejercicio de programación lo siguió de cerca. La pregunta era qué actores aparecen juntos en películas, usando el top 1000 de IMDB.</p>
+<ul>
+<li><strong>Vista general.</strong> Un diagrama de cuerdas con todos los actores, con cintas para las películas compartidas, junto a una cuadrícula de carteles de películas.</li>
+<li><strong>Zoom y filtrado.</strong> Un rango de años, un deslizador para el número mínimo de películas compartidas y un menú para ordenar. Al hacer clic en una cinta entre dos actores, la cuadrícula de carteles se filtraba a sus películas compartidas. Hacer clic en un cartel hacía lo contrario.</li>
+<li><strong>Detalles bajo demanda.</strong> Al hacer clic en un cartel aparecía un panel con las estrellas de la película.</li>
+</ul>
+<p>Las películas que quedaban fuera del filtro no desaparecían. Se volvían casi transparentes, así que seguías viendo la selección frente a toda la colección. Técnicamente eso es resaltar y no filtrar, y fue una decisión deliberada.</p>
+<p>La <a href="#fig-7-2">Figura 7.2</a> reconstruye el diagrama de cuerdas. Sube “Minimum shared films” (mínimo de películas compartidas) y luego elige una pareja o haz clic en una cinta para ver las películas que comparten.</p>
+<figure class="viz-fig" id="fig-7-2" data-fig="7.2"></figure>
+<p>En el laboratorio previo a ese ejercicio construimos las mismas ideas con menús desplegables y deslizadores que actualizan un gráfico al instante. A esto se le suele llamar consultas dinámicas. Una pequeña lección de aquel laboratorio: cuando filtres, mantén los ejes fijos. Si las escalas saltan cada vez que cambian los datos, no puedes comparar un ajuste del filtro con el siguiente. Desactiva “Keep axes fixed” en la <a href="#fig-7-1">Figura 7.1</a> y vuelve a filtrar para verlo.</p>
+<h3 id="a-taxonomy-of-interactions">Una taxonomía de interacciones</h3>
+<p>Jeffrey Heer y Ben Shneiderman clasificaron las interacciones en tres grupos, con cuatro verbos cada uno [<a class="cite" href="#ref-heer-2012">Heer y Shneiderman 2012</a>]. Yo los recuerdo como especificar, manipular, recordar.</p>
+<ul>
+<li><strong>Especificación de datos y vistas</strong> trata de qué mostrar: visualizar, filtrar, ordenar, derivar.</li>
+<li><strong>Manipulación de vistas</strong> trata de cómo mirarlo: seleccionar, navegar, coordinar, organizar.</li>
+<li><strong>Proceso y procedencia</strong> trata de llevar la cuenta: registrar, anotar, compartir, guiar.</li>
+</ul>
+<p>Un historial de deshacer es «registrar». Un enlace al estado guardado de un panel de control es «compartir». Un recorrido guiado por una historia es «guiar».</p>
+<h3 id="several-views-at-once">Varias vistas a la vez</h3>
+<p>Repartir los datos entre varias vistas se llama facetado. El argumento a favor cabe en pocas palabras: los ojos ganan a la memoria. Comparar dos cosas lado a lado es más fácil que recordar una mientras miras la otra. Munzner describe tres formas de hacerlo [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]:</p>
+<ul>
+<li><strong>Yuxtaponer.</strong> Colocar las vistas una al lado de otra. Los small multiples (múltiplos pequeños), el término de Tufte para una cuadrícula de gráficos pequeños con los mismos ejes, son el ejemplo clásico.</li>
+<li><strong>Particionar.</strong> Dividir los datos según las categorías de un atributo, como un gráfico por cada clase de pasajeros del Titanic.</li>
+<li><strong>Superponer.</strong> Apilar vistas una encima de otra, como Google Maps pone el tráfico sobre las calles.</li>
+</ul>
+<p>La <a href="#fig-7-3">Figura 7.3</a> muestra los mismos datos de las dos maneras. Cambia entre “Superimpose” y “Juxtapose”.</p>
+<figure class="viz-fig" id="fig-7-3" data-fig="7.3"></figure>
+<p>Los costes son menos espacio por vista, movimiento de los ojos entre vistas y desorden cuando se acumulan demasiadas capas.</p>
+<h3 id="linked-highlighting">Resaltado enlazado</h3>
+<p>Cuando las vistas se muestran juntas, se pueden enlazar. Seleccionas algunos elementos en una vista y los mismos elementos se iluminan en todas las demás. Esto también se llama brushing (selección) y enlace. Las vistas no tienen por qué parecerse. Un histograma de temperaturas puede estar enlazado a un modelo 3D de un motor, y al seleccionar las barras más calientes ves en qué parte del motor están.</p>
+<p>Cada vista muestra solo unos pocos atributos, y el resaltado los une. Eso es lo que lo hace tan potente para datos con muchas dimensiones. Una matriz de diagramas de dispersión con brushing enlazado es el ejemplo de manual. Seleccionas un grupo en un diagrama pequeño y ves dónde caen esos puntos en cada otro par de atributos. Arrastra un recuadro en cualquiera de las tres vistas de la <a href="#fig-7-4">Figura 7.4</a>.</p>
+<figure class="viz-fig" id="fig-7-4" data-fig="7.4"></figure>
+<h3 id="focus-and-context">Foco y contexto</h3>
+<p>«Ver los árboles sin perder de vista el bosque». Foco más contexto significa mostrar con todo detalle la parte que te interesa mientras el resto sigue visible alrededor, para que no te desorientes. Un ejemplo común es el gráfico del precio de una acción. Un gráfico grande muestra los meses seleccionados, y una franja fina debajo muestra toda la línea temporal con una ventana que puedes arrastrar y que marca dónde estás. La <a href="#fig-7-5">Figura 7.5</a> usa la misma disposición para el dióxido de carbono en Mauna Loa. Arrastra la ventana de la franja o cambia su tamaño.</p>
+<figure class="viz-fig" id="fig-7-5" data-fig="7.5"></figure>
+<p>Vista general más detalle es otra cosa. Imagina un panel de control con varios niveles: una franja de vista general, un gráfico más detallado y una pequeña tabla para el elemento seleccionado. Cada nivel tiene su propia codificación.</p>
+<p>Encontrarás libros de texto que trazan la línea de otra manera: llaman vista general más detalle al patrón del gráfico de acciones y reservan «foco más contexto» para vistas únicas distorsionadas, como una lente de ojo de pez. La idea de fondo es la misma en ambos casos. Mantén el contexto en pantalla mientras haces zoom.</p>
+<h2 id="8-networks-and-trees">8. Redes y árboles</h2>
+<p><strong>En pocas palabras.</strong> Una red son cosas conectadas con otras cosas: amigos, vuelos, enlaces web. Puedes dibujarla como puntos y líneas, o como una cuadrícula donde cada celda rellena significa «estos dos están conectados». Cada forma funciona mejor para preguntas distintas. Los árboles, como las carpetas de tu ordenador, son un tipo especial de red y tienen sus propios trucos.</p>
+<h3 id="what-people-want-from-a-network">Qué quiere la gente de una red</h3>
+<p>Las tareas con redes son de dos tipos. Las tareas de atributos tratan de los valores en los nodos y los enlaces, como el aeropuerto más concurrido o la conexión con más peso. Las tareas de topología tratan de la propia estructura: caminos, vecinos, nodos centrales, comunidades.</p>
+<p>Ambos tipos se dividen en tres objetivos:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th><span class="sr-only">Objetivo</span></th><th>Basadas en atributos</th><th>Basadas en topología</th></tr></thead><tbody><tr><td><strong>Localizar</strong>, encontrar cosas con una propiedad</td><td>El enlace con mayor peso</td><td>Todos los vecinos de un nodo</td></tr><tr><td><strong>Cuantificar</strong>, contar o estimar</td><td>El número de nodos</td><td>Cuántos enlaces apuntan a un nodo</td></tr><tr><td><strong>Ordenar</strong></td><td>Ordenar los enlaces por peso</td><td>Seguir un camino desde un nodo de partida</td></tr></tbody></table>
+<h3 id="dots-and-lines">Puntos y líneas</h3>
+<p>El dibujo conocido es el diagrama de nodos y enlaces. Una buena disposición intenta:</p>
+<ul>
+<li>minimizar los cruces de aristas, los solapamientos de nodos y las curvas en las aristas</li>
+<li>mantener cerca los nodos conectados y que las aristas tengan longitudes parecidas</li>
+<li>repartir los ángulos entre las aristas que se juntan en un nodo</li>
+<li>dibujar igual las estructuras parecidas, que es la simetría</li>
+<li>usar una cantidad razonable de espacio</li>
+</ul>
+<p>Estos objetivos chocan entre sí. Menos cruces suele significar más espacio. La simetría y las aristas de igual longitud no siempre se pueden tener a la vez. No hay una disposición perfecta, solo compromisos.</p>
+<p>Dos algoritmos salieron una y otra vez.</p>
+<p><strong>La disposición dirigida por fuerzas</strong> trata la red como una simulación física. Las aristas son muelles que acercan los nodos conectados. Cada nodo empuja a todos los demás, como partículas con carga. Partes de posiciones aleatorias, dejas correr la simulación hasta que se estabiliza, y los grupos de nodos muy conectados tienden a juntarse solos. Es flexible y suele quedar bien. También es no determinista, así que obtienes una imagen distinta en cada ejecución. Es lenta con redes grandes, porque cada nodo empuja a todos los demás, aunque trucos como agrupar los nodos lejanos en un quadtree ayudan. Y quien mira lee significado en distancias que no lo tienen.</p>
+<p>En la <a href="#fig-8-1">Figura 8.1</a>, pulsa “Start again from new random positions” para obtener otra disposición, o arrastra un personaje para tirar de los muelles.</p>
+<figure class="viz-fig" id="fig-8-1" data-fig="8.1"></figure>
+<p><strong>La disposición de Sugiyama</strong>, de Kozo Sugiyama y sus colegas en 1981, es para redes con dirección, como un diagrama de flujo o un árbol genealógico [<a class="cite" href="#ref-sugiyama-1981">Sugiyama et al. 1981</a>]. Asigna cada nodo a una capa según su profundidad, reordena los nodos dentro de cada capa para reducir cruces y luego fija las posiciones finales. El resultado se lee con claridad de arriba abajo. No sirve para redes sin una jerarquía natural. La herramienta GraphViz usa este enfoque.</p>
+<h3 id="the-grid-view-adjacency-matrices">La vista en cuadrícula: matrices de adyacencia</h3>
+<p>El otro dibujo principal es la matriz de adyacencia. Cada nodo tiene una fila y una columna, y una celda rellena significa que los dos están conectados. El color puede mostrar la fuerza de la conexión.</p>
+<p>Al principio parece abstracta, pero tiene ventajas reales. No hay líneas que se crucen, así que sigue siendo legible en redes densas donde un diagrama de nodos y enlaces se convierte en una bola de pelo. Puedes responder «¿están conectados A y B?» mirando una sola celda. Los grupos de nodos muy conectados aparecen como bloques oscuros a lo largo de la diagonal, si las filas están en el orden adecuado. La <a href="https://bost.ocks.org/mike/miserables/">matriz de coocurrencia de los personajes de Los miserables</a> de Mike Bostock te deja reordenar las filas y ver cómo los grupos aparecen y desaparecen. La <a href="#fig-8-2">Figura 8.2</a> es una versión de ella. Cambia “Order rows by” y pruébalo.</p>
+<figure class="viz-fig" id="fig-8-2" data-fig="8.2"></figure>
+<p>La principal debilidad son los caminos. Seguir una ruta de A a C pasando por B es natural en un diagrama de nodos y enlaces y un suplicio en una matriz. NodeTrix combina ambos: un diagrama de nodos y enlaces para la estructura general, con los grupos densos dibujados como pequeñas matrices [<a class="cite" href="#ref-henry-2007">Henry, Fekete y McGuffin 2007</a>].</p>
+<p>Oslo on Two Wheels, una historia de datos sobre las bicicletas públicas de Oslo que construí con mi equipo, tiene una matriz origen-destino de viajes en bicicleta. Las zonas de la ciudad van a lo largo de ambos ejes, y cada celda se colorea según el número de viajes entre ellas. Los viajes en bicicleta forman una red densa y ponderada, que es justo lo que las matrices manejan bien. La <a href="#fig-8-3">Figura 8.3</a> muestra la misma idea para todos los viajes de 2025.</p>
+<figure class="viz-fig" id="fig-8-3" data-fig="8.3"></figure>
+<h3 id="flows-between-places">Flujos entre lugares</h3>
+<p>Los diagramas de cuerdas y los diagramas de Sankey son dos opciones más cuando los enlaces llevan una cantidad, como dinero o personas que se mueven entre lugares. Ambos tienen problemas cuando los flujos van en los dos sentidos entre el mismo par, que es lo normal en la migración.</p>
+<p>El kriskograma, presentado por Ningchuan Xiao y Yongwan Chun para datos de migración, resuelve eso directamente [<a class="cite" href="#ref-xiao-2009">Xiao y Chun 2009</a>]. Todos los lugares se colocan en fila sobre un eje horizontal. Cada flujo es un arco semicircular entre dos lugares. Los arcos por encima del eje van en un sentido y los de debajo en el otro, y el grosor de un arco muestra cuántas personas se mudaron. La dirección se ve sin puntas de flecha, y los dos sentidos entre cualquier par quedan visibles a la vez. La <a href="#fig-8-4">Figura 8.4</a> es uno pequeño con siete estados del oeste. Elige un estado en “Focus on” para ver solo sus movimientos.</p>
+<figure class="viz-fig" id="fig-8-4" data-fig="8.4"></figure>
+<p>En el artículo original los kriskogramas eran estáticos y en blanco y negro, y desde entonces se han usado poco. Para un proyecto de seminario de mi máster construí un <a href="https://portfolio.nickmarcha.com/projects/kriskogram/">explorador interactivo de kriskogramas</a> con datos de migración entre estados de EE. UU. de la Oficina del Censo. Me basé en ideas de interacción de una revisión sobre visualización de redes geoespaciales de Sarah Schöttler y sus colegas [<a class="cite" href="#ref-schottler-2021">Schöttler et al. 2021</a>]. De ahí salieron dos funciones:</p>
+<ul>
+<li><strong>Foco ego</strong> elige un estado y filtra la vista a sus vecinos, a uno o más pasos de distancia. Si seleccionas California, por ejemplo, solo quedan los flujos que entran y salen de California.</li>
+<li><strong>Superposición temporal</strong> dibuja varios años uno encima de otro, con el color indicando el año. En un modo animado, unos trazos discontinuos avanzan por cada arco en el sentido del flujo, y su velocidad puede seguir el tamaño del flujo.</li>
+</ul>
+<p>Leer un kriskograma requiere algo de práctica, como una matriz de adyacencia. Una vez conoces la regla de arriba y abajo, patrones como un estado que sobre todo pierde gente hacia sus vecinos saltan a la vista rápidamente.</p>
+<h3 id="trees">Árboles</h3>
+<p>Hay cuatro formas principales de dibujar un árbol. Michael McGuffin y Jean-Marc Robert comparan cuánto espacio necesita cada una [<a class="cite" href="#ref-mcguffin-2010">McGuffin y Robert 2010</a>]. La <a href="#fig-8-5">Figura 8.5</a> dibuja un mismo árbol de carpetas de cada una de esas formas. Elige una con “Draw it as”.</p>
+<figure class="viz-fig" id="fig-8-5" data-fig="8.5"></figure>
+<p><strong>La sangría</strong> es el explorador de archivos. Cada elemento ocupa una fila, y su profundidad se muestra por cuánto se desplaza hacia la derecha. Es genial para leer etiquetas y pésima para ver la forma general de un árbol grande.</p>
+<p><strong>Los dibujos de nodos y enlaces</strong> de árboles tienen un algoritmo clásico, el «árbol ordenado» de Reingold-Tilford [<a class="cite" href="#ref-reingold-1981">Reingold y Tilford 1981</a>]. Sus reglas son poner los nodos de la misma profundidad en el mismo nivel, evitar cruces, compactar los subárboles todo lo posible, dibujar igual los subárboles idénticos y centrar cada padre sobre sus hijos. El problema es que los árboles suelen ensancharse muy deprisa, así que necesitas zoom, filtrado, plegar ramas o una disposición distinta.</p>
+<p><strong>El anidamiento</strong> coloca a los hijos dentro del rectángulo de su padre. La versión más conocida es el mapa de árbol (treemap), inventado por Ben Shneiderman [<a class="cite" href="#ref-shneiderman-1992">Shneiderman 1992</a>], donde el área de cada rectángulo muestra una cantidad como el tamaño de un archivo. Los treemaps aprovechan cada píxel, pero en un treemap plano cuesta ver hasta qué profundidad están anidadas las cosas. Los treemaps acolchados de Jarke van Wijk y Huub van de Wetering lo resuelven con un sombreado que hace que cada nivel parezca un cojín en relieve [<a class="cite" href="#ref-van-wijk-1999">van Wijk y van de Wetering 1999</a>]. Si alguna vez has usado WinDirStat para averiguar qué se está comiendo tu disco duro, has usado un treemap acolchado. Activa “Cushion shading” en la <a href="#fig-8-6">Figura 8.6</a> para ver la diferencia.</p>
+<figure class="viz-fig" id="fig-8-6" data-fig="8.6"></figure>
+<p><strong>Las capas</strong> apilan a los hijos junto a su padre en filas o anillos. Un diagrama de carámbano (icicle) cuelga los niveles uno debajo de otro. Un sunburst curva lo mismo en anillos. Los programadores conocen una versión de esto como el flame graph, donde cada capa es una llamada a una función y su anchura es el tiempo empleado. He usado flame graphs para averiguar por qué una página web se renderizaba despacio. La jerarquía muestra qué componente disparó qué función lenta, algo que una lista plana de tiempos no puede mostrar.</p>
+<h2 id="9-time">9. El tiempo</h2>
+<p><strong>En pocas palabras.</strong> El tiempo es especial porque solo va en un sentido y se repite. Los días, las semanas y las estaciones vuelven. Puedes mostrar el tiempo animando un gráfico, lo cual resulta natural pero dificulta la comparación. O puedes desplegar el tiempo a lo largo de un eje, que lleva un momento leer pero te deja comparar directamente dos momentos cualesquiera.</p>
+<h3 id="space-versus-time">Espacio frente a tiempo</h3>
+<p>Casi cualquier medición solo tiene sentido con un dónde y un cuándo. El precio de un portátil depende de la tienda y de la fecha. Pero el espacio y el tiempo se comportan de forma distinta. Puedes volver caminando al sitio del que viniste. No puedes volver a ayer. El tiempo también tiene ciclos naturales, como las horas, los días de la semana y las estaciones, que el espacio normalmente no tiene. Una buena visualización del tiempo respeta las dos propiedades, la dirección y los ciclos.</p>
+<h3 id="questions-people-ask-about-time">Preguntas que la gente hace sobre el tiempo</h3>
+<p>Alan MacEachren enumeró siete preguntas básicas que puedes hacerles a los datos temporales [<a class="cite" href="#ref-maceachren-1995">MacEachren 1995</a>]. Forman una cadena natural:</p>
+<ol>
+<li><strong>Existencia.</strong> ¿Existe? ¿Se hizo una medición en julio de 1960?</li>
+<li><strong>Ubicación temporal.</strong> ¿Cuándo existe?</li>
+<li><strong>Intervalo de tiempo.</strong> ¿Cuánto dura?</li>
+<li><strong>Textura temporal.</strong> ¿Con qué frecuencia ocurre?</li>
+<li><strong>Ritmo de cambio.</strong> ¿Qué tan rápido cambia?</li>
+<li><strong>Secuencia.</strong> ¿En qué orden pasan las cosas? ¿La explosión fue antes o después del choque?</li>
+<li><strong>Sincronización.</strong> ¿Ocurren las cosas a la vez? ¿Cae mi cumpleaños en lunes de Pascua este año?</li>
+</ol>
+<p>Un diseño que funciona bien para «con qué frecuencia» puede ser inútil para «en qué orden», así que ayuda saber qué pregunta estás respondiendo.</p>
+<h3 id="two-ways-to-show-time">Dos formas de mostrar el tiempo</h3>
+<p>Wolfgang Aigner y sus colegas describen dos correspondencias básicas [<a class="cite" href="#ref-aigner-2011">Aigner et al. 2011</a>].</p>
+<p><strong>Dinámica: el tiempo mostrado como tiempo.</strong> La animación. Probablemente es la correspondencia más natural, porque no hay que hacer ninguna conversión mental, y va bien para seguir movimientos y tendencias. Pero no puedes comparar directamente dos momentos. Para comparar este fotograma con uno de hace diez segundos, tienes que recordar el anterior.</p>
+<p><strong>Estática: el tiempo mostrado como espacio.</strong> El tiempo va en un eje o en otra propiedad visual, y todo está en pantalla a la vez. Tienes que leer el tiempo como espacio, pero puedes comparar directamente dos momentos cualesquiera.</p>
+<p>Prueba las dos en la <a href="#fig-9-1">Figura 9.1</a>. Cambia “Show as” entre “Animation” y “Small multiples”, y compara junio con julio.</p>
+<figure class="viz-fig" id="fig-9-1" data-fig="9.1"></figure>
+<p>La conclusión del curso fue que en la práctica la animación se usa sorprendentemente poco, y que hace falta más interactividad. Un deslizador que te deja avanzar por el tiempo tú mismo queda a medio camino. Mi mapa de horas de sol usaba un deslizador de meses, para que pudieras ir y volver entre meses y compararlos.</p>
+<h3 id="which-visual-properties-can-carry-time">¿Qué propiedades visuales pueden representar el tiempo?</h3>
+<figure class="viz-fig" id="fig-9-2" data-fig="9.2"></figure>
+<ul>
+<li><strong>La posición</strong> es la más común y la más precisa. El tiempo va en el eje x.</li>
+<li><strong>La longitud</strong> muestra duración, como en una línea temporal o un diagrama de Gantt.</li>
+<li><strong>El ángulo</strong> funciona para vistas cíclicas, tipo reloj.</li>
+<li><strong>La conexión</strong>, con líneas o flechas, muestra el orden, de «antes» a «después».</li>
+<li><strong>Las etiquetas</strong> marcan fechas concretas, a menudo combinadas con conexiones.</li>
+<li><strong>El brillo</strong> puede mostrar la antigüedad, con los elementos más viejos desvaneciéndose al fondo.</li>
+</ul>
+<p>El área, la forma y la textura funcionan mal para el tiempo.</p>
+<h3 id="the-space-time-cube">El cubo espacio-tiempo</h3>
+<p>¿Y si necesitas tanto el dónde como el cuándo? El cubo espacio-tiempo, una idea que se remonta al geógrafo Torsten Hägerstrand, pone un mapa en el suelo y hace que el tiempo suba en vertical. Una persona o un vehículo en movimiento se convierte en una línea que asciende por el cubo. Quedarse quieto da una línea vertical. Moverse rápido da una casi plana. Si dos líneas se tocan, dos cosas estuvieron en el mismo lugar al mismo tiempo.</p>
+<p>Pruébalo en la <a href="#fig-9-3">Figura 9.3</a>. El punto rojo es un cruce a las 20:33. Gira el cubo para ver qué línea lo toca de verdad.</p>
+<figure class="viz-fig" id="fig-9-3" data-fig="9.3"></figure>
+<p>Un ejemplo es GeoTime, que usa esto para analizar movimientos [<a class="cite" href="#ref-kapler-2004">Kapler y Wright 2004</a>]. En el ejemplo, unos investigadores que estudiaban un atropello con fuga usaron los registros GPS de cuatro taxis para averiguar cuál pudo haber estado en el lugar. El coste es el habitual del 3D: las cosas se ocultan unas detrás de otras, la perspectiva distorsiona las distancias y tienes que girar la vista para leerla bien.</p>
+<h2 id="10-maps">10. Mapas</h2>
+<p><strong>En pocas palabras.</strong> No puedes aplanar un globo sin estirarlo, igual que no puedes aplanar la cáscara de una naranja sin romperla. Todo mapamundi distorsiona algo: tamaños, distancias, direcciones o formas. Qué mapa es el adecuado depende de lo que necesites. Y el tipo de mapa de datos más popular, en el que los países se colorean según un número, tiene sus propias trampas.</p>
+<h3 id="two-kinds-of-maps">Dos tipos de mapas</h3>
+<p>Un <strong>mapa de referencia</strong> trata de dónde están las cosas: carreteras, ríos, fronteras. La precisión es fundamental, porque la gente lo usa para la ordenación del territorio, los impuestos, la construcción y la navegación.</p>
+<p>Un <strong>mapa temático</strong> pone datos sobre un mapa de referencia para mostrar cómo se reparte algo en el espacio. El mapa del cólera de Snow de la <a href="#1-what-visualization-is">sección 1</a> es un mapa temático. También lo es cualquier mapa electoral que hayas visto.</p>
+<h3 id="projections-you-cant-keep-everything">Proyecciones: no puedes conservarlo todo</h3>
+<p>Una proyección convierte la latitud y la longitud sobre una esfera en x e y sobre una superficie plana. Siempre distorsiona al menos una de cuatro cosas:</p>
+<ul>
+<li><strong>Área.</strong> ¿Son correctos los tamaños?</li>
+<li><strong>Rumbo.</strong> ¿Son correctas las direcciones de la brújula?</li>
+<li><strong>Distancia.</strong> ¿Son correctas las distancias?</li>
+<li><strong>Forma.</strong> ¿Se ven bien las formas a escala local?</li>
+</ul>
+<p>No puedes conservar a la vez la forma y el área. Ese compromiso es el núcleo del diseño de mapas.</p>
+<p>Las proyecciones se agrupan en tres familias, que reciben el nombre de la forma que imaginas envolviendo el globo antes de desenrollarla:</p>
+<p><strong>Cilíndricas</strong>, un tubo alrededor del globo. La proyección de Mercator, de 1569, es la famosa. Conserva los rumbos de la brújula como líneas rectas, así que un marinero puede seguir un rumbo constante dibujado en el mapa. También conserva las formas locales. El precio es el área, que crece enormemente hacia los polos. Groenlandia parece más o menos del tamaño de África, pero África es unas catorce veces más grande. Mercator es estupenda para navegar y una mala elección para un mapamundi de datos.</p>
+<p><strong>Cónicas</strong>, un cono colocado sobre el globo como un sombrero. Van bien para países de latitudes medias. La proyección de Albers conserva correctamente las áreas y es habitual en mapas de Estados Unidos. Las formas y las distancias son casi correctas cerca de dos paralelos elegidos y se van desviando más lejos de ellos.</p>
+<p><strong>Azimutales</strong>, una lámina plana que toca el globo en un punto. La proyección azimutal equidistante conserva correctamente las distancias y las direcciones desde ese punto central, lo cual es útil para dibujar hasta dónde puede volar un avión desde un aeropuerto. La proyección gnomónica convierte los círculos máximos, las rutas más cortas sobre el globo, en líneas rectas.</p>
+<h3 id="seeing-the-distortion">Ver la distorsión</h3>
+<p>En el siglo XIX, Nicolas Tissot ideó una forma de hacer visible la distorsión. Dibujas pequeños círculos idénticos por todo el globo y los proyectas. En Mercator los círculos siguen siendo redondos, porque las formas se conservan, pero se hinchan hacia los polos, porque el área no. En un mapa de áreas iguales todos mantienen la misma área pero se aplastan en elipses. Estos círculos se conocen como la indicatriz de Tissot. Cambia entre cuatro proyecciones en la <a href="#fig-10-1">Figura 10.1</a> para verlos.</p>
+<figure class="viz-fig" id="fig-10-1" data-fig="10.1"></figure>
+<h3 id="the-choropleth-map-and-its-traps">El mapa coroplético y sus trampas</h3>
+<figure class="viz-fig" id="fig-10-2" data-fig="10.2"></figure>
+<figure class="viz-fig" id="fig-10-3" data-fig="10.3"></figure>
+<p>Un mapa coroplético colorea cada región según un valor, como el desempleo por condado. Está por todas partes y tiene dos peligros bien conocidos.</p>
+<p><strong>Correlaciones espurias.</strong> Muchos recuentos brutos simplemente siguen a la población. Un mapa del total de casos de casi cualquier cosa parece un mapa de dónde vive la gente. El <a href="https://xkcd.com/1138/">cómic de xkcd «Heatmap»</a> hace este chiste a la perfección. La solución es normalizar, por ejemplo por cada 100 personas. Cambia “Color by” en la <a href="#fig-10-2">Figura 10.2</a> del recuento bruto a la proporción para ver la diferencia.</p>
+<p><strong>Las regiones grandes gritan.</strong> Una región grande ocupa mucha tinta por poca gente que viva en ella. En un mapa de EE. UU., Montana domina la vista aunque viva muy poca gente allí. Datawrapper tiene una <a href="https://www.datawrapper.de/blog/choroplethmaps">buena guía</a> para hacer bien los mapas coropléticos.</p>
+<p>Un mapa coroplético funciona mejor con una sola variable a la vez, normalizada cuando tenga sentido, con una elección cuidadosa de regiones y colores [<a class="cite" href="#ref-muth-2018">Muth 2018</a>], y con regiones de tamaño parecido. Yo añadiría una proyección de áreas iguales, para que Mercator no haga parecer Escandinavia más importante de lo que es. Mi mapa de horas de sol usaba Equal Earth justo por esa razón.</p>
+<h3 id="alternatives-to-the-choropleth">Alternativas al mapa coroplético</h3>
+<figure class="viz-fig" id="fig-10-4" data-fig="10.4"></figure>
+<ul>
+<li><strong>Los mapas de símbolos</strong> dibujan un símbolo, normalmente un círculo, en cada lugar, con un tamaño según el valor. La geografía real queda al fondo, y las regiones grandes dejan de dominar. Dimensiona los círculos para que su área corresponda al valor, no su radio, como en la <a href="#fig-10-4">Figura 10.4</a>. Nuestro proyecto de bicicletas públicas lo usaba para las estaciones. El principal problema son los símbolos que se solapan.</li>
+<li><strong>Los cartogramas</strong> estiran la propia geografía para que el área de cada región corresponda a su valor, como un mapamundi donde los países tienen un tamaño según su población. Son llamativos pero difíciles de leer, salvo que ya conozcas bien la geografía.</li>
+<li><strong>Los cartogramas en cuadrícula</strong> convierten cada región en una casilla igual, colocada más o menos donde le corresponde. Los mapas electorales de EE. UU. suelen usar un cuadrado por estado. El sesgo del tamaño desaparece, y con él las formas reconocibles.</li>
+<li><strong>Los mapas en cuadrícula</strong>, como los de celdas hexagonales, dividen el área en celdas iguales y las colorean según los datos que contienen.</li>
+<li><strong>Los mapas de densidad de puntos</strong> colocan un punto por cada cierta cantidad de cosas, como un punto por cada 100 personas. Van bien para mostrar agrupaciones, aunque siguen necesitando normalización.</li>
+</ul>
+<h2 id="11-visual-analytics">11. Analítica visual</h2>
+<p><strong>En pocas palabras.</strong> La analítica visual es lo que haces cuando los datos son demasiado grandes y desordenados para una persona o un algoritmo por separado. El ordenador hace los cálculos, la persona mira y dirige, y los dos se turnan. Funciona como un ciclo: muestras algo, seleccionas lo que parece interesante, ves dónde más aparece y repites con herramientas más afinadas.</p>
+<h3 id="why-combine-humans-and-algorithms">Por qué combinar personas y algoritmos</h3>
+<p>Daniel Keim y sus colegas definen la analítica visual como la combinación de análisis automático y visualización interactiva [<a class="cite" href="#ref-keim-2008">Keim et al. 2008</a>]. Su argumento es que los métodos automáticos solo funcionan de forma fiable con problemas bien definidos y bien entendidos. Los datos reales, sobre todo los de simulaciones y mediciones, tienen muchas facetas. Modelos distintos pueden ajustarse igual de bien a los mismos datos y aun así contar historias diferentes sobre ellos. El estadístico Leo Breiman lo llamó el efecto Rashomon, por la película en la que los testigos dan versiones contradictorias del mismo suceso [<a class="cite" href="#ref-breiman-2001">Breiman 2001</a>]. La analítica visual mantiene a una persona en el ciclo para juzgar qué historia se sostiene.</p>
+<p>A veces se le llama ciencia de datos visual. Brilla con datos grandes, con muchos atributos por elemento y que a menudo tienen una dimensión espacial o temporal. La salida de una simulación es el caso típico: millones de celdas de una malla, cada una con temperatura, presión, velocidad y más, a lo largo de muchos pasos de tiempo.</p>
+<h3 id="the-running-example-an-engines-cooling-jacket">El ejemplo de referencia: la camisa de refrigeración de un motor</h3>
+<p>Las clases usaban una simulación del refrigerante que circula por la camisa de refrigeración del motor de un coche. Cada celda del modelo 3D tiene una temperatura, una velocidad y otros valores. Los ingenieros quieren saber dónde se calienta peligrosamente, y por qué.</p>
+<h3 id="four-nested-loops">Cuatro ciclos anidados</h3>
+<p>El grupo de Helwig Hauser en la Universidad de Bergen describe el análisis visual interactivo como cuatro niveles de selección cada vez más potentes [<a class="cite" href="#ref-muigg-2008">Muigg et al. 2008</a>]. Son ciclos anidados, con el nivel uno en el centro. Lo que produce un nivel más profundo vuelve a alimentar al nivel uno. La <a href="#fig-11-1">Figura 11.1</a> dibuja los cuatro ciclos. Elige un nivel para ver qué añade.</p>
+<figure class="viz-fig" id="fig-11-1" data-fig="11.1"></figure>
+<p><strong>Nivel uno, mostrar y seleccionar.</strong> El ciclo más corto. Muestras una vista, haces una selección con brushing y la ves resaltada en las vistas enlazadas. Seleccionas las barras más calientes de un histograma de temperaturas, y el modelo 3D del motor se ilumina donde están esas celdas, con el resto del motor atenuado como contexto. El brushing puede ir de tres maneras. Seleccionar una ubicación y preguntar qué valores hay allí es investigación local. Seleccionar valores y preguntar dónde aparecen es localización de características. Relacionar varios atributos entre sí es análisis multivariante.</p>
+<p>La <a href="#fig-11-2">Figura 11.2</a> hace esto sobre una camisa de refrigeración 2D sencilla. Selecciona las barras más calientes del histograma y mira dónde están esas celdas.</p>
+<figure class="viz-fig" id="fig-11-2" data-fig="11.2"></figure>
+<p><strong>Nivel dos, entre líneas.</strong> Combinas selecciones con lógica: AND, OR y resta. «Caliente AND lento» encuentra los lugares donde el refrigerante se queda quieto y se calienta. Combinar selecciones así va construyendo una descripción precisa de una característica, lo que a veces se llama un lenguaje de definición de características [<a class="cite" href="#ref-doleisch-2003">Doleisch, Gasser y Hauser 2003</a>].</p>
+<p>Pruébalo en la <a href="#fig-11-3">Figura 11.3</a>. La selección A elige las celdas calientes, la B las lentas, y “Combine” las une.</p>
+<figure class="viz-fig" id="fig-11-3" data-fig="11.3"></figure>
+<p><strong>Nivel tres, profundizar.</strong> Algunas cosas interesantes no están en ninguna columna de los datos. Están implícitas. El nivel tres las hace explícitas derivando nuevos atributos y seleccionando sobre ellos. Cada objetivo del usuario tiene un método correspondiente:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lo que quieres ver</th><th>Cómo derivarlo</th></tr></thead><tbody><tr><td>Valores relativos</td><td>Normalización</td></tr><tr><td>Cambio</td><td>Derivadas, como un gradiente de temperatura</td></tr><tr><td>Propiedades que dependen de más de un punto</td><td>Integración a lo largo de un camino o sobre una región</td></tr><tr><td>Propiedades estadísticas</td><td>Estadística descriptiva, como la media o la dispersión a lo largo del tiempo en cada celda</td></tr><tr><td>Cocientes o diferencias</td><td>Cocientes y diferencias</td></tr><tr><td>Cualquier otra cosa</td><td>Minería de datos, como clustering o embeddings</td></tr></tbody></table>
+<p>Por ejemplo, si cada celda tiene 100 pasos de tiempo de temperatura, puedes calcular la desviación estándar de cada celda a lo largo del tiempo y seleccionar las celdas que más fluctúan. Esas podrían sufrir estrés térmico aunque su media parezca normal.</p>
+<p>El nivel tres también tiene selecciones más inteligentes. El brushing angular selecciona líneas en un gráfico de coordenadas paralelas según su pendiente [<a class="cite" href="#ref-hauser-2002">Hauser, Ledermann y Doleisch 2002</a>]. El brushing por similitud te deja esbozar una curva y seleccionar todas las curvas que se le parecen [<a class="cite" href="#ref-muigg-2008">Muigg et al. 2008</a>].</p>
+<p><strong>Nivel cuatro, características específicas de la aplicación.</strong> En el nivel más profundo, las herramientas están hechas para un solo dominio. Un ejemplo es AVOCLA (<a href="#fig-11-4">Figura 11.4</a>), una clasificación de vórtices aórticos para cardiólogos [<a class="cite" href="#ref-meuschke-2016">Meuschke et al. 2016</a>]. Los médicos sospechan que el flujo sanguíneo en remolino en la aorta está relacionado con enfermedades del corazón, pero han clasificado los vórtices a mano, usando propiedades que no están estandarizadas. AVOCLA agrupa las trayectorias que forman cada vórtice y las clasifica de forma semiautomática por tamaño, orientación, forma, momento del latido en que aparecen y posición a lo largo del vaso. Nada de esto serviría para precios de acciones.</p>
+<figure class="viz-fig" id="fig-11-4" data-fig="11.4"></figure>
+<p>La mayor parte del trabajo ocurre en el nivel uno, una especie de regla de Pareto. Solo bajas más cuando el ciclo más sencillo no encuentra lo que necesitas, porque cada nivel más profundo cuesta más cálculo y más conocimiento experto, y es menos general.</p>
+<h2 id="12-sets-and-text">12. Conjuntos y texto</h2>
+<p><strong>En pocas palabras.</strong> Los conjuntos son grupos que pueden solaparse, como «personas que tienen un gato» y «personas que tienen un perro». Los conocidos círculos de un diagrama de Venn dejan de funcionar a partir de tres o cuatro grupos. El texto es aún más difícil, porque las palabras tienen significados que un ordenador no entiende. Las nubes de palabras son la visualización de texto famosa, y tienen más debilidades que virtudes.</p>
+<h3 id="sets">Conjuntos</h3>
+<p>Los datos de conjuntos aparecen en todas partes: a qué géneros pertenece una película, qué síntomas tiene un paciente, qué software usa una persona. Bilal Alsallakh y sus colegas hicieron una revisión del campo y agruparon las tareas en tres niveles [<a class="cite" href="#ref-alsallakh-2014">Alsallakh et al. 2014</a>]. Hay tareas sobre los propios conjuntos, como el tamaño de cada conjunto y cuánto se solapan dos conjuntos. Hay tareas sobre los elementos, como a qué conjuntos pertenece una película concreta. Y hay tareas sobre los atributos de los elementos, como si las películas que son a la vez comedia y drama reciben mejores valoraciones.</p>
+<p><strong>Diagramas de Venn y de Euler.</strong> Ambos dibujan los conjuntos como curvas cerradas, donde el solapamiento significa intersección. Un diagrama de Venn siempre dibuja todos los solapamientos posibles, así que tres conjuntos dan ocho regiones, haya algo en ellas o no. Un diagrama de Euler solo dibuja los solapamientos que existen. Si tus conjuntos son mamíferos, aves y gatos, como en la <a href="#fig-12-1">Figura 12.1</a>, un diagrama de Euler pone los gatos dentro de los mamíferos y deja las aves aparte. Un diagrama de Venn está obligado a incluir una región para gatos que también son aves, y una región vacía sigue sugiriendo «esto podría pasar».</p>
+<figure class="viz-fig" id="fig-12-1" data-fig="12.1"></figure>
+<p>Ambos se vienen abajo rápidamente. Existe un diagrama de Venn de seis conjuntos. Uno famoso, de un artículo sobre el genoma del plátano, está dibujado con plátanos, pero nadie es capaz de leerlo [<a class="cite" href="#ref-dhont-2012">D’Hont et al. 2012</a>]. A veces los diagramas de Euler ni siquiera se pueden dibujar con círculos.</p>
+<p><strong>UpSet</strong> lo resuelve prescindiendo por completo de los círculos [<a class="cite" href="#ref-lex-2014">Lex et al. 2014</a>]. Enumera cada combinación de conjuntos como una fila de una matriz, con puntos que indican qué conjuntos forman parte de la combinación, y dibuja un gráfico de barras con cuántos elementos tiene cada combinación. Escala a muchos conjuntos y te deja ordenar las combinaciones por tamaño (<a href="#fig-12-2">Figura 12.2</a>). Lleva un minuto aprenderlo y después es mucho más útil.</p>
+<figure class="viz-fig" id="fig-12-2" data-fig="12.2"></figure>
+<h3 id="text">Texto</h3>
+<p>Las palabras son un tipo de datos extraño. Para un ordenador son nominales, simples etiquetas. Pero hay decenas de miles, y tienen significado. «Noruega», «Bergen» y «Hardangervidda» están relacionadas. Enero va antes que febrero. «Tenis», «correr» y «piano» son todos aficiones. Nada de eso se ve en las letras.</p>
+<p>Kostiantyn Kucher y Andreas Kerren crearon una gran revisión visual de técnicas de visualización de texto, que es un buen sitio para curiosear [<a class="cite" href="#ref-kucher-2015">Kucher y Kerren 2015</a>]. Lo que la gente quiere del texto se reparte más o menos en cinco tareas:</p>
+<ul>
+<li><strong>Comprender</strong> un documento leyéndolo, con ayuda del resaltado.</li>
+<li><strong>Resumirlo</strong>, para captar la idea general.</li>
+<li><strong>Agrupar</strong> palabras o documentos parecidos.</li>
+<li><strong>Cuantificarlo</strong>, convirtiendo las palabras en números como la frecuencia y el rango.</li>
+<li><strong>Correlacionar</strong> el texto con otros datos. En «A Viz of Ice and Fire», Fred Hohman y sus colegas compararon los diálogos de las escenas de Juego de tronos con la paleta de colores de cada escena [<a class="cite" href="#ref-hohman-2017">Hohman et al. 2017</a>].</li>
+</ul>
+<h3 id="from-words-to-numbers">De palabras a números</h3>
+<p>La mayoría de las visualizaciones de texto empiezan con el mismo proceso:</p>
+<ol>
+<li><strong>Tokenizar.</strong> Dividir el texto en palabras. Decidir qué hacer con los números, los hashtags y los nombres como «Aeropuerto de Flesland».</li>
+<li><strong>Eliminar las palabras vacías</strong> como «the», «of» y «to» en inglés (o «el», «de» y «a» en español), que son frecuentes y no aportan significado.</li>
+<li><strong>Aplicar stemming o lematizar.</strong> Agrupar las distintas formas de una palabra, para que «visualización», «visualizar» y «visualmente» cuenten como una, y «fue» y «iba» se conviertan en «ir».</li>
+<li><strong>Contar.</strong> El resultado es una «bolsa de palabras», una lista de palabras con cuántas veces aparece cada una, sin ningún orden.</li>
+<li>Opcionalmente, <strong>ponderar</strong> los recuentos. TF-IDF da más peso a las palabras comunes en un documento pero raras en el conjunto de la colección, que es como encuentras lo que hace distintivo a un documento.</li>
+</ol>
+<h3 id="word-clouds">Nubes de palabras</h3>
+<p>Una nube de palabras, o nube de etiquetas, dibuja las palabras de una bolsa de palabras con un tamaño de letra según su frecuencia. Los pros y contras están claros.</p>
+<p>Virtudes: va bien para captar rápido la idea general y para encontrar palabras que buscar a continuación.</p>
+<p>Debilidades:</p>
+<ul>
+<li>El tamaño es un canal débil comparado con la posición.</li>
+<li>Las palabras largas parecen más grandes que las cortas con el mismo recuento.</li>
+<li>La disposición es aleatoria, así que no puedes comparar dos nubes.</li>
+<li>La frecuencia bruta a menudo no significa nada. Sin eliminar las palabras vacías, la palabra más grande es «the».</li>
+<li>Se pierde toda la estructura. Una bolsa de palabras no tiene orden ni contexto.</li>
+</ul>
+<p>Un gráfico de barras ordenado con las palabras principales es más preciso, aunque menos bonito. Compara los dos en la <a href="#fig-12-3">Figura 12.3</a> y luego desactiva “Remove stop words”.</p>
+<figure class="viz-fig" id="fig-12-3" data-fig="12.3"></figure>
+<h3 id="keeping-the-context">Conservar el contexto</h3>
+<figure class="viz-fig" id="fig-12-4" data-fig="12.4"></figure>
+<p>Dos técnicas mantienen las palabras en su contexto. Un <strong>árbol de palabras</strong> toma una palabra o frase y muestra todas las continuaciones que la siguen en el texto, como un árbol que se ramifica (<a href="#fig-12-4">Figura 12.4</a>), al estilo de una versión interactiva de una concordancia [<a class="cite" href="#ref-wattenberg-2008">Wattenberg y Viégas 2008</a>]. Las <strong>redes de frases</strong> (phrase nets) dibujan una red de palabras conectadas por un patrón elegido, como «X y Y», que revela emparejamientos en el texto [<a class="cite" href="#ref-van-ham-2009">van Ham, Wattenberg y Viégas 2009</a>].</p>
+<h2 id="13-fields-and-volumes-seeing-inside-things">13. Campos y volúmenes: ver el interior de las cosas</h2>
+<p><strong>En resumen.</strong> Algunos datos son una medición en cada punto del espacio: la temperatura en todo un país, o la densidad del tejido dentro de un cuerpo según una tomografía computarizada. Puedes mostrarlos de tres maneras. Cortar una sección. Extraer una superficie donde el valor cruza un umbral, como el contorno de un hueso. O renderizar todo el volumen como una nube semitransparente, decidiendo qué valores deben brillar y cuáles deben dejar ver a través.</p>
+<h3 id="fields">Campos</h3>
+<p>Un campo son datos continuos, como la temperatura, medidos en puntos discretos de una cuadrícula. Si cada punto contiene un solo número, es un campo escalar. Si contiene una dirección y una intensidad, como el viento, es un campo vectorial.</p>
+<p>Aquí importan dos términos. El <strong>muestreo</strong> consiste en medir algo continuo en puntos separados. La <strong>interpolación</strong> consiste en estimar los valores entre esos puntos. Los tipos más simples son el vecino más cercano, que da resultados en bloques, y la lineal, que traza una línea recta entre muestras. En 2D se convierte en bilineal y en 3D en trilineal. Si muestreas con demasiada separación, los detalles pequeños caen entre las muestras y ninguna interpolación puede recuperarlos.</p>
+<p>Los campos escalares existen en todas las dimensiones:</p>
+<ul>
+<li><strong>1D.</strong> La altura a lo largo de una ruta de senderismo, dibujada como un gráfico de líneas.</li>
+<li><strong>2D.</strong> La temperatura del aire sobre un mapa, mostrada con un mapa de colores, o la elevación mostrada con curvas de nivel en un mapa topográfico.</li>
+<li><strong>3D.</strong> La densidad del tejido dentro de un cuerpo, obtenida con un escáner de TC o de resonancia magnética.</li>
+</ul>
+<h3 id="voxels-and-cells">Vóxeles y celdas</h3>
+<p>En 3D, los datos vienen en una cuadrícula de vóxeles, abreviatura en inglés de «volume elements» (elementos de volumen), igual que un píxel es un elemento de imagen. Un vóxel es una muestra puntual en el espacio, no un cubito. Si agrupas los ocho vóxeles de las esquinas de un cubo pequeño, obtienes una celda, y los valores dentro de la celda se calculan por interpolación trilineal. Son dos maneras de interpretar los mismos datos.</p>
+<h3 id="three-ways-to-show-a-scalar-field">Tres maneras de mostrar un campo escalar</h3>
+<p><strong>Cortes.</strong> Fija una coordenada y muestra el corte en 2D. Es lo que un radiólogo va recorriendo en un visor de TC. Los valores son exactos y nada tapa nada, pero quien mira tiene que armar la forma en 3D en su cabeza.</p>
+<p><strong>Isocontornos.</strong> Elige un valor y muestra dónde los datos son iguales a él. En 2D son isolíneas, como las curvas de nivel de un mapa. En 3D son isosuperficies, como la superficie donde la densidad del tejido es igual a la del hueso. El algoritmo clásico es marching cubes [<a class="cite" href="#ref-lorensen-1987">Lorensen y Cline 1987</a>]. Recorre cada celda y comprueba cuáles de sus ocho esquinas están por encima del umbral. Eso da 256 casos, que por simetría se reducen a 15 básicos, cada uno con un patrón de triángulos ya preparado. Luego interpola a lo largo de las aristas de la celda para colocar los triángulos donde la superficie realmente cruza. El resultado es una superficie nítida, pero solo para un valor. Todo queda dentro o fuera.</p>
+<p><strong>Renderizado directo de volumen.</strong> Olvídate de la superficie y renderiza el volumen en sí, de forma semitransparente, para ver varias estructuras a la vez.</p>
+<p>Prueba las tres en la <a href="#fig-13-1">Figura 13.1</a>. Mueve “Slice” (corte) e “Isovalue” (isovalor), y gira el volumen.</p>
+<figure class="viz-fig" id="fig-13-1" data-fig="13.1"></figure>
+<h3 id="how-a-volume-becomes-an-image">Cómo un volumen se convierte en imagen</h3>
+<figure class="viz-fig" id="fig-13-2" data-fig="13.2"></figure>
+<p>El renderizado directo de volumen sigue un pipeline descrito en el artículo de Marc Levoy de 1988 [<a class="cite" href="#ref-levoy-1988">Levoy 1988</a>]. Imagina un rayo que sale de tu ojo, pasa por cada píxel de la pantalla y atraviesa el volumen de lado a lado, tomando muestras a intervalos regulares (<a href="#fig-13-2">Figura 13.2</a>):</p>
+<ol>
+<li><strong>Reconstrucción.</strong> Estima el valor en cada punto de muestreo a partir de los vóxeles que lo rodean, normalmente por interpolación trilineal. Existen filtros más sofisticados. Stephen Marschner y Richard Lobb diseñaron una señal de prueba que muestra lo mal que puede funcionar la interpolación simple [<a class="cite" href="#ref-marschner-1994">Marschner y Lobb 1994</a>].</li>
+<li><strong>Clasificación.</strong> Decide qué significa cada valor y cómo debe verse. Una función de transferencia asigna a cada valor un color y una opacidad. La piel puede ser tenue y transparente; el hueso, blanco y sólido. Diseñar esa función es la parte más difícil. Joe Kniss y sus colegas mostraron que usar también la rapidez con que cambia el valor, el gradiente, ayuda a separar los límites entre materiales [<a class="cite" href="#ref-kniss-2002">Kniss, Kindlmann y Hansen 2002</a>].</li>
+<li><strong>Sombreado.</strong> Añade iluminación para que las superficies parezcan tridimensionales. Los modelos de iluminación necesitan saber hacia dónde mira una superficie. En un volumen, el gradiente de los datos apunta en esa dirección, así que hace de normal de la superficie.</li>
+<li><strong>Composición.</strong> Combina todas las muestras a lo largo del rayo en el color de un solo píxel.</li>
+</ol>
+<p>A diferencia del trazado de rayos que se usa en el cine y los videojuegos, aquí los rayos no rebotan ni se desvían. Cada muestra simplemente añade algo de color y bloquea parte de la luz que viene de detrás.</p>
+<h3 id="two-details-that-matter">Dos detalles que importan</h3>
+<p><strong>¿Clasificar antes o después de interpolar?</strong> Si aplicas primero la función de transferencia a cada vóxel y luego mezclas los colores, los detalles finos pueden desaparecer. Supongamos que solo la densidad 50 debe brillar en rojo, y dos vóxeles vecinos tienen densidades 0 y 100. Los dos son transparentes, así que al mezclarlos el resultado es transparente, y la membrana de densidad 50 que hay entre ellos desaparece. Si interpolas primero las densidades, el rayo pasa por 50 y la capta. Mezclar colores no es lo mismo que colorear valores mezclados. El segundo enfoque, el postinterpolativo, es el estándar actual.</p>
+<p><strong>¿De delante hacia atrás o de atrás hacia delante?</strong> La composición puede empezar por el extremo lejano del rayo y pintar cada muestra encima del resultado, como capas de pintura. O puede empezar en el ojo y añadir muestras detrás de lo que ya hay, llevando la cuenta de lo opaco que se ha vuelto el píxel. Las dos dan la misma imagen. De delante hacia atrás tiene una gran ventaja: cuando el píxel ya es casi opaco, todo lo que está detrás es invisible, así que puedes parar antes. Ese truco se llama terminación temprana del rayo.</p>
+<p>Prueba ambas cosas en la <a href="#fig-13-3">Figura 13.3</a>. Mueve “Glowing density” (densidad que brilla) en la mitad superior y avanza paso a paso por “Samples processed” (muestras procesadas) en la mitad inferior.</p>
+<figure class="viz-fig" id="fig-13-3" data-fig="13.3"></figure>
+<p>También hay formas más simples de componer. <strong>Primer impacto</strong> muestra la primera muestra que supera un umbral. <strong>Proyección de máxima intensidad</strong> muestra la muestra más brillante del rayo, algo muy usado para vasos sanguíneos llenos de contraste. <strong>Promediar</strong> da algo parecido a una radiografía.</p>
+<p>En la <a href="#fig-13-4">Figura 13.4</a>, edita la función de transferencia y luego cambia “Compositing” a “Maximum intensity projection” o “Average”.</p>
+<figure class="viz-fig" id="fig-13-4" data-fig="13.4"></figure>
+<h2 id="14-flow">14. Flujo</h2>
+<p><strong>En resumen.</strong> El aire que pasa sobre un ala, la sangre por una arteria, el viento sobre un país. Los datos de flujo son una dirección y una velocidad en cada punto. Antes, los ingenieros los hacían visibles con humo, tinte e hilos en túneles de viento. Hoy los simulan por computadora y dibujan líneas y texturas que imitan aquellos viejos experimentos.</p>
+<h3 id="where-flow-data-comes-from">De dónde salen los datos de flujo</h3>
+<p>Hay dos fuentes. La <strong>dinámica de fluidos experimental</strong> hace visible un flujo real alrededor de un modelo a escala, como el humo en un túnel de viento. La <strong>dinámica de fluidos computacional</strong> simula el flujo resolviendo las ecuaciones de Navier-Stokes y luego visualiza el resultado. Muchos de los métodos computacionales se inspiraron en los experimentales [<a class="cite" href="#ref-post-1993">Post y van Walsum 1993</a>].</p>
+
+<table><thead><tr><th>Experimento físico</th><th>Cómo funciona</th><th>Equivalente por computadora</th></tr></thead><tbody><tr><td>Hilos (tufts)</td><td>Hilos cortos sujetos por un extremo se alinean con el flujo local</td><td>Glifos de flecha en una cuadrícula, lo que se llama un hedgehog plot</td></tr><tr><td>Rastros de aceite</td><td>El aceite untado sobre una superficie es arrastrado formando vetas</td><td>Métodos de textura como la line integral convolution</td></tr><tr><td>Inyección de tinte o humo</td><td>Liberado desde un punto, traza el flujo aguas abajo</td><td>Líneas de traza a partir del seguimiento de partículas</td></tr><tr><td>Velocimetría por imágenes de partículas</td><td>Una lámina de láser ilumina partículas diminutas. Dos fotos tomadas con un instante de diferencia muestran cuánto se movió cada una</td><td>Un campo vectorial medido en una cuadrícula</td></tr><tr><td>Sombrografía y schlieren</td><td>La luz se desvía al atravesar aire de distinta densidad, lo que revela ondas de choque y columnas de calor</td><td>Campos escalares derivados, como la densidad, dibujados con color o renderizado de volumen</td></tr></tbody></table>
+<h3 id="two-ways-to-simulate">Dos maneras de simular</h3>
+<p>Una simulación puede observar el flujo desde puntos fijos o viajar con él. El enfoque <strong>euleriano</strong> registra la velocidad en puntos fijos de la cuadrícula mientras el fluido pasa por ellos, así que magnitudes como la densidad en la cuadrícula salen gratis. El enfoque <strong>lagrangiano</strong> sigue partículas individuales mientras se mueven, así que sus trayectorias salen gratis, pero las propiedades del fluido en su conjunto son más difíciles de obtener.</p>
+<h3 id="following-the-flow-step-by-step">Seguir el flujo, paso a paso</h3>
+<p>Para dibujar una línea que siga el flujo, empiezas en un punto, miras la velocidad allí, das un paso pequeño y repites. Esto es integración numérica, y la manera de dar cada paso importa mucho.</p>
+<p>La <strong>integración de Euler</strong> da un paso recto en la dirección de la flecha donde estás. En un flujo curvo se pasa de largo. En un flujo que gira en círculo, describe una espiral hacia fuera, como si en el centro hubiera una fuente que no existe. Su error disminuye en proporción al tamaño del paso.</p>
+<p><strong>Runge-Kutta 2</strong> da primero medio paso, mide la velocidad en ese punto medio, luego vuelve al inicio y da el paso completo usando la velocidad del punto medio. Es el doble de trabajo por paso, y el error disminuye con el cuadrado del tamaño del paso.</p>
+<p><strong>Runge-Kutta 4</strong> hace cuatro mediciones de prueba, al inicio, dos veces en el punto medio y al final, y da un paso con un promedio ponderado. Es cuatro veces el trabajo, y el error disminuye con la cuarta potencia del tamaño del paso. Es la opción estándar para flujos complejos.</p>
+<p>La <a href="#fig-14-1">Figura 14.1</a> ejecuta los tres métodos durante una vuelta de un flujo que gira en círculo. Aumenta el “Step size” (tamaño del paso).</p>
+<figure class="viz-fig" id="fig-14-1" data-fig="14.1"></figure>
+<h3 id="four-kinds-of-lines">Cuatro tipos de líneas</h3>
+<p>Es fácil confundirlas, y la diferencia solo se nota cuando el flujo cambia con el tiempo. Imagina una chimenea en un día en que el viento cambia de dirección constantemente, como en la <a href="#fig-14-2">Figura 14.2</a>:</p>
+<ul>
+<li>Una <strong>línea de corriente</strong> se dibuja sobre una instantánea congelada del flujo. En un instante dado, empiezas en un punto y sigues las flechas. Muestra hacia dónde va el flujo en este momento. Piensa en las líneas de viento de un mapa del tiempo al mediodía.</li>
+<li>Una <strong>trayectoria</strong> sigue a una partícula a lo largo del tiempo. Es el recorrido real de una sola bocanada de humo, o una foto de larga exposición de una sola partícula luminosa.</li>
+<li>Una <strong>línea de traza</strong> une todas las partículas que han pasado por un punto fijo. Es la columna de humo visible. Cuando el viento gira, el humo más antiguo sigue derivando en la dirección anterior, así que la columna registra la historia del viento en la chimenea y no es la trayectoria de ninguna bocanada concreta.</li>
+<li>Una <strong>línea temporal</strong> une partículas liberadas en el mismo momento, como una fila de burbujas de hidrógeno liberadas a lo largo de un alambre, y muestra cómo se dobla esa línea mientras avanza.</li>
+</ul>
+<figure class="viz-fig" id="fig-14-2" data-fig="14.2"></figure>
+<p>En un flujo estacionario, que nunca cambia, las líneas de corriente, las trayectorias y las líneas de traza son idénticas.</p>
+<p>Colocar las líneas de corriente es un problema en sí mismo. Con muy pocas te pierdes detalles. Con demasiadas, todo se vuelve un amasijo. El método de Bruno Jobard y Wilfrid Lefer mantiene las líneas espaciadas de manera uniforme. Inicia líneas nuevas a una distancia fija de las existentes y detiene una línea cuando se acerca demasiado a una vecina [<a class="cite" href="#ref-jobard-1997">Jobard y Lefer 1997</a>].</p>
+<h3 id="points-where-the-flow-stops">Puntos donde el flujo se detiene</h3>
+<p>Los puntos críticos son aquellos donde la velocidad es cero, y organizan todo el flujo. En una <strong>fuente</strong>, el flujo se dispersa hacia fuera. En un <strong>sumidero</strong>, converge. En un <strong>punto de silla</strong>, entra por una dirección y sale por otra. Alrededor de un <strong>centro</strong>, gira en círculos. Encontrarlos da un esqueleto del flujo, a menudo mucho más simple que la imagen completa.</p>
+<h3 id="textures-that-show-everything-at-once">Texturas que lo muestran todo a la vez</h3>
+<figure class="viz-fig" id="fig-14-3" data-fig="14.3"></figure>
+<figure class="viz-fig" id="fig-14-4" data-fig="14.4"></figure>
+<p>Las líneas pueden pasar por alto lo que ocurre entre ellas. Los métodos de textura, en cambio, cubren toda la imagen:</p>
+<ul>
+<li><strong>Spot noise</strong> esparce miles de manchas pequeñas, cada una estirada a lo largo del flujo, de modo que los trazos superpuestos revelan la dirección [<a class="cite" href="#ref-van-wijk-1991">van Wijk 1991</a>].</li>
+<li><strong>Line integral convolution</strong>, o LIC, parte de ruido aleatorio en blanco y negro. Para cada píxel traza una línea de corriente corta y promedia el ruido a lo largo de ella, así que los píxeles de la misma línea de corriente acaban pareciéndose. El ruido se difumina en vetas que siguen el flujo, igual que el aceite sobre un modelo en un túnel de viento [<a class="cite" href="#ref-cabral-1993">Cabral y Leedom 1993</a>].</li>
+<li><strong>Image-based flow visualization</strong>, o IBFV, deforma una imagen a lo largo del flujo en cada fotograma y le mezcla ruido nuevo. Produce animaciones fluidas a velocidad interactiva, y permite inyectar tinte virtual [<a class="cite" href="#ref-van-wijk-2002">van Wijk 2002</a>]. Hay una <a href="https://www.win.tue.nl/~vanwijk/ibfv/">demo en el sitio del autor</a>.</li>
+</ul>
+<p>La contrapartida es que las texturas muestran todo el campo, pero dejan menos explícitas las trayectorias individuales y el sentido del flujo a lo largo de cada veta. Compara las flechas y la textura en la <a href="#fig-14-3">Figura 14.3</a>.</p>
+<h2 id="15-communicating-with-data">15. Comunicar con datos</h2>
+<p><strong>En resumen.</strong> Un gráfico que haces para explorar tus propios datos y uno que haces para contarle algo a otra persona son trabajos distintos. Para comunicar, el gráfico tiene que ser legible, a menudo ayuda que sea memorable y suele funcionar mejor dentro de una historia. Y cada decisión de diseño empuja las conclusiones de la gente, lo pretendas o no.</p>
+<h3 id="exploring-versus-presenting">Explorar frente a presentar</h3>
+<p>Robert Kosara señala que la mayor parte de la investigación en visualización trata sobre el análisis, donde le haces muchas preguntas a los datos [<a class="cite" href="#ref-kosara-2016">Kosara 2016</a>]. Para eso conviene usar gráficos conocidos y generales que escalen bien, como los gráficos de barras y los diagramas de dispersión. Presentar es distinto. Quieres transmitir una idea y que se quede, y eso justifica técnicas que un analista nunca usaría, como anotaciones, resaltados y un orden de lectura deliberado.</p>
+<h3 id="making-a-chart-readable">Hacer que un gráfico sea legible</h3>
+<figure class="viz-fig" id="fig-15-1" data-fig="15.1"></figure>
+<figure class="viz-fig" id="fig-15-2" data-fig="15.2"></figure>
+<p>Algunas técnicas concretas:</p>
+<ul>
+<li><strong>Inclinar a 45 grados (banking).</strong> Las personas juzgan con más precisión la pendiente de las líneas cuando rondan los 45 grados, así que puedes elegir la relación de aspecto del gráfico para acercarte a eso [<a class="cite" href="#ref-cleveland-1988">Cleveland, McGill y McGill 1988</a>]. Pulsa “Bank to 45°” en la <a href="#fig-15-1">Figura 15.1</a> para probarlo. Trabajos posteriores de Justin Talbot y sus colegas mostraron que no es una regla estricta [<a class="cite" href="#ref-talbot-2012">Talbot, Gerth y Hanrahan 2012</a>].</li>
+<li><strong>Buenas marcas en los ejes.</strong> Talbot y sus colegas formalizaron qué hace buenas las etiquetas de un eje. Simplicidad significa números redondos, como múltiplos de 10, 5 o 2. Cobertura significa que las etiquetas lleguen cerca de los extremos de los datos. Densidad significa ni demasiadas ni demasiado pocas. Legibilidad significa texto horizontal con espacio para respirar [<a class="cite" href="#ref-talbot-2010">Talbot, Lin y Hanrahan 2010</a>].</li>
+<li><strong>Escala logarítmica o eje cortado</strong> para datos que abarcan muchos órdenes de magnitud. Una escala logarítmica permite compararlo todo directamente, pero necesita valores mayores que cero y un lector que la entienda. Una escala lineal cortada es más conocida, pero hace trabajar más al lector.</li>
+<li><strong>Proporción de tinta de datos.</strong> Tufte defendía maximizar la parte de la tinta que muestra datos, lo que implica quitar líneas de cuadrícula gruesas, bordes y efectos 3D [<a class="cite" href="#ref-tufte-1983">Tufte 1983</a>].</li>
+<li><strong>Etiquetas directas en lugar de leyendas.</strong> Una leyenda obliga al lector a mirar de un lado a otro y a retener la correspondencia en la memoria de trabajo. Escribir el nombre de cada línea al final de esta elimina ese trabajo [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>]. Compara las dos opciones en la <a href="#fig-15-2">Figura 15.2</a>.</li>
+</ul>
+<h3 id="chart-junk-and-when-it-isnt-junk">Chart junk, y cuándo no es basura</h3>
+<figure class="viz-fig" id="fig-15-3" data-fig="15.3"></figure>
+<p>Tufte llamó «chart junk» (basura gráfica) a la decoración que no muestra datos y quería eliminarla. La investigación posterior es más indulgente. Scott Bateman y sus colegas descubrieron que los gráficos adornados, como el famoso «Monstrous Costs» de Nigel Holmes, con sus barras dentro de la boca de un monstruo (<a href="#fig-15-3">Figura 15.3</a>), se leían con una precisión parecida a la de los gráficos sobrios y se recordaban mejor [<a class="cite" href="#ref-bateman-2010">Bateman et al. 2010</a>]. Los patrones y las texturas, que a menudo se descartan como basura, ayudan a los lectores que no distinguen bien los colores.</p>
+<p>La regla con la que me quedé: la decoración relacionada con los datos ayuda a la memoria y al interés, y la que no tiene relación con ellos distrae. «Iraq’s Bloody Toll», de Simon Scarr para el South China Morning Post, puso un gráfico de barras boca abajo y lo coloreó de rojo sangre, de modo que las barras gotean por la página. No se añade nada. La propia codificación transmite la emoción.</p>
+<h3 id="what-makes-a-chart-memorable">Qué hace memorable un gráfico</h3>
+<p>Michelle Borkin y sus colegas mostraron a personas miles de visualizaciones reales y comprobaron cuáles recordaban [<a class="cite" href="#ref-borkin-2013">Borkin et al. 2013</a>]. Las visualizaciones memorables solían:</p>
+<ul>
+<li>incluir un objeto reconocible, como una persona o un animal</li>
+<li>ser visualmente densas</li>
+<li>tener una proporción de tinta de datos baja, es decir, mucha «basura»</li>
+<li>usar muchos colores</li>
+<li>usar un tipo de gráfico poco común</li>
+</ul>
+<p>Un estudio posterior encontró que lo que más recuerda la gente son los títulos, y que los pictogramas, bien usados, ayudan al reconocimiento sin perjudicar la comprensión [<a class="cite" href="#ref-borkin-2016">Borkin et al. 2016</a>]. Borkin y sus colegas lo dicen sin rodeos: una visualización más memorable no es necesariamente una más comprensible [<a class="cite" href="#ref-borkin-2013">Borkin et al. 2013</a>]. Que sea memorable importa sobre todo cuando te diriges al público general, que ve un gráfico una sola vez. Un analista que mira un panel de control todos los días necesita precisión.</p>
+<h3 id="engagement-and-emotion">Interés y emoción</h3>
+<p>«Engagement» (implicación o interés) es una palabra difusa. Kevin Doherty y Gavin Doherty proponen un marco que la divide en tres [<a class="cite" href="#ref-doherty-2018">Doherty y Doherty 2018</a>]. La implicación cognitiva es pensar: el esfuerzo y la atención que alguien pone. La implicación conductual es actuar: hacer clic, desplazarse y explorar. La implicación emocional es sentir.</p>
+<p>La emoción suele medirse en dos escalas. La valencia es lo agradable que resulta algo, y la activación, lo intenso. Helen Kennedy y Rosemary Lucy Hill entrevistaron a personas corrientes sobre los gráficos que encuentran en su vida diaria y descubrieron que las emociones moldean cómo la gente se relaciona con los números, desde el placer ante un gráfico bonito hasta la desconfianza hacia una fuente [<a class="cite" href="#ref-kennedy-2018">Kennedy y Hill 2018</a>]. Un estudio de 2024 encontró que incluso datos sin ningún significado con tendencia al alza hacen que la gente se sienta mejor que una tendencia a la baja, y que más varianza la pone más tensa [<a class="cite" href="#ref-blair-2024">Blair, Wang y Perin 2024</a>]. Los diseñadores pueden cambiar esa sensación con los límites y las escalas de los ejes, y precisamente por eso deben tener cuidado.</p>
+<h3 id="telling-stories">Contar historias</h3>
+<figure class="viz-fig" id="fig-15-4" data-fig="15.4"></figure>
+<p>La visualización narrativa combina la narración con los datos [<a class="cite" href="#ref-segel-2010">Segel y Heer 2010</a>]. Edward Segel y Jeffrey Heer estudiaron decenas de ejemplos periodísticos y encontraron siete géneros: estilo revista, gráfico anotado, póster dividido, diagrama de flujo, cómic, presentación de diapositivas, y película o animación.</p>
+<p>También describen un espectro. En un extremo, las historias guiadas por el autor tienen un orden fijo, mucha explicación y poca interacción, como un documental. En el otro, las historias guiadas por el lector no tienen un orden fijo y sí mucha interacción, como un panel de control. Entre ambos hay tres estructuras habituales (<a href="#fig-15-4">Figura 15.4</a>):</p>
+<ul>
+<li><strong>La copa de martini.</strong> Un tallo estrecho, guiado por el autor, cuenta primero la historia, y luego la copa se abre a la exploración libre.</li>
+<li><strong>La presentación interactiva.</strong> El autor controla el orden de las diapositivas, pero los lectores pueden explorar dentro de cada una.</li>
+<li><strong>La historia con desglose (drill-down).</strong> El autor fija un tema general y los lectores eligen qué partes abrir.</li>
+</ul>
+<p>Los ejemplos reales cubren todo el espectro. El artículo del New York Times <a href="https://www.nytimes.com/interactive/2023/12/14/opinion/my-life-with-long-covid.html">«My Life With Long Covid»</a> está guiado por el autor. El <a href="https://www.zeit.de/politik/deutschland/2019-05/east-west-exodus-migration-east-germany-demography">éxodo Este-Oeste</a> de Die Zeit funciona como una presentación interactiva. El <a href="https://www.oecdbetterlifeindex.org/">Better Life Index</a> de la OCDE está guiado por el lector y te deja ponderar lo que te importa. Segel y Heer concluyeron que las historias de datos suelen funcionar mejor con interacción limitada en puntos de control.</p>
+<p>¿Por qué historias? Los divulgadores científicos solían dar por hecho un «modelo del déficit»: dale a la gente suficiente información y sabrá qué hacer. Pero la gente también decide según sus objetivos, valores y creencias. Una historia conecta los datos con todo eso.</p>
+<h3 id="framing">Encuadre</h3>
+<p>Cada decisión en un gráfico es una decisión editorial: qué datos incluir, cómo codificarlos, qué poner en el título, qué resaltar. Jessica Hullman y Nicholas Diakopoulos lo llaman retórica de la visualización [<a class="cite" href="#ref-hullman-2011">Hullman y Diakopoulos 2011</a>]. Los mismos datos, encuadrados de dos maneras, llevan a la gente a conclusiones distintas. No puedes evitar el encuadre. Sí puedes ser consciente de él y honesto al respecto.</p>
+<h2 id="16-uncertainty">16. Incertidumbre</h2>
+<p><strong>En resumen.</strong> Casi todos los números vienen con alguna duda: error de medición, un pronóstico que podría ir en varias direcciones, datos que faltan. Mostrar esa duda es más honesto y ayuda a tomar mejores decisiones. También es difícil, porque la gente interpreta mal las representaciones de incertidumbre todo el tiempo, incluso los expertos.</p>
+<h3 id="what-uncertainty-is">Qué es la incertidumbre</h3>
+<p>Una definición práctica sencilla es una estimación cuantitativa del error presente en los datos. Vale la pena separar dos ideas relacionadas:</p>
+<ul>
+<li>La <strong>exactitud</strong> es lo cerca que está una medición del valor real.</li>
+<li>La <strong>precisión</strong> es lo cerca que están entre sí mediciones repetidas de lo mismo.</li>
+</ul>
+<p>Son independientes. Piensa en dardos, como en la <a href="#fig-16-1">Figura 16.1</a>. Si todos tus dardos quedan en un grupo apretado, eres preciso. Un grupo en el centro de la diana es preciso y exacto. Un grupo apretado en la esquina equivocada es fallar con precisión.</p>
+<figure class="viz-fig" id="fig-16-1" data-fig="16.1"></figure>
+<h3 id="two-kinds-of-uncertainty">Dos tipos de incertidumbre</h3>
+<p>La incertidumbre <strong>epistémica</strong> nace de la falta de conocimiento; el nombre viene de la palabra griega para «conocimiento». Abarca las malas mediciones, los datos que faltan y los modelos deficientes. Puedes reducirla calibrando tus instrumentos, recogiendo más datos o construyendo un modelo mejor.</p>
+<p>La incertidumbre <strong>aleatoria</strong> nace del azar; el nombre viene de la palabra latina para «dado». Abarca el ruido aleatorio de medición, la variación natural y la dispersión de un pronóstico. Es difícil de reducir, porque forma parte de aquello que estás midiendo.</p>
+<h3 id="why-bother">¿Para qué molestarse?</h3>
+<p>Franconeri y sus colegas lo expresan bien: sin entender la incertidumbre, la gente no puede calibrar su idea de cuán fiable es un patrón o una afirmación [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>].</p>
+<p>Pero hay razones honestas por las que la gente la deja fuera. Puede ser difícil de interpretar. El gráfico puede ser ya complejo. Y puede restar confianza, porque algunos lectores toman la incertidumbre visible como señal de un análisis flojo. Jessica Hullman entrevistó a autores y encontró que lo normal es omitir la incertidumbre. Muchos creen que su gráfico muestra una señal, que su análisis ya la ha validado y que la incertidumbre solo la difuminaría [<a class="cite" href="#ref-hullman-2020">Hullman 2020</a>].</p>
+<h3 id="the-challenges">Los retos</h3>
+<p>Destacan cinco:</p>
+<ol>
+<li>Varía según el ámbito. Un 70 % de probabilidad de lluvia es algo familiar. La incertidumbre sobre dónde termina un tumor es otra cosa.</li>
+<li>Los canales visuales son limitados. Si la posición y el color ya muestran los datos, queda poco para la incertidumbre.</li>
+<li>La incertidumbre en sí es compleja, con muchos tipos y fuentes.</li>
+<li>La visualización añade su propia incertidumbre, a través de la agrupación en intervalos, la interpolación y la elección de colores.</li>
+<li>La gente confunde incertidumbre con certeza. Un límite dibujado se lee como una línea tajante.</li>
+</ol>
+<h3 id="ways-to-show-it">Maneras de mostrarla</h3>
+<figure class="viz-fig" id="fig-16-2" data-fig="16.2"></figure>
+<p>Daniel Weiskopf agrupa las estrategias, a partir del trabajo de Lace Padilla y sus colegas [<a class="cite" href="#ref-weiskopf-2022">Weiskopf 2022</a>]. En resumen:</p>
+<ul>
+<li><strong>Mostrar la distribución.</strong> Un diagrama de violín muestra la forma completa de los datos, mientras que un diagrama de caja puede ocultar distribuciones muy distintas detrás de cajas idénticas (<a href="#fig-16-2">Figura 16.2</a>).</li>
+<li><strong>Mostrar muestras.</strong> Dibujar muchos resultados posibles. Un conjunto de trayectorias de huracán, o gráficos de resultados hipotéticos que animan extracciones aleatorias una a una.</li>
+<li><strong>Mostrar un resumen.</strong> Un rango, como una barra de error o un cono, o una propiedad visual como el desenfoque, la transparencia o un desvanecimiento hacia el gris.</li>
+</ul>
+<h3 id="error-bars-and-the-hurricane-cone">Las barras de error y el cono del huracán</h3>
+<p>Las barras de error son la representación más común, y confunden a la gente. Pueden significar una desviación estándar, un error estándar o un intervalo de confianza, que son cosas muy distintas, y los lectores rara vez saben cuál. Además muestran los extremos de una distribución continua como si fueran límites tajantes. George Newman y Brian Scholl mostraron a personas gráficos de barras como el de la parte superior de la <a href="#fig-16-3">Figura 16.3</a>, con dos puntos a la misma distancia de la media, uno justo dentro de la barra y otro justo por encima. La gente juzgó más probable que perteneciera el que estaba dentro de la barra [<a class="cite" href="#ref-newman-2012">Newman y Scholl 2012</a>]. Los límites visuales se convierten en categorías mentales.</p>
+<p>Los pronósticos de huracanes muestran el mismo problema a una escala en la que sí importa. El conocido «cono de incertidumbre» muestra por dónde podría ir el centro de la tormenta. Mucha gente lo interpreta como que la tormenta se hace más grande. Le Liu y sus colegas propusieron dibujar en su lugar una muestra pequeña y bien elegida de trayectorias posibles, para que la dispersión se vea sin un contorno engañoso [<a class="cite" href="#ref-liu-2019">Liu et al. 2019</a>]. Cambia la parte inferior de la figura entre “A cone” (un cono) y “A sample of tracks” (una muestra de trayectorias) para compararlas.</p>
+<figure class="viz-fig" id="fig-16-3" data-fig="16.3"></figure>
+<h3 id="icon-arrays">Matrices de iconos</h3>
+<p>Para comunicar riesgos al público, las matrices de iconos funcionan bien. Para mostrar que un efecto secundario afecta a 3 de cada 100 pacientes, dibuja 100 iconos pequeños de personas y colorea 3. La gente lo entiende mejor que «3 %», y supera a las descripciones escritas de probabilidad [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>]. Eso sí, dos matrices que quieras comparar necesitan el mismo total. Comparar 3 de 100 con 25 de 1000 echa por tierra el propósito. Prueba ambas comparaciones con el control “Show” de la <a href="#fig-16-4">Figura 16.4</a>.</p>
+<figure class="viz-fig" id="fig-16-4" data-fig="16.4"></figure>
+<h2 id="17-how-do-you-know-a-visualization-works">17. ¿Cómo sabes si una visualización funciona?</h2>
+<p><strong>En resumen.</strong> Una visualización puede fallar en cuatro niveles. Puedes malinterpretar lo que la gente necesita. Puedes mostrar los datos equivocados para su tarea. Puedes mostrar los datos correctos de mala manera. O tu código puede ser demasiado lento. Cada nivel necesita su propio tipo de comprobación, y un gráfico rápido y bonito no demuestra que hayas resuelto el problema correcto.</p>
+<h3 id="munzners-nested-model">El modelo anidado de Munzner</h3>
+<figure class="viz-fig" id="fig-17-1" data-fig="17.1"></figure>
+<p>El modelo anidado de Tamara Munzner describe el diseño como cuatro niveles, cada uno dentro del anterior [<a class="cite" href="#ref-munzner-2009">Munzner 2009</a>]:</p>
+<ol>
+<li><strong>Dominio.</strong> ¿Para quién es, y qué problema tiene?</li>
+<li><strong>Abstracción.</strong> Traduce su problema a términos generales de visualización. Qué datos se muestran, la abstracción de datos, y por qué los miran, la abstracción de tareas.</li>
+<li><strong>Idioma visual.</strong> ¿Cómo se muestra y cómo se interactúa con ello?</li>
+<li><strong>Algoritmo.</strong> ¿Cómo se calcula de forma eficiente?</li>
+</ol>
+<p>El anidamiento importa porque los errores fluyen hacia dentro. Si entendiste mal el problema, un gráfico perfecto y un código rápido siguen siendo inútiles.</p>
+<h3 id="what-can-go-wrong-and-how-to-check">Qué puede salir mal y cómo comprobarlo</h3>
+<p>Cada nivel tiene una amenaza típica, y comprobaciones que puedes hacer durante el desarrollo, lo que se llama validación inmediata, o después, lo que se llama validación posterior.</p>
+
+<table><thead><tr><th>Nivel</th><th>Amenaza</th><th>Comprobación durante el desarrollo</th><th>Comprobación posterior</th></tr></thead><tbody><tr><td>Dominio</td><td>Entendiste mal sus necesidades</td><td>Observar y entrevistar a la gente en su trabajo real, lo que se conoce como indagación contextual</td><td>Ver si la gente realmente adopta la herramienta</td></tr><tr><td>Abstracción</td><td>Les estás mostrando lo que no es</td><td>Dejar que los usuarios objetivo hagan su propio trabajo con un prototipo, no tareas inventadas por ti</td><td>Probar con usuarios del grupo objetivo y estudiar si su comportamiento cambia</td></tr><tr><td>Idioma visual</td><td>La forma de mostrarlo no funciona</td><td>Justificar las decisiones con investigación sobre percepción. Pedir a expertos que lo revisen</td><td>Estudios de laboratorio que miden lo bien que la gente realiza tareas</td></tr><tr><td>Algoritmo</td><td>Tu código es demasiado lento</td><td>Analizar su complejidad</td><td>Medir tiempo y memoria</td></tr></tbody></table>
+<p>Munzner también advierte de los desajustes, cuando validas en el nivel equivocado. Demostrar que tu gráfico se renderiza en 10 milisegundos no dice nada sobre si muestra los datos correctos.</p>
+<h3 id="an-honest-look-at-my-own-project">Una mirada honesta a mi propio proyecto</h3>
+<figure class="viz-fig" id="fig-17-2" data-fig="17.2"></figure>
+<p>Oslo on Two Wheels (<a href="#fig-17-2">Figura 17.2</a>) es una historia de datos interactiva que mi equipo creó sobre las bicicletas públicas de Oslo, usando datos abiertos de viajes desde abril de 2019 hasta enero de 2026, cruzados con el tiempo meteorológico diario. Mirándola de nuevo con el modelo anidado:</p>
+<ul>
+<li><strong>Dominio.</strong> La historia se dirige a residentes curiosos de Oslo, a quienes van al trabajo en bici y a ciclistas de ocio, y menciona a los operadores que redistribuyen las bicicletas durante la noche. Pero nunca pusimos por escrito un público objetivo concreto y lo que necesitaba. Eso hizo más difícil juzgar cada decisión posterior.</li>
+<li><strong>Abstracción.</strong> Como el público era vago, también lo era la tarea. Teníamos muchas vistas ciertas e interesantes, como el uso según la estación, los efectos del tiempo y las estaciones de donde salen muchas más bicis de las que llegan, pero nos costó decidirnos por una historia clara. En términos del modelo anidado, eso es un riesgo de mostrar lo que no es. No datos equivocados, sino ninguna respuesta clara a «¿qué debería saber el lector al terminar?».</li>
+<li><strong>Idioma visual.</strong> Revisamos los colores con herramientas de accesibilidad y recibimos comentarios de compañeros de clase en la revisión por pares, lo que cuenta como revisión de expertos. Una decisión que cambiaría es el mapa de distritos, que colorea los distritos según la diferencia bruta entre salidas y llegadas. Los distritos más grandes, con más estaciones, obtienen naturalmente cifras mayores, que es el riesgo de los mapas coropléticos de la <a href="#10-maps">sección 10</a>. Normalizar por estación o por viaje lo resolvería.</li>
+<li><strong>Algoritmo.</strong> Preprocesamos millones de viajes en archivos de resumen pequeños y comprobamos que el sitio funcionaba con fluidez en una computadora portátil normal.</li>
+</ul>
+<p>Unos amigos recorrieron la historia terminada mientras anotábamos dónde les confundían las transiciones. Es una pequeña prueba posterior. Si lo hiciera de nuevo, empezaría por poner por escrito el público y la única idea que debería llevarse, y terminaría preguntando a los lectores de prueba qué recordaban.</p>
+<h2 id="18-accessibility">18. Accesibilidad</h2>
+<p><strong>En resumen.</strong> Un gráfico que solo funciona para personas con una vista perfecta, un mouse y un pulso firme deja fuera a mucha gente. Accesibilidad significa poner la información al alcance de todos, mediante buen contraste y buenas etiquetas, una tabla de datos y, a veces, sonido o tacto en lugar de la vista.</p>
+<h3 id="who-its-for">Para quién es</h3>
+<p>Frank Elavsky y sus colegas definen la accesibilidad como «la práctica de hacer que la información, el contenido y la funcionalidad estén plenamente disponibles y sean utilizables por personas con discapacidad» [<a class="cite" href="#ref-elavsky-2022">Elavsky, Bennett y Moritz 2022</a>]. La Organización Mundial de la Salud estima que alrededor del 16 % de la población mundial vive con algún tipo de discapacidad [<a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health">OMS</a>]. Las discapacidades pueden ser visuales, como el daltonismo o la baja visión. Pueden ser cognitivas, como la demencia o una dificultad de aprendizaje. O pueden ser motoras, como la enfermedad de Parkinson o la artritis.</p>
+<p>El kit de herramientas Inclusive Design de Microsoft también describe la discapacidad situacional [<a class="cite" href="#ref-microsoft-2016">Microsoft 2016</a>]. Leer el teléfono a pleno sol, escuchar un mensaje en un bar ruidoso o sostener a un niño mientras intentas usar una tableta. El diseño accesible ayuda en todos estos casos. Tim Berners-Lee, el inventor de la web, lo dejó muy claro: «El poder de la Web está en su universalidad. El acceso de todas las personas, sea cual sea su discapacidad, es un aspecto esencial». El W3C lo cita en <a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">su introducción a la accesibilidad web</a>.</p>
+<h3 id="guidelines">Pautas</h3>
+<p>El estándar general para la web son las <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines</a>, WCAG (Pautas de Accesibilidad para el Contenido Web). Se basan en cuatro principios. El contenido debe ser perceptible, operable, comprensible y robusto, lo que en inglés suele abreviarse como POUR.</p>
+<p>Para los gráficos en concreto, Elavsky y sus colegas crearon Chartability, un conjunto de unas 50 heurísticas comprobables organizadas bajo POUR más otros tres principios: de compromiso (compromising), asistivo y flexible [<a class="cite" href="#ref-elavsky-2022">Elavsky, Bennett y Moritz 2022</a>]. Algunas de las más importantes:</p>
+<ul>
+<li><strong>Contraste bajo.</strong> Las marcas necesitan suficiente contraste con el fondo, y el texto, más aún.</li>
+<li><strong>El contenido es solo visual.</strong> Si los datos solo existen en la imagen, quien usa un lector de pantalla no recibe nada.</li>
+<li><strong>Sin título, resumen ni pie de figura.</strong> Sin ellos, nadie sabe cuál es la idea principal.</li>
+<li><strong>Sin tabla.</strong> Una tabla de datos permite a quien usa un lector de pantalla recorrer todos los valores.</li>
+<li><strong>Riesgo de convulsiones.</strong> Evita destellos de más de tres veces por segundo.</li>
+<li><strong>Una sola forma de interactuar.</strong> Los gráficos que solo funcionan con mouse excluyen a quienes usan el teclado.</li>
+</ul>
+<p>Pruébalo en la <a href="#fig-18-1">Figura 18.1</a>. Alterna entre “Inaccessible” (inaccesible) y “Accessible” (accesible) y observa la lista de comprobación.</p>
+<figure class="viz-fig" id="fig-18-1" data-fig="18.1"></figure>
+<h3 id="beyond-sight-sound">Más allá de la vista: el sonido</h3>
+<p>La sonificación traduce datos a sonido. Los canales principales son el tono, el volumen, el tempo y el timbre, la cualidad que hace que un piano suene distinto de un violín. El timbre funciona como el tono de color: sirve para categorías más que para cantidades. Duncan Geere, la mitad del estudio de sonificación Loud Numbers, hizo una sobre la ola de calor de julio de 2022 en el Reino Unido, en la que cada ciudad es un tono que suena más fuerte y más áspero a medida que sube la temperatura [<a class="cite" href="#ref-geere-2022">Geere 2022</a>]. Pulsa “Play” en la <a href="#fig-18-2">Figura 18.2</a> para escuchar la temperatura global desde 1880.</p>
+<figure class="viz-fig" id="fig-18-2" data-fig="18.2"></figure>
+<p>Oír funciona de otra manera que ver. La vista abarca un gráfico entero de una vez. El sonido llega pieza a pieza, así que es secuencial y depende de la memoria. La sonificación es más rápida que hacer que un lector de pantalla lea cada número en voz alta, pero no siempre es precisa, y las correspondencias no siempre son intuitivas. ¿Qué debería significar «más fuerte» para una categoría ordenada?</p>
+<h3 id="beyond-sight-touch">Más allá de la vista: el tacto</h3>
+<p>Los gráficos táctiles, como los gráficos con líneas en relieve o los modelos impresos en 3D, permiten a las personas ciegas o con discapacidad visual explorar los datos de forma espacial, algo que la voz difícilmente les puede dar. Son habituales en la educación y la divulgación y, a diferencia del sonido, el tacto te permite explorar varias partes de un gráfico cuando quieras y en cualquier orden.</p>
+<p>Pero el tacto tiene sus propios límites. No hay efecto de resalte preatentivo, así que las líneas de cuadrícula gruesas, los elementos amontonados y las texturas ambiguas confunden enseguida. Leer exige mover la mano, y orientarse en el gráfico es fundamental. Además, los gráficos táctiles pueden ser caros de producir, tanto en tiempo como en dinero. Dispositivos más nuevos, como las pantallas braille actualizables y la respuesta háptica, están empezando a cambiar eso.</p>
+<h2 id="19-what-i-took-away">19. Lo que me llevo</h2>
+<p>Si tuviera que resumir todo el curso en unas pocas frases, serían estas.</p>
+<p>Una visualización es una herramienta para una tarea, y se juzga por si ayuda a alguien a hacer mejor esa tarea. Que sea bonita es opcional.</p>
+<p>La mayor parte del oficio se reduce a marcas y canales. Pon lo más importante en el canal más preciso, que suele ser la posición. Deja que la percepción haga el trabajo, para que el lector no tenga que pensar.</p>
+<p>Cada paso, desde limpiar los datos hasta elegir una escala de colores, es una decisión que da forma a lo que ve la gente. Mi propio mapa de horas de sol me enseñó que se puede engañar sin querer.</p>
+<p>La honestidad no es una sola regla. Empezar el eje en cero puede ocultar la verdad con la misma facilidad que cortarlo. La pregunta de fondo es siempre qué cambio importa, y a quién.</p>
+<p>Y el ser humano sigue formando parte del proceso. Las mejores herramientas, desde el renderizador de volumen de un radiólogo hasta las vistas enlazadas con las que un ingeniero examina una simulación, no sustituyen el criterio. Le dan algo con lo que trabajar.</p>
+<p>Alberto Cairo lo dice así: una imagen vale más que mil palabras, si sabes leerla [<a class="cite" href="#ref-cairo-2019">Cairo 2019</a>]. Buena parte de este campo consiste en lograr que más gente sepa hacerlo.</p>
+<h2 id="sources-and-further-reading">Fuentes y lecturas recomendadas</h2>
+<p>Las fuentes están agrupadas según la sección en la que aparecen por primera vez. Si solo vas a leer un libro, que sea el de Munzner. La lista de fuentes se deja en su idioma original.</p>
+<p><strong>General</strong></p>
+<ul>
+<li id="ref-munzner-2014">Munzner, T. (2014). <em>Visualization Analysis and Design</em>. CRC Press. <a class="ref-link" href="https://doi.org/10.1201/b17511">doi.org/10.1201/b17511</a></li>
+<li id="ref-heer-2010">Heer, J., Bostock, M., &#x26; Ogievetsky, V. (2010). A tour through the visualization zoo. <em>Communications of the ACM</em>, 53(6), 59-67. <a class="ref-link" href="https://doi.org/10.1145/1743546.1743567">doi.org/10.1145/1743546.1743567</a></li>
+</ul>
+<p><strong>1. Qué es la visualización</strong></p>
+<ul>
+<li id="ref-anscombe-1973">Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, 27(1), 17-21. <a class="ref-link" href="https://doi.org/10.1080/00031305.1973.10478966">doi.org/10.1080/00031305.1973.10478966</a></li>
+<li id="ref-bertin-1967">Bertin, J. (1967). <em>Sémiologie graphique</em>. Gauthier-Villars. English translation: <em>Semiology of Graphics</em>, University of Wisconsin Press, 1983. <a class="ref-link" href="https://www.esri.com/en-us/esri-press/browse/semiology-of-graphics-diagrams-networks-maps">esri.com</a></li>
+<li id="ref-keim-2008">Keim, D., Andrienko, G., Fekete, J.-D., Görg, C., Kohlhammer, J., &#x26; Melançon, G. (2008). Visual analytics: Definition, process, and challenges. In <em>Information Visualization</em>, LNCS 4950, 154-175. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-3-540-70956-5_7">doi.org/10.1007/978-3-540-70956-5_7</a></li>
+<li id="ref-matejka-2017">Matejka, J., &#x26; Fitzmaurice, G. (2017). Same stats, different graphs: Generating datasets with varied appearance and identical statistics through simulated annealing. <em>Proceedings of CHI 2017</em>, 1290-1294. <a class="ref-link" href="https://doi.org/10.1145/3025453.3025912">doi.org/10.1145/3025453.3025912</a></li>
+<li id="ref-snow-1855">Snow, J. (1855). <em>On the Mode of Communication of Cholera</em> (2nd ed.). John Churchill. <a class="ref-link" href="https://archive.org/details/b28985266">archive.org</a></li>
+</ul>
+<p><strong>2. De los datos a la imagen</strong></p>
+<ul>
+<li id="ref-cleveland-1984">Cleveland, W. S., &#x26; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association</em>, 79(387), 531-554. <a class="ref-link" href="https://doi.org/10.1080/01621459.1984.10478080">doi.org/10.1080/01621459.1984.10478080</a></li>
+<li id="ref-dos-santos-2004">dos Santos, S., &#x26; Brodlie, K. (2004). Gaining understanding of multivariate and multidimensional data through visualization. <em>Computers &#x26; Graphics</em>, 28(3), 311-325. <a class="ref-link" href="https://doi.org/10.1016/j.cag.2004.03.013">doi.org/10.1016/j.cag.2004.03.013</a></li>
+<li id="ref-kindlmann-2014">Kindlmann, G., &#x26; Scheidegger, C. (2014). An algebraic process for visualization design. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 20(12), 2181-2190. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2014.2346325">doi.org/10.1109/TVCG.2014.2346325</a></li>
+<li id="ref-tufte-1983">Tufte, E. R. (1983). <em>The Visual Display of Quantitative Information</em>. Graphics Press. 2nd edition 2001. <a class="ref-link" href="https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/">edwardtufte.com</a></li>
+</ul>
+<p><strong>3. Cómo leen un gráfico tus ojos y tu cerebro</strong></p>
+<ul>
+<li id="ref-franconeri-2021">Franconeri, S. L., Padilla, L. M., Shah, P., Zacks, J. M., &#x26; Hullman, J. (2021). The science of visual data communication: What works. <em>Psychological Science in the Public Interest</em>, 22(3), 110-161. <a class="ref-link" href="https://doi.org/10.1177/15291006211051956">doi.org/10.1177/15291006211051956</a></li>
+<li id="ref-kroupin-2025">Kroupin, I., Davis, H., Lopes, R., Konkle, T., &#x26; Muthukrishna, M. (2025). Visual illusions reveal wide range of cross-cultural differences in visual perception. Preprint, PsyArXiv. <a class="ref-link" href="https://doi.org/10.31234/osf.io/gxzcp_v3">doi.org/10.31234/osf.io/gxzcp_v3</a></li>
+<li id="ref-skau-2016">Skau, D., &#x26; Kosara, R. (2016). Arcs, angles, or areas: Individual data encodings in pie and donut charts. <em>Computer Graphics Forum</em>, 35(3), 121-130. <a class="ref-link" href="https://doi.org/10.1111/cgf.12888">doi.org/10.1111/cgf.12888</a></li>
+<li id="ref-wolfe-2019">Wolfe, J. M., &#x26; Utochkin, I. S. (2019). What is a preattentive feature? <em>Current Opinion in Psychology</em>, 29, 19-26. <a class="ref-link" href="https://doi.org/10.1016/j.copsyc.2018.11.005">doi.org/10.1016/j.copsyc.2018.11.005</a></li>
+</ul>
+<p><strong>4. Elegir el gráfico adecuado</strong></p>
+<ul>
+<li id="ref-roberts-2016">Roberts, J. C., Headleand, C., &#x26; Ritsos, P. D. (2016). Sketching designs using the Five Design-Sheet methodology. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 22(1), 419-428. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2015.2467271">doi.org/10.1109/TVCG.2015.2467271</a></li>
+</ul>
+<p><strong>5. Gráficos honestos y deshonestos</strong></p>
+<ul>
+<li id="ref-correll-2020">Correll, M., Bertini, E., &#x26; Franconeri, S. (2020). Truncating the y-axis: Threat or menace? <em>Proceedings of CHI 2020</em>. <a class="ref-link" href="https://doi.org/10.1145/3313831.3376222">doi.org/10.1145/3313831.3376222</a></li>
+<li id="ref-correll">Correll, M. An inconvenient graph. Essay on Medium. <a class="ref-link" href="https://mcorrell.medium.com/an-inconvenient-graph-addc218579e9">mcorrell.medium.com</a></li>
+<li id="ref-cpost-2021">Chicago Project on Security and Threats (2021). Deep, destructive and disturbing: What we know about today’s American insurrectionist movement. Briefing slides, University of Chicago, 6 August 2021. <a class="ref-link" href="https://d3qi0qp55mx5f5.cloudfront.net/cpost/i/docs/Pape_AmericanInsurrectionistMovement_2021-08-06.pdf">cpost.uchicago.edu</a></li>
+<li id="ref-pape-2021">Pape, R. A. (2021). 21 million Americans say Biden is ‘illegitimate’ and Trump should be restored by violence, survey finds. <em>The Conversation</em>, 23 September 2021. <a class="ref-link" href="https://theconversation.com/21-million-americans-say-biden-is-illegitimate-and-trump-should-be-restored-by-violence-survey-finds-168359">theconversation.com</a></li>
+</ul>
+<p><strong>6. Color</strong></p>
+<ul>
+<li id="ref-cooper-2021">Cooper, P. S., Baillet, S., Maroun, R. E. K., &#x26; Chong, T. T.-J. (2021). Over the rainbow: Guidelines for meaningful use of colour maps in neurophysiology. <em>NeuroImage</em>, 245, 118628. <a class="ref-link" href="https://doi.org/10.1016/j.neuroimage.2021.118628">doi.org/10.1016/j.neuroimage.2021.118628</a></li>
+<li id="ref-kovesi-2015">Kovesi, P. (2015). Good colour maps: How to design them. arXiv:1509.03700. <a class="ref-link" href="https://arxiv.org/abs/1509.03700">arxiv.org/abs/1509.03700</a></li>
+<li id="ref-liu-2018">Liu, Y., &#x26; Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps. In <em>Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems</em>. <a class="ref-link" href="https://doi.org/10.1145/3173574.3174172">doi.org/10.1145/3173574.3174172</a></li>
+<li id="ref-ottosson-2020">Ottosson, B. (2020). A perceptual color space for image processing. Blog post, 23 December 2020. <a class="ref-link" href="https://bottosson.github.io/posts/oklab/">bottosson.github.io</a></li>
+<li id="ref-w3c-css-color-4">W3C (2026). CSS Color Module Level 4. Candidate Recommendation Draft, 7 December 2026. <a class="ref-link" href="https://www.w3.org/TR/css-color-4/">w3.org/TR/css-color-4</a></li>
+<li id="ref-hall-2017">Hall, M. (2017). No more rainbows! Blog post, Agile Scientific. <a class="ref-link" href="https://agilescientific.com/blog/2017/12/14/no-more-rainbows">agilescientific.com</a></li>
+<li id="ref-harrower-2003">Harrower, M., &#x26; Brewer, C. A. (2003). ColorBrewer.org: An online tool for selecting colour schemes for maps. <em>The Cartographic Journal</em>, 40(1), 27-37. <a class="ref-link" href="https://doi.org/10.1179/000870403235002042">doi.org/10.1179/000870403235002042</a></li>
+<li id="ref-van-der-walt-2015">van der Walt, S., &#x26; Smith, N. (2015). A better default colormap for Matplotlib. Talk at SciPy 2015. <a class="ref-link" href="https://bids.github.io/colormap/">bids.github.io</a></li>
+<li id="ref-ware-2023">Ware, C., Stone, M., &#x26; Szafir, D. A. (2023). Rainbow colormaps are not all bad. <em>IEEE Computer Graphics and Applications</em>. <a class="ref-link" href="https://doi.org/10.1109/MCG.2023.3246111">doi.org/10.1109/MCG.2023.3246111</a></li>
+</ul>
+<p><strong>7. Interacción</strong></p>
+<ul>
+<li id="ref-aisch-2017">Aisch, G. (2017). In defense of interactive graphics. Blog post, vis4.net. <a class="ref-link" href="https://www.vis4.net/blog/in-defense-of-interactive-graphics/">vis4.net</a></li>
+<li id="ref-heer-2012">Heer, J., &#x26; Shneiderman, B. (2012). Interactive dynamics for visual analysis. <em>Communications of the ACM</em>, 55(4), 45-54. <a class="ref-link" href="https://doi.org/10.1145/2133806.2133821">doi.org/10.1145/2133806.2133821</a></li>
+<li id="ref-shneiderman-1996">Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. <em>Proceedings of the IEEE Symposium on Visual Languages</em>, 336-343. <a class="ref-link" href="https://doi.org/10.1109/VL.1996.545307">doi.org/10.1109/VL.1996.545307</a></li>
+<li id="ref-tominski-2020">Tominski, C., &#x26; Schumann, H. (2020). <em>Interactive Visual Data Analysis</em>. CRC Press. <a class="ref-link" href="https://doi.org/10.1201/9781315152707">doi.org/10.1201/9781315152707</a></li>
+</ul>
+<p><strong>8. Redes y árboles</strong></p>
+<ul>
+<li id="ref-henry-2007">Henry, N., Fekete, J.-D., &#x26; McGuffin, M. J. (2007). NodeTrix: A hybrid visualization of social networks. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 13(6), 1302-1309. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2007.70582">doi.org/10.1109/TVCG.2007.70582</a></li>
+<li id="ref-mcguffin-2010">McGuffin, M. J., &#x26; Robert, J.-M. (2010). Quantifying the space-efficiency of 2D graphical representations of trees. <em>Information Visualization</em>, 9(2), 115-140. <a class="ref-link" href="https://doi.org/10.1057/ivs.2009.4">doi.org/10.1057/ivs.2009.4</a></li>
+<li id="ref-reingold-1981">Reingold, E. M., &#x26; Tilford, J. S. (1981). Tidier drawings of trees. <em>IEEE Transactions on Software Engineering</em>, SE-7(2), 223-228. <a class="ref-link" href="https://doi.org/10.1109/TSE.1981.234519">doi.org/10.1109/TSE.1981.234519</a></li>
+<li id="ref-shneiderman-1992">Shneiderman, B. (1992). Tree visualization with tree-maps: 2-d space-filling approach. <em>ACM Transactions on Graphics</em>, 11(1), 92-99. <a class="ref-link" href="https://doi.org/10.1145/102377.115768">doi.org/10.1145/102377.115768</a></li>
+<li id="ref-schottler-2021">Schöttler, S., Yang, Y., Pfister, H., &#x26; Bach, B. (2021). Visualizing and interacting with geospatial networks: A survey and design space. <em>Computer Graphics Forum</em>, 40(6), 5-33. <a class="ref-link" href="https://doi.org/10.1111/cgf.14198">doi.org/10.1111/cgf.14198</a></li>
+<li id="ref-sugiyama-1981">Sugiyama, K., Tagawa, S., &#x26; Toda, M. (1981). Methods for visual understanding of hierarchical system structures. <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, 11(2), 109-125. <a class="ref-link" href="https://doi.org/10.1109/TSMC.1981.4308636">doi.org/10.1109/TSMC.1981.4308636</a></li>
+<li id="ref-xiao-2009">Xiao, N., &#x26; Chun, Y. (2009). Visualizing migration flows using kriskograms. <em>Cartography and Geographic Information Science</em>, 36(2), 183-191. <a class="ref-link" href="https://doi.org/10.1559/152304009788188763">doi.org/10.1559/152304009788188763</a></li>
+<li id="ref-van-wijk-1999">van Wijk, J. J., &#x26; van de Wetering, H. (1999). Cushion treemaps: Visualization of hierarchical information. <em>Proceedings of IEEE InfoVis ‘99</em>, 73-78. <a class="ref-link" href="https://doi.org/10.1109/INFVIS.1999.801860">doi.org/10.1109/INFVIS.1999.801860</a></li>
+</ul>
+<p><strong>9. Tiempo</strong></p>
+<ul>
+<li id="ref-aigner-2011">Aigner, W., Miksch, S., Schumann, H., &#x26; Tominski, C. (2011). <em>Visualization of Time-Oriented Data</em>. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-0-85729-079-3">doi.org/10.1007/978-0-85729-079-3</a></li>
+<li id="ref-hagerstrand-1970">Hägerstrand, T. (1970). What about people in regional science? <em>Papers of the Regional Science Association</em>, 24, 7-21. <a class="ref-link" href="https://doi.org/10.1007/BF01936872">doi.org/10.1007/BF01936872</a></li>
+<li id="ref-kapler-2004">Kapler, T., &#x26; Wright, W. (2004). GeoTime information visualization. <em>Proceedings of IEEE InfoVis 2004</em>, 25-32. <a class="ref-link" href="https://doi.org/10.1109/INFVIS.2004.27">doi.org/10.1109/INFVIS.2004.27</a></li>
+<li id="ref-maceachren-1995">MacEachren, A. M. (1995). <em>How Maps Work: Representation, Visualization, and Design</em>. Guilford Press. <a class="ref-link" href="https://www.guilford.com/books/How-Maps-Work/Alan-MacEachren/9781572300408">guilford.com</a></li>
+</ul>
+<p><strong>10. Mapas</strong></p>
+<ul>
+<li id="ref-muth-2018">Muth, L. C. (2018). What to consider when creating choropleth maps. Blog post, Datawrapper. <a class="ref-link" href="https://www.datawrapper.de/blog/choroplethmaps">datawrapper.de</a></li>
+</ul>
+<p><strong>11. Analítica visual</strong></p>
+<ul>
+<li id="ref-breiman-2001">Breiman, L. (2001). Statistical modeling: The two cultures. <em>Statistical Science</em>, 16(3), 199-231. <a class="ref-link" href="https://doi.org/10.1214/ss/1009213726">doi.org/10.1214/ss/1009213726</a></li>
+<li id="ref-doleisch-2003">Doleisch, H., Gasser, M., &#x26; Hauser, H. (2003). Interactive feature specification for focus+context visualization of complex simulation data. <em>Proceedings of VisSym ‘03</em>, 239-248. <a class="ref-link" href="https://doi.org/10.2312/VisSym/VisSym03/239-248">doi.org/10.2312/VisSym/VisSym03/239-248</a></li>
+<li id="ref-hauser-2002">Hauser, H., Ledermann, F., &#x26; Doleisch, H. (2002). Angular brushing of extended parallel coordinates. <em>Proceedings of IEEE InfoVis 2002</em>, 127-130. <a class="ref-link" href="https://doi.org/10.1109/INFVIS.2002.1173157">doi.org/10.1109/INFVIS.2002.1173157</a></li>
+<li id="ref-meuschke-2016">Meuschke, M., Köhler, B., Preim, U., Preim, B., &#x26; Lawonn, K. (2016). Semi-automatic vortex flow classification in 4D PC-MRI data of the aorta. <em>Computer Graphics Forum</em>, 35(3). <a href="https://doi.org/10.1111/cgf.12911">https://doi.org/10.1111/cgf.12911</a></li>
+<li id="ref-muigg-2008">Muigg, P., Kehrer, J., Oeltze, S., Piringer, H., Doleisch, H., Preim, B., &#x26; Hauser, H. (2008). A four-level focus+context approach to interactive visual analysis of temporal features in large scientific data. <em>Computer Graphics Forum</em>, 27(3), 775-782. <a class="ref-link" href="https://doi.org/10.1111/j.1467-8659.2008.01207.x">doi.org/10.1111/j.1467-8659.2008.01207.x</a></li>
+</ul>
+<p><strong>12. Conjuntos y texto</strong></p>
+<ul>
+<li id="ref-alsallakh-2014">Alsallakh, B., Micallef, L., Aigner, W., Hauser, H., Miksch, S., &#x26; Rodgers, P. (2014). Visualizing sets and set-typed data: State-of-the-art and future challenges. <em>EuroVis State of the Art Reports</em>. <a class="ref-link" href="https://doi.org/10.2312/eurovisstar.20141170">doi.org/10.2312/eurovisstar.20141170</a></li>
+<li id="ref-dhont-2012">D’Hont, A., Denoeud, F., Aury, J.-M., et al. (2012). The banana (<em>Musa acuminata</em>) genome and the evolution of monocotyledonous plants. <em>Nature</em>, 488(7410), 213-217. <a class="ref-link" href="https://doi.org/10.1038/nature11241">doi.org/10.1038/nature11241</a></li>
+<li id="ref-hohman-2017">Hohman, F., Soni, S., Stewart, I., &#x26; Stasko, J. (2017). A viz of ice and fire: Exploring entertainment video using color and dialogue. <em>VIS4DH Workshop at IEEE VIS 2017</em>.</li>
+<li id="ref-kucher-2015">Kucher, K., &#x26; Kerren, A. (2015). Text visualization techniques: Taxonomy, visual survey, and community insights. <em>Proceedings of IEEE PacificVis 2015</em>, 117-121. The survey is browsable at textvis.lnu.se. <a class="ref-link" href="https://doi.org/10.1109/PACIFICVIS.2015.7156366">doi.org/10.1109/PACIFICVIS.2015.7156366</a></li>
+<li id="ref-lex-2014">Lex, A., Gehlenborg, N., Strobelt, H., Vuillemot, R., &#x26; Pfister, H. (2014). UpSet: Visualization of intersecting sets. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 20(12), 1983-1992. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2014.2346248">doi.org/10.1109/TVCG.2014.2346248</a></li>
+<li id="ref-van-ham-2009">van Ham, F., Wattenberg, M., &#x26; Viégas, F. B. (2009). Mapping text with phrase nets. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 15(6), 1169-1176. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2009.165">doi.org/10.1109/TVCG.2009.165</a></li>
+<li id="ref-wattenberg-2008">Wattenberg, M., &#x26; Viégas, F. B. (2008). The word tree, an interactive visual concordance. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 14(6), 1221-1228. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2008.172">doi.org/10.1109/TVCG.2008.172</a></li>
+</ul>
+<p><strong>13. Campos y volúmenes</strong></p>
+<ul>
+<li id="ref-kniss-2002">Kniss, J., Kindlmann, G., &#x26; Hansen, C. (2002). Multidimensional transfer functions for interactive volume rendering. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 8(3), 270-285. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2002.1021579">doi.org/10.1109/TVCG.2002.1021579</a></li>
+<li id="ref-levoy-1988">Levoy, M. (1988). Display of surfaces from volume data. <em>IEEE Computer Graphics and Applications</em>, 8(3), 29-37. <a class="ref-link" href="https://doi.org/10.1109/38.511">doi.org/10.1109/38.511</a></li>
+<li id="ref-lorensen-1987">Lorensen, W. E., &#x26; Cline, H. E. (1987). Marching cubes: A high resolution 3D surface construction algorithm. <em>SIGGRAPH ‘87, Computer Graphics</em>, 21(4), 163-169. <a class="ref-link" href="https://doi.org/10.1145/37402.37422">doi.org/10.1145/37402.37422</a></li>
+<li id="ref-marschner-1994">Marschner, S. R., &#x26; Lobb, R. J. (1994). An evaluation of reconstruction filters for volume rendering. <em>Proceedings of IEEE Visualization ‘94</em>, 100-107. <a class="ref-link" href="https://doi.org/10.1109/VISUAL.1994.346331">doi.org/10.1109/VISUAL.1994.346331</a></li>
+</ul>
+<p><strong>14. Flujo</strong></p>
+<ul>
+<li id="ref-cabral-1993">Cabral, B., &#x26; Leedom, L. C. (1993). Imaging vector fields using line integral convolution. <em>SIGGRAPH ‘93</em>, 263-270. <a class="ref-link" href="https://doi.org/10.1145/166117.166151">doi.org/10.1145/166117.166151</a></li>
+<li id="ref-jobard-1997">Jobard, B., &#x26; Lefer, W. (1997). Creating evenly-spaced streamlines of arbitrary density. <em>Visualization in Scientific Computing ‘97</em>, 43-55. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-3-7091-6876-9_5">doi.org/10.1007/978-3-7091-6876-9_5</a></li>
+<li id="ref-post-1993">Post, F. H., &#x26; van Walsum, T. (1993). Fluid flow visualization. In H. Hagen, H. Müller, &#x26; G. M. Nielson (Eds.), <em>Focus on Scientific Visualization</em>, 1-40. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-3-642-77165-1_1">doi.org/10.1007/978-3-642-77165-1_1</a></li>
+<li id="ref-van-wijk-1991">van Wijk, J. J. (1991). Spot noise: Texture synthesis for data visualization. <em>SIGGRAPH ‘91, Computer Graphics</em>, 25(4), 309-318. <a class="ref-link" href="https://doi.org/10.1145/127719.122751">doi.org/10.1145/127719.122751</a></li>
+<li id="ref-van-wijk-2002">van Wijk, J. J. (2002). Image based flow visualization. <em>ACM Transactions on Graphics</em>, 21(3), 745-754. <a class="ref-link" href="https://doi.org/10.1145/566654.566646">doi.org/10.1145/566654.566646</a></li>
+</ul>
+<p><strong>15. Comunicar con datos</strong></p>
+<ul>
+<li id="ref-bateman-2010">Bateman, S., Mandryk, R. L., Gutwin, C., Genest, A., McDine, D., &#x26; Brooks, C. (2010). Useful junk? The effects of visual embellishment on comprehension and memorability of charts. <em>Proceedings of CHI 2010</em>, 2573-2582. <a class="ref-link" href="https://doi.org/10.1145/1753326.1753716">doi.org/10.1145/1753326.1753716</a></li>
+<li id="ref-blair-2024">Blair, C., Wang, X., &#x26; Perin, C. (2024). Quantifying emotional responses to immutable data characteristics and designer choices in data visualizations. <em>IEEE Transactions on Visualization and Computer Graphics</em>. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2024.3456361">doi.org/10.1109/TVCG.2024.3456361</a></li>
+<li id="ref-borkin-2013">Borkin, M. A., Vo, A. A., Bylinskii, Z., Isola, P., Sunkavalli, S., Oliva, A., &#x26; Pfister, H. (2013). What makes a visualization memorable? <em>IEEE Transactions on Visualization and Computer Graphics</em>, 19(12), 2306-2315. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2013.234">doi.org/10.1109/TVCG.2013.234</a></li>
+<li id="ref-borkin-2016">Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., &#x26; Oliva, A. (2016). Beyond memorability: Visualization recognition and recall. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 22(1), 519-528. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2015.2467732">doi.org/10.1109/TVCG.2015.2467732</a></li>
+<li id="ref-cleveland-1988">Cleveland, W. S., McGill, M. E., &#x26; McGill, R. (1988). The shape parameter of a two-variable graph. <em>Journal of the American Statistical Association</em>, 83(402), 289-300. <a class="ref-link" href="https://doi.org/10.1080/01621459.1988.10478598">doi.org/10.1080/01621459.1988.10478598</a></li>
+<li id="ref-doherty-2018">Doherty, K., &#x26; Doherty, G. (2018). Engagement in HCI: Conception, theory and measurement. <em>ACM Computing Surveys</em>, 51(5), 1-39. <a class="ref-link" href="https://doi.org/10.1145/3234149">doi.org/10.1145/3234149</a></li>
+<li id="ref-hullman-2011">Hullman, J., &#x26; Diakopoulos, N. (2011). Visualization rhetoric: Framing effects in narrative visualization. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 17(12), 2231-2240. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2011.255">doi.org/10.1109/TVCG.2011.255</a></li>
+<li id="ref-kennedy-2018">Kennedy, H., &#x26; Hill, R. L. (2018). The feeling of numbers: Emotions in everyday engagements with data and their visualisation. <em>Sociology</em>, 52(4), 830-848. <a class="ref-link" href="https://doi.org/10.1177/0038038516674675">doi.org/10.1177/0038038516674675</a></li>
+<li id="ref-kosara-2016">Kosara, R. (2016). Presentation-oriented visualization techniques. <em>IEEE Computer Graphics and Applications</em>, 36(1), 80-85. <a class="ref-link" href="https://doi.org/10.1109/MCG.2016.2">doi.org/10.1109/MCG.2016.2</a></li>
+<li id="ref-segel-2010">Segel, E., &#x26; Heer, J. (2010). Narrative visualization: Telling stories with data. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 16(6), 1139-1148. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2010.179">doi.org/10.1109/TVCG.2010.179</a></li>
+<li id="ref-talbot-2012">Talbot, J., Gerth, J., &#x26; Hanrahan, P. (2012). An empirical model of slope ratio comparisons. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 18(12), 2613-2620. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2012.196">doi.org/10.1109/TVCG.2012.196</a></li>
+<li id="ref-talbot-2010">Talbot, J., Lin, S., &#x26; Hanrahan, P. (2010). An extension of Wilkinson’s algorithm for positioning tick labels on axes. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 16(6), 1036-1043. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2010.130">doi.org/10.1109/TVCG.2010.130</a></li>
+</ul>
+<p><strong>16. Incertidumbre</strong></p>
+<ul>
+<li id="ref-hullman-2020">Hullman, J. (2020). Why authors don’t visualize uncertainty. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 26(1), 130-139. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2019.2934287">doi.org/10.1109/TVCG.2019.2934287</a></li>
+<li id="ref-liu-2019">Liu, L., Padilla, L., Creem-Regehr, S. H., &#x26; House, D. H. (2019). Visualizing uncertain tropical cyclone predictions using representative samples from ensembles of forecast tracks. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 25(1), 882-891. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2018.2865193">doi.org/10.1109/TVCG.2018.2865193</a></li>
+<li id="ref-newman-2012">Newman, G. E., &#x26; Scholl, B. J. (2012). Bar graphs depicting averages are perceptually misinterpreted: The within-the-bar bias. <em>Psychonomic Bulletin &#x26; Review</em>, 19(4), 601-607. <a class="ref-link" href="https://doi.org/10.3758/s13423-012-0247-5">doi.org/10.3758/s13423-012-0247-5</a></li>
+<li id="ref-potter-2012">Potter, K., Rosen, P., &#x26; Johnson, C. R. (2012). From quantification to visualization: A taxonomy of uncertainty visualization approaches. In <em>Uncertainty Quantification in Scientific Computing</em>, IFIP AICT 377, 226-249. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-3-642-32677-6_15">doi.org/10.1007/978-3-642-32677-6_15</a></li>
+<li id="ref-weiskopf-2022">Weiskopf, D. (2022). Uncertainty visualization: Concepts, methods, and applications in biological data visualization. <em>Frontiers in Bioinformatics</em>, 2, 793819. <a class="ref-link" href="https://doi.org/10.3389/fbinf.2022.793819">doi.org/10.3389/fbinf.2022.793819</a></li>
+</ul>
+<p><strong>17. ¿Cómo sabes si una visualización funciona?</strong></p>
+<ul>
+<li id="ref-munzner-2009">Munzner, T. (2009). A nested model for visualization design and validation. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 15(6), 921-928. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2009.111">doi.org/10.1109/TVCG.2009.111</a></li>
+</ul>
+<p><strong>18. Accesibilidad</strong></p>
+<ul>
+<li id="ref-elavsky-2022">Elavsky, F., Bennett, C., &#x26; Moritz, D. (2022). How accessible is my visualization? Evaluating visualization accessibility with Chartability. <em>Computer Graphics Forum</em>, 41(3), 57-70. <a class="ref-link" href="https://doi.org/10.1111/cgf.14522">doi.org/10.1111/cgf.14522</a></li>
+<li id="ref-geere-2022">Geere, D. (2022). A record-breaking heatwave, a colony ship, a moment of freedom. Newsletter, 20 July 2022. <a class="ref-link" href="https://buttondown.com/duncangeere/archive/a-record-breaking-heatwave-a-colony-ship-a-moment">buttondown.com</a></li>
+<li id="ref-microsoft-2016">Microsoft (2016). <em>Inclusive Microsoft Design</em> toolkit manual. <a class="ref-link" href="https://download.microsoft.com/download/b/0/d/b0d4bf87-09ce-4417-8f28-d60703d672ed/inclusive_toolkit_manual_final.pdf">microsoft.com</a></li>
+<li id="ref-who">World Health Organization. Disability and health. Fact sheet. <a class="ref-link" href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health">who.int</a></li>
+<li id="ref-w3c-2023">W3C (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. <a class="ref-link" href="https://www.w3.org/TR/WCAG22/">w3.org</a></li>
+</ul>
+<p><strong>19. Lo que me llevo</strong></p>
+<ul>
+<li id="ref-cairo-2019">Cairo, A. (2019). <em>How Charts Lie: Getting Smarter about Visual Information</em>. W. W. Norton. <a class="ref-link" href="https://wwnorton.com/books/9781324001560">wwnorton.com</a></li>
+</ul>
+<p><strong>Una nota sobre los ejemplos</strong></p>
+<p>Muchos de los ejemplos de este artículo se usaron en los cursos de visualización que hice durante el máster. Las fuentes originales están citadas arriba siempre que pude rastrearlas. Cualquier error al contarlos es mío.</p>

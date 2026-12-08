@@ -1,0 +1,346 @@
+{
+  "1.1": {
+    "title": "Telle ved å lese, så ved å se",
+    "caption": "De samme 42 bokstavene, uten utheving og med hver V i fet rød skrift. Bokstavene endrer seg ikke.",
+    "credit": "Demoidé etter Munzner 2014."
+  },
+  "1.2": {
+    "title": "Anscombes kvartett",
+    "caption": "Fire datasett med elleve punkter hver. Tallene under plottene er regnet ut fra dataene: samme gjennomsnitt, korrelasjon og regresjonslinje, og varianser som skiller seg med høyst 0,01. Bare bildene er forskjellige.",
+    "credit": "Data: Anscombe 1973."
+  },
+  "1.3": {
+    "title": "The Datasaurus Dozen",
+    "caption": "Tretten datasett med 142 punkter hver. Oppsummeringsstatistikken under er regnet ut fra punktene som vises, og avkortet til to desimaler, som i den opprinnelige artikkelen, endrer den seg aldri.",
+    "credit": "Data: Alberto Cairo; Matejka og Fitzmaurice 2017, via R-pakken datasauRus (MIT-lisens)."
+  },
+  "1.4": {
+    "title": "John Snows kolerakart",
+    "caption": "Hvert dødsfall er en liten svart strek, stablet ved huset der det skjedde. Stablene klumper seg rundt vannpumpen i Broad Street og tynnes ut jo lenger unna den man kommer. Zoom inn for å se pumpen.",
+    "credit": "John Snow, 1854, fra On the Mode of Communication of Cholera (2. utg., 1855). Offentlig eiendom, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg"
+  },
+  "2.1": {
+    "title": "Visualiseringskjeden",
+    "caption": "Hvert steg gjør ett dataprodukt om til det neste. Domenekunnskap og oppgaven ligger over hele kjeden, og valgene som tas tidlig, i analyse og filtrering, former allerede bildet. De grå notatene følger solskinnskartet mitt, som er beskrevet nedenfor.",
+    "credit": "Etter forelesningslysbildene i INF252."
+  },
+  "2.2": {
+    "title": "Solskinn per land, på to måter",
+    "caption": "Soltimer i året, der hvert land er farget etter den siste byen i regnearket eller etter gjennomsnittet av byene. Stripen under viser alle de 54 amerikanske byene.",
+    "credit": "Data: Wikipedia, List of cities by sunshine duration, via Prasert Kanawattanachai på Kaggle (CC BY-SA 4.0). Kart: Natural Earth via world-atlas (offentlig eiendom). Min egen øvelse, tegnet på nytt."
+  },
+  "2.3": {
+    "title": "Én tabell, tre diagrammer",
+    "caption": "Den samme Palmer Penguins-tabellen tegnet på tre måter. Hvert diagram er et valg av merke (punkt, linje, flate) og av kanalene som bærer kolonnene.",
+    "credit": "Data: Palmer Penguins, Horst, Hill og Gorman 2020 (CC0)."
+  },
+  "2.4": {
+    "title": "Fem tall, fem kanaler",
+    "caption": "De samme fem verdiene tegnet med posisjon, lengde, vinkel, areal og farge, i rekkefølgen fra Cleveland og McGills rangering. Å bedømme hvor mange ganger større E er enn A blir som regel vanskeligere jo lenger ned på listen du kommer.",
+    "credit": "Etter Cleveland og McGill 1984. Oppdiktede verdier."
+  },
+  "2.5": {
+    "title": "Minards kart over Napoleons felttog i Russland",
+    "caption": "Det lysebrune båndet er hæren på vei mot Moskva, det svarte båndet tilbaketoget. Temperaturlinjen langs bunnen faller mens båndet krymper.",
+    "credit": "Charles Joseph Minard, 1869. Offentlig eiendom, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Minard.png"
+  },
+  "2.6": {
+    "title": "Snu fortegnet, bytt fargene",
+    "caption": "Et oppdiktet landskap over og under havnivå, på en divergerende fargeskala: rødt over havnivå, blått under, grått ved kysten. Snu fortegnet på dataene, så blir land til hav. Fargene bytter plass og kystlinjen blir liggende der den er, så bildet endrer seg nøyaktig like mye som dataene gjorde.",
+    "credit": "Etter Kindlmann og Scheidegger 2014. Syntetiske data."
+  },
+  "3.1": {
+    "title": "Finn den røde firkanten",
+    "caption": "Med bare farge springer den røde firkanten i øynene, og tiden endrer seg knapt med antall elementer. Med farge og form gjemmer den seg blant røde sirkler og blå firkanter, og du må lete.",
+    "credit": "Etter Treismans eksperimenter med visuelt søk, via Munzner 2014."
+  },
+  "3.2": {
+    "title": "Fem måter vi grupperer det vi ser på",
+    "caption": "Hvert panel bruker ett gestaltprinsipp og ingenting annet. Ingen trenger å fortelle deg hvor gruppene er."
+  },
+  "3.3": {
+    "title": "Finn den nest største biten",
+    "caption": "Fem andeler mellom 17 % og 23 %. I kakediagrammet må du sammenligne vinkler og arealer, og rangeringen blir gjetning. Sorterte stolper på en felles grunnlinje gjør rekkefølgen åpenbar.",
+    "credit": "Oppdiktede verdier. Etter Skau og Kosara 2016."
+  },
+  "4.1": {
+    "title": "En feltguide i miniatyrer",
+    "caption": "Ett lite eksempel for hvert diagram i feltguiden nedenfor. Hvert av dem er et valg av merke og kanaler for en bestemt form på dataene: hvor mange nøkler, hvor mange verdier, og om de er ordnet.",
+    "credit": "Inndeling etter Munzner 2014. Palmer Penguins-data fra Horst, Hill og Gorman (CC0). Temperatur: NASA GISTEMP v4 (offentlig eiendom). Dataene i strømgrafen er syntetiske."
+  },
+  "4.2": {
+    "title": "En linje mellom kategorier finner opp en trend",
+    "caption": "De samme fem tallene to ganger. Linjen antyder at du kan lese av verdier mellom epler og appelsiner, og at noe stiger og faller underveis. Stolper sier at dette er atskilte ting.",
+    "credit": "Oppdiktede data."
+  },
+  "4.3": {
+    "title": "Fem designark",
+    "caption": "Arkene våre for Oslo on Two Wheels: en idémyldring, tre ulike design fra hver av oss tre, og det endelige designet de ble til.",
+    "credit": "Ark av Nick, Truls og Emil. Metode: Roberts et al. 2016. Velg et bilde for å åpne det i full størrelse."
+  },
+  "5.1": {
+    "title": "Flytte grunnlinjen",
+    "caption": "De samme to tallene, 6 millioner påmeldinger mot et mål på 7 millioner. Jo høyere aksen starter, jo større ser forskjellen ut. Løgnfaktoren sammenligner forskjellen stolpene viser, med den virkelige.",
+    "credit": "Eksempel fra Franconeri et al. 2021. Løgnfaktor etter Tufte 1983."
+  },
+  "5.2": {
+    "title": "Ærlig om null, uærlig om endringen",
+    "caption": "Den samme NASA-serien over global temperatur, 1880 til 2025. Tegnet fra 0 °F blir en oppvarming på mer enn 2 °F en flat linje. Som avvik fra gjennomsnittet for 1951–1980, med 95 %-usikkerhetsbåndet, kommer både endringen og hvor sikre vi er på den, fram.",
+    "credit": "Data: NASA GISS Surface Temperature Analysis (GISTEMP v4), årlige globale gjennomsnitt og total 95 %-usikkerhet (Lenssen et al. 2019), offentlig eiendom. De absolutte verdiene bygger på GISS-anslaget på omtrent 14 °C (57,2 °F) for 1951–1980. Idé etter Corrells essay «An inconvenient graph»."
+  },
+  "5.3": {
+    "title": "Hvert tall riktig, hver bit feil størrelse",
+    "caption": "CPOSTs diagram over hvem som har opprørsvennlige holdninger, tegnet på nytt. Halvsirkelen er delt med rette loddrette linjer, så biten på 8 % dekker en tredjedel av figuren og biten på 74 % mindre enn halvparten. Skalert etter dataene blir 8 %-biten en tynn flis i kanten.",
+    "credit": "Etter Chicago Project on Security and Threats (CPOST) 2021, lysbilde 16; arealene til bitene er målt fra lysbildet. Meningsmåling: CPOST/NORC, juni 2021, 255 millioner voksne i USA (Pape 2021)."
+  },
+  "5.4": {
+    "title": "Ett datasett, ett ærlig diagram og ett villedende",
+    "caption": "Begge versjonene bruker de samme tretten tallene og skiller seg bare i designvalg.",
+    "credit": "Nick Marcha, programmeringsoppgave 2 i INF252. Gjennomsnitt per sjanger er regnet ut fra «IMDB Movies Dataset» med de 1000 beste filmene på Kaggle (Harshit Shankhdhar); her vises bare aggregatene, ikke selve datasettet."
+  },
+  "6.1": {
+    "title": "Fargekart side om side",
+    "caption": "Hver rad er ett fargekart. Stripen er Kovesis testbilde: en fin bølge lagt oppå fargekartet, som blekner mot bunnen. På et jevnt kart er bølgen like lett å se hele veien bortover; der den blekner, har kartet et flatt parti. Diagrammet i midten viser lysheten langs kartet, det til høyre hvor stort hvert av 16 like steg ser ut (1 er omtrent én knapt merkbar forskjell). Viridis og magma stiger jevnt med like store steg. Lysheten i jet når en topp og faller igjen, og stegene hopper. Blått til rødt stiger og faller med vilje, som et divergerende kart. De to siste radene blander den samme marineblå og gule fargen: i sRGB er stegene i midten enorme og endene bittesmå; i OKLab jevner de seg ut.",
+    "credit": "Kart etter Cooper et al. 2021; testbilde etter Kovesi 2015; OKLab etter Ottosson 2020. Viridis og magma: van der Walt og Smith 2015; jet som i matplotlib; blått til rødt er ColorBrewer RdBu. Lyshet er CIELAB L*; stegstørrelse er fargeforskjellen CIEDE2000."
+  },
+  "6.2": {
+    "title": "Den samme glatte flaten i jet og i viridis",
+    "caption": "Begge kartene viser én svakt buet flate med én topp og ett søkk. Jet maler lyse bånd rundt gult og cyan som ikke finnes i dataene. I gråtoner blir både toppen og søkket mørke i jet, fordi lysheten stiger og så faller igjen, mens viridis holder lave verdier mørke og høye lyse.",
+    "credit": "Syntetiske data. Jet som definert i matplotlib; viridis: van der Walt og Smith 2015. Lyshet er CIELAB L*."
+  },
+  "6.3": {
+    "title": "Velg fargen som er nærmest",
+    "caption": "Noen runder av Liu og Heers eksperiment. Hver runde viser en referansefarge og to farger fra det samme fargekartet, én med lavere verdi og én med høyere; velg den som ligger nærmest referansen. Den ene er alltid dobbelt så langt unna som den andre. Etter 15 runder får du treffsikkerheten din for hvert fargekart. I studien deres, med rundt 55 personer per eksperiment, ga viridis de mest nøyaktige svarene og jet de minst nøyaktige.",
+    "credit": "Oppgave etter Liu og Heer 2018 (triplettvurderinger; avstander på 30, 45 og 60). Viridis: van der Walt og Smith 2015; Blues: ColorBrewer; jet som i matplotlib."
+  },
+  "6.4": {
+    "title": "En rød-grønn palett sett med fargeblinde øyne",
+    "caption": "Den samme oppdiktede spørreundersøkelsen tegnet to ganger. Med protanopi eller deuteranopi blir “disagree” og “agree” i den rød-grønne paletten nesten den samme gulbrune fargen, og med deuteranopi gjelder det også de to endene. Den rød-blå paletten holder alle parene fra hverandre. Etiketter i stolpene løser problemet for hvilken som helst palett.",
+    "credit": "Oppdiktede data. Paletter: ColorBrewer, Harrower og Brewer 2003. Simulering: Machado, Oliveira og Fernandes 2009, full alvorlighetsgrad. Forskjellen er CIEDE2000, der 1 er omtrent ett knapt merkbart steg."
+  },
+  "7.1": {
+    "title": "Oversikt, zoom og filtrering, detaljer ved behov",
+    "caption": "Først alle de 342 målte pingvinene, så filtrert etter art eller øy, så detaljene om én fugl. Med “Keep axes fixed” slått av hopper aksene for å passe til det som er igjen, og det samme punktet havner et nytt sted hver gang.",
+    "credit": "Data: Palmer Penguins, Gorman, Williams og Fraser 2014, via Horst, Hill og Gorman 2020 (CC0). Mantra: Shneiderman 1996."
+  },
+  "7.2": {
+    "title": "Hvem spiller med hvem",
+    "caption": "En gjenoppbygging av akkorddiagrammet fra min tredje programmeringsoppgave, uten plakatrutenettet som sto ved siden av. Hver bue er en skuespiller, hvert bånd et par skuespillere som har spilt i samme filmer blant IMDBs best rangerte filmer fra 2000 til 2020.",
+    "credit": "Eget arbeid, oppgave 3 i INF252. Data: IMDB top 1000 movies, samlet av Harshit Shankhdhar på Kaggle (CC0). Fargene er forenklet fra originalen, som ga hver skuespiller sin egen fargetone."
+  },
+  "7.3": {
+    "title": "Overlegge eller sidestille",
+    "caption": "De samme tre histogrammene, ett per pingvinart. Lagt over hverandre deler de ett sett akser, og overlappen er lett å se, men lagene begynner å skjule hverandre. Sidestilt som small multiples er dataene delt opp etter art i egne paneler med de samme aksene, så hver form er tydelig, og å sammenligne dem koster et blikk mellom panelene.",
+    "credit": "Data: Palmer Penguins, Gorman, Williams og Fraser 2014, via Horst, Hill og Gorman 2020 (CC0). Begreper: Munzner 2014."
+  },
+  "7.4": {
+    "title": "Brushing og koblede visninger",
+    "caption": "Tre visninger av de samme 342 pingvinene, som hver viser to målinger. Et utvalg i én visning lyser opp de samme fuglene i de to andre, og en gruppe som overlapper i én visning, kan skille seg ut i en annen.",
+    "credit": "Data: Palmer Penguins, Gorman, Williams og Fraser 2014, via Horst, Hill og Gorman 2020 (CC0)."
+  },
+  "7.5": {
+    "title": "Fokus pluss kontekst",
+    "caption": "Karbondioksid i lufta på Mauna Loa, én verdi per måned siden 1958. Den tynne stripen viser hele måleserien; vinduet i den velger utsnittet det store diagrammet viser. Zoomet inn på noen få år ser du årssyklusen når planter på den nordlige halvkule tar opp CO₂ hver sommer; stripen holder den lange stigningen i syne.",
+    "credit": "Data: NOAA Global Monitoring Laboratory og Scripps Institution of Oceanography (C. D. Keeling), månedlig gjennomsnitt av CO₂ på Mauna Loa, gml.noaa.gov/ccgg/trends, fritt tilgjengelig for allmennheten. Mønster etter det klassiske D3-eksempelet focus + context (Bostock)."
+  },
+  "8.1": {
+    "title": "Les Misérables som prikker og streker",
+    "caption": "Personer i Victor Hugos roman, koblet når de opptrer i samme kapittel. En kraftbasert layout trekker koblede personer mot hverandre, og gruppene danner seg av seg selv.",
+    "credit": "Data: nettverket av felles opptredener i Les Misérables fra D. E. Knuth, The Stanford GraphBase (1993), via vega-datasets. Layout: d3-force."
+  },
+  "8.2": {
+    "title": "Det samme nettverket som et rutenett",
+    "caption": "Hver rad og kolonne er en person, og en fylt celle betyr at de to opptrer i samme kapittel. Sterkere farge betyr flere felles kapitler. Blokkene langs diagonalen dukker opp og forsvinner med rekkefølgen på radene.",
+    "credit": "Etter Mike Bostocks samforekomstmatrise for Les Misérables (bost.ocks.org/mike/miserables). Data: D. E. Knuth, The Stanford GraphBase (1993), via vega-datasets."
+  },
+  "8.3": {
+    "title": "Sykkelturer mellom Oslos bydeler",
+    "caption": "Hver tur med Oslo Bysykkel i 2025, talt opp etter bydelen der den startet (rader) og bydelen der den sluttet (kolonner). Les bortover en rad for å se hvor turene fra én bydel går. Diagonalen er turer som starter og slutter i samme bydel. Fargeskalaen er logaritmisk, fordi den travleste cellen har titusenvis av ganger flere turer enn den roligste.",
+    "credit": "Data: Oslo Bysykkel, NLOD. Gjenoppbygd fra start–mål-matrisen i Oslo on Two Wheels (gruppeprosjekt i INF252), nickmarcha.github.io/INF252-Course-Project."
+  },
+  "8.4": {
+    "title": "Et lite kriskogram over flytting mellom vestlige delstater",
+    "caption": "Sju delstater i det vestlige USA ligger på én linje, omtrent fra vest til øst. Hver bue står for dem som flyttet fra én delstat til en annen i 2023, og bredden viser hvor mange. Buer over linjen går fra venstre mot høyre (østover); buer under går fra høyre mot venstre (vestover).",
+    "credit": "Data: U.S. Census Bureau, American Community Survey 2023 1-year state-to-state migration flows (offentlig eiendom). Kriskogram etter Xiao og Chun 2009."
+  },
+  "8.5": {
+    "title": "Én mappe, tegnet på fem måter",
+    "caption": "Et lite nettstedsprosjekt: tre mapper, noen undermapper og femten filer, med størrelse i kilobyte. Tegnet som innrykk, et ryddig node-lenke-tre (tidy tree), et trekart, et istappdiagram (icicle) og et sunburst-diagram. Dataene endrer seg aldri; det du lett kan se, gjør det."
+  },
+  "8.6": {
+    "title": "Flate og puteskyggede trekart",
+    "caption": "Et oppdiktet spillprosjekt med noen hundre filer i mapper opptil fire nivåer dypt, som et trekart uten rammer mellom nivåene. Flatt er rektanglene en mosaikk, og mappene er usynlige. Med puteskyggelegging legger hvert nivå til en rygg i overflaten, så filer i samme mappe buler ut sammen, og mappekonturene trer fram som folder.",
+    "credit": "Skyggelegging etter van Wijk og van de Wetering 1999."
+  },
+  "9.1": {
+    "title": "Tid som tid, eller tid som rom",
+    "caption": "Turer med Oslo bysykkel startet per time på døgnet, i snitt for hver måned i 2025. Animasjonen spiller av månedene etter hverandre. Small multiples legger alle tolv side om side.",
+    "credit": "Data: Oslo Bysykkel, NLOD. Klokkeslett i lokal tid i Oslo."
+  },
+  "9.2": {
+    "title": "Seks måter å vise tid på",
+    "caption": "De samme fem stegene i en oppdiktet arbeidsuke, vist med hver av de visuelle egenskapene som kan bære tid: posisjon, lengde, vinkel, forbindelse, etiketter og lysstyrke."
+  },
+  "9.3": {
+    "title": "En rom-tid-kube",
+    "caption": "Et kart i bunnen og tiden som går oppover, her én time fra 20:00 til 21:00. Hvert oppdiktede drosjespor blir en linje som klatrer gjennom kuben. Et loddrett stykke er en drosje som står stille; et nesten flatt stykke er en drosje som kjører fort. Det røde punktet er et kryssingspunkt klokka 20:33.",
+    "credit": "Syntetiske spor. Rom-tid-kube etter Hägerstrand 1970; drosjeeksempel etter Kapler og Wright 2004."
+  },
+  "10.1": {
+    "title": "Fire måter å gjøre verden flat på",
+    "caption": "De samme landene og de samme små sirklene, alle 500 km i diameter på globusen, i fire projeksjoner. På Mercator kan Grønland måle seg med Afrika.",
+    "credit": "Kartdata: Natural Earth via world-atlas (offentlig eiendom). Forvrengningssirkler: Tissots indikatrise. Projeksjoner: d3-geo."
+  },
+  "10.2": {
+    "title": "Telle folk eller sammenligne delstater",
+    "caption": "Personer på 65 år og eldre i hver amerikansk delstat. Som rått antall viser kartet stort sett hvor folk bor: California, Texas, Florida og New York. Som andel av befolkningen i hver delstat viser det noe annet, med Maine, Vermont og Hawaii på topp.",
+    "credit": "Data: US Census Bureau, befolkningsestimatene Vintage 2024 (sivilbefolkning, 1. juli 2024). Grenser: Census cartographic boundary files via us-atlas. Begge offentlig eiendom."
+  },
+  "10.3": {
+    "title": "xkcd-stripen «Heatmap»",
+    "caption": "Et kart som farger områder etter rått antall, viser som regel bare hvor folk bor. Normaliser først, for eksempel per 100 personer.",
+    "credit": "Beskrevet, ikke gjengitt. Stripe av Randall Munroe, xkcd.com, CC BY-NC 2.5."
+  },
+  "10.4": {
+    "title": "To alternativer til koropletkartet",
+    "caption": "Dataene fra Figur 10.2 igjen. Symbolkartet gir hver sirkel størrelse etter antall personer på 65 og eldre, der arealet, ikke radien, svarer til antallet. Flisrutenettet gir hver delstat den samme ruten og farger den etter andelen, så Montana ikke lenger overdøver Rhode Island.",
+    "credit": "Data: US Census Bureau, befolkningsestimatene Vintage 2024. Grenser: Census cartographic boundary files via us-atlas. Begge offentlig eiendom."
+  },
+  "11.1": {
+    "title": "Fire nøstede løkker i interaktiv visuell analyse",
+    "caption": "Hver løkke starter og slutter i “Show”. Den innerste løkken er rask og enkel; hver ytre løkke tar lengre tid og når lenger, og det den gir, kommer tilbake for å bli vist og markert igjen.",
+    "credit": "Nivåer etter Muigg et al. 2008. Tegning etter diagrammet med nøstede løkker i forelesningene om visuell analyse fra Helwig Hausers gruppe ved Universitetet i Bergen."
+  },
+  "11.2": {
+    "title": "Vis og marker",
+    "caption": "Nivå én i interaktiv visuell analyse. Å markere verdier i histogrammet (brushing) og se hvor de forekommer i kjølekappen, er lokalisering av egenskaper.",
+    "credit": "Syntetiske data: en oppdiktet 2D-erstatning for motorens kjølekappe som brukes i kurset, ikke simuleringsresultater. Nivåer etter Muigg et al. 2008."
+  },
+  "11.3": {
+    "title": "Kombinere markeringer",
+    "caption": "Nivå to. Varm OG langsom står igjen med stedene der kjølevæsken står stille bak hver sylinder og varmes opp. Bytt B til temperaturgradienten, en egenskap avledet fra dataene, for en smakebit av nivå tre.",
+    "credit": "Syntetiske data: en oppdiktet 2D-erstatning for motorens kjølekappe, ikke simuleringsresultater. Nivåer etter Muigg et al. 2008; markeringslogikk etter Doleisch, Gasser og Hauser 2003."
+  },
+  "11.4": {
+    "title": "AVOCLA, et verktøy på nivå fire",
+    "caption": "På det dypeste nivået er verktøyet bygd rundt ett fagområde. AVOCLA gjør banelinjer i blodstrømmen om til virvelklasser som kardiologer kan sammenligne mellom pasienter.",
+    "credit": "Beskrevet, ikke gjengitt. Meuschke, Köhler, Preim, Preim og Lawonn 2016."
+  },
+  "12.1": {
+    "title": "Venn og Euler",
+    "caption": "De samme tre mengdene. Venndiagrammet tegner alle sju områdene inne i sirklene, og fire av dem er tomme. Eulerdiagrammet tegner bare det som finnes.",
+    "credit": "Oppdiktet eksempel og medlemmer."
+  },
+  "12.2": {
+    "title": "Et UpSet-plott av filmsjangre",
+    "caption": "Hver rad er én kombinasjon av sjangre, markert med prikkene i den, og stolpen til høyre teller filmene med akkurat den kombinasjonen. Stolpene over sjangernavnene gir størrelsen på hver sjanger. Fem mengder ville trenge 31 områder i et venndiagram; her tar bare de 13 som forekommer, plass.",
+    "credit": "Oppdiktet samling på 124 filmer. Teknikk: Lex et al. 2014."
+  },
+  "12.3": {
+    "title": "En ordsky og et stolpediagram av de samme ordene",
+    "caption": "De 40 hyppigste ordene i Alice’s Adventures in Wonderland, som en sky og som et sortert stolpediagram over de 20 øverste.",
+    "credit": "Tekst: Lewis Carroll, Alice’s Adventures in Wonderland (1865), Project Gutenberg eBook #11, offentlig eiendom."
+  },
+  "12.4": {
+    "title": "Et ordtre",
+    "caption": "Hver frase i Alice’s Adventures in Wonderland som følger det valgte ordet, slått sammen der frasene begynner likt. Større tekst betyr at flere fraser går den veien. Bare de vanligste grenene er tegnet.",
+    "credit": "Tekst: Lewis Carroll, Alice’s Adventures in Wonderland, Project Gutenberg eBook #11, offentlig eiendom. Teknikk etter Wattenberg og Viégas 2008."
+  },
+  "13.1": {
+    "title": "Tre måter å vise et skalarfelt på",
+    "caption": "Ett syntetisk volum på 64 × 64 × 64 voksler, vist på tre måter. Et snitt er nøyaktig, men flatt. En isolinje (i 3D en isoflate) avgrenser bare én verdi. Direkte volumvisualisering viser flere lag samtidig, halvgjennomsiktig.",
+    "credit": "Syntetisk fantom: nøstede ellipsoider som står for hud, bein og vev. Ingen ekte skannedata."
+  },
+  "13.2": {
+    "title": "Hvordan et volum blir et bilde",
+    "caption": "En stråle går ut fra øyet, gjennom én piksel på skjermen og gjennom volumet, og tar prøver med jevne steg. Hver prøve går gjennom de samme fire stegene, og strålen ender som én pikselfarge.",
+    "credit": "Etter Levoy 1988."
+  },
+  "13.3": {
+    "title": "Klassifiser etter interpolering, komponer forfra og bakover",
+    "caption": "Øverst: farger man to voksler først og så blander fargene, forsvinner membranen mellom dem; blander man tetthetene først, finner man den. Nederst: komposisjon forfra og bakover kan stoppe når pikselen er nesten ugjennomsiktig.",
+    "credit": "Komposisjon etter Levoy 1988."
+  },
+  "13.4": {
+    "title": "Redigere en overføringsfunksjon",
+    "caption": "Overføringsfunksjonen bestemmer hvor ugjennomsiktig hver tetthet er. Hev en topp, så dukker det materialet opp; senk den, så går strålen rett gjennom. Maksimal intensitet og gjennomsnitt ser helt bort fra den.",
+    "credit": "Det samme syntetiske fantomet som i Figur 13.1. Strålekasting etter Levoy 1988."
+  },
+  "14.1": {
+    "title": "Tre måter å ta et steg på",
+    "caption": "Fra prikken følger hver metode en strømning som går i sirkel, nøyaktig én runde. Euler skyter over i hvert steg og spiraliserer utover; Runge-Kutta 2 og 4 holder seg nær sirkelen. Med større steg begynner også Runge-Kutta 2 å drive av, mens Runge-Kutta 4 holder ut lengst."
+  },
+  "14.2": {
+    "title": "Fire slags linjer fra én pipe",
+    "caption": "Vinden svinger opp og ned over tid og blåser kraftigere høyere opp, så alle de fire linjene blir forskjellige."
+  },
+  "14.3": {
+    "title": "Piler mot tekstur",
+    "caption": "Den samme strømningen, to virvler i en svak vind, tegnet som et pinnsvin av piler og som linjeintegralkonvolusjon (LIC). Pilene viser retning, men etterlater hull; teksturen viser hver virvel, men ikke hvilken vei strømningen går langs en stripe.",
+    "credit": "LIC etter Cabral og Leedom 1993."
+  },
+  "14.4": {
+    "title": "Bildebasert strømningsvisualisering, fra kilden",
+    "caption": "Jarke van Wijks side om IBFV har artikkelen, eksempelkode i C og korte animasjoner av én strømning tegnet som spot noise, LIC, partikler, strømlinjer, tidslinjer og topologi, alle laget med samme metode.",
+    "credit": "van Wijk 2002. Lenket til, ikke gjengitt."
+  },
+  "15.1": {
+    "title": "Banking til 45 grader",
+    "caption": "Tjue år med månedlige CO₂-målinger fra Mauna Loa. Når diagrammet er skalert slik at det typiske linjestykket ligger på 45 grader, kommer formen på årssyklusen fram: CO₂ faller raskt hver sommer og klatrer sakte tilbake.",
+    "credit": "Data: månedlig gjennomsnitt av CO₂ på Mauna Loa, Xin Lan, NOAA Global Monitoring Laboratory (gml.noaa.gov/ccgg/trends), og Ralph Keeling, Scripps Institution of Oceanography; fritt tilgjengelige data fra amerikanske myndigheter. Metode etter Cleveland, McGill og McGill 1988."
+  },
+  "15.2": {
+    "title": "Tegnforklaring eller direkte etiketter",
+    "caption": "De samme fire linjene, navngitt på to måter. Med tegnforklaring kobler du hver farge til linjen sin ved å se fram og tilbake. Med navnet skrevet ved enden av hver linje leser du det bare.",
+    "credit": "Oppdiktede data. Råd fra Franconeri et al. 2021."
+  },
+  "15.3": {
+    "title": "To kjente pyntede diagrammer",
+    "caption": "Begge er fortsatt stolpediagrammer under overflaten. Monsteret legger et bilde oppå dataene; de dryppende stolpene får følelsen sin fra datamerkene selv.",
+    "credit": "Beskrevet, ikke gjengitt. Følg lenkene for å se originalene."
+  },
+  "15.4": {
+    "title": "Fra forfatterstyrt til leserstyrt",
+    "caption": "Segel og Heer plasserer datahistorier på et spekter. Tre vanlige strukturer ligger midt imellom, og hver blander en fast sti lagt av forfatteren med rom for leseren til å utforske.",
+    "credit": "Etter Segel og Heer 2010."
+  },
+  "16.1": {
+    "title": "Nøyaktighet og presisjon",
+    "caption": "Ti dartpiler på hver skive. Nøyaktighet er hvor nær blinken pilene lander i snitt; presisjon er hvor tett de samler seg."
+  },
+  "16.2": {
+    "title": "Samme boks, ulike data",
+    "caption": "To grupper med identisk minimum, kvartiler, median og maksimum. Boksplottene er identiske, og feilstolpene sier bare at B er litt mer spredt. Fiolinen og råverdiene viser det begge skjuler: gruppe B har to topper og få verdier nær medianen.",
+    "credit": "Syntetiske data. Strategier etter Weiskopf 2022."
+  },
+  "16.3": {
+    "title": "Der en grense tegnes, ser folk en kategori",
+    "caption": "Øverst: punktene A og B er like langt fra gjennomsnittet, men det som ligger inne i stolpen, ser ut til å høre til, og det over ser ut som en uteligger. Nederst: en oppdiktet orkanprognose tegnet som en kjegle og som et utvalg mulige baner. Kjeglens omriss blir lett lest som en storm som vokser; banene viser en spredning av ruter.",
+    "credit": "Syntetiske data, ingen ekte storm eller kart. Feilstolpedemo etter Newman og Scholl 2012; baner etter Liu et al. 2019."
+  },
+  "16.4": {
+    "title": "Ikonmatriser",
+    "caption": "En risiko på 3 av 100, tegnet som 100 personer der 3 er markert. Når du sammenligner to risikoer, villeder ulike totaler, mens samme total lar deg telle.",
+    "credit": "Råd fra Franconeri et al. 2021."
+  },
+  "17.1": {
+    "title": "Munzners nøstede modell",
+    "caption": "Fire nivåer, hvert inne i det forrige. Hvert nivå har sin egen trussel og sine egne kontroller, under utviklingen og etterpå. En feil på et ytre nivå gjør alt innenfor ubrukelig, uansett hvor godt de indre nivåene er gjort.",
+    "credit": "Etter Munzner 2009."
+  },
+  "17.2": {
+    "title": "Oslo on Two Wheels",
+    "caption": "Tittelskjermen til datahistorien gruppen min laget om Oslos bysykler. Åpne den og vurder den selv opp mot den nøstede modellen.",
+    "credit": "Gruppeprosjekt i INF252 ved Universitetet i Bergen. Bakgrunnskart © OpenStreetMap contributors © CARTO."
+  },
+  "18.1": {
+    "title": "Det samme diagrammet, utilgjengelig og tilgjengelig",
+    "caption": "To versjoner av ett stolpediagram. Den første fungerer bare for noen med godt syn og mus. Den andre består de samme sjekkene med tittel, sammendrag, sterk kontrast, etiketter på stolpene, tastaturfokus og en datatabell.",
+    "credit": "Data: Palmer Penguins (Horst, Hill og Gorman 2020), CC0. Sjekker fra WCAG og Chartability (Elavsky, Bennett og Moritz 2022)."
+  },
+  "18.2": {
+    "title": "Å høre et diagram",
+    "caption": "Global temperatur siden 1880, tegnet som en linje og spilt av som en tone. Høyere temperatur gir høyere tone, så de siste tiårene klatrer hørbart. Ingenting spilles av av seg selv.",
+    "credit": "Data: NASA GISS Surface Temperature Analysis (GISTEMP v4), årlige globale gjennomsnitt mot 1951–1980, offentlig eiendom. Idé etter Loud Numbers."
+  }
+}

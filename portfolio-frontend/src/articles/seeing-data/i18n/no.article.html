@@ -1,0 +1,1049 @@
+<p>Jeg tar en master i informatikk ved Universitetet i Bergen, med spesialisering i visualisering. Studiet blander datagrafikk, GPU-programmering, algoritmer og mye lesing av forskningsartikler, og innføringskurset i visualisering står i sentrum av det hele. Det var i det kurset resten begynte å gi mening for meg. Grafikk, databehandling, statistikk og brukerstudier møtes i visualisering, i det punktet der et menneske prøver å forstå noe.</p>
+<p>Denne artikkelen er mitt forsøk på å forklare fagfeltet for hvem som helst. Den begynner med ting du allerede kjenner, som værkart og stolpediagrammer. Derfra jobber den seg oppover til de tre eksemplene studiet selv bruker for å beskrive feltet: hvordan en skanner på sykehuset gjør en stabel med røntgensnitt om til et 3D-bilde av en hodeskalle, hvordan ingeniører tegner den usynlige luftstrømmen rundt en bil, og hvordan du viser et enormt hierarki, som filsystemet på datamaskinen din.</p>
+<p>Den er lang med vilje. Du trenger ikke lese den i rekkefølge.</p>
+<h2 id="how-to-read-this">Slik leser du denne</h2>
+<p>Hver seksjon står på egne ben. Bryr du deg bare om kart, hopp rett til kart. Hvis noen har spurt deg hvorfor regnbuefargeskalaer er en dårlig idé, send dem til fargeseksjonen.</p>
+<p>Hver seksjon åpner med en kort versjon i enkelt språk. Deretter går den dypere, med begrepene forskerne bruker, ekte eksempler og noen ting jeg laget selv i løpet av kurset. Kildene står til slutt, gruppert etter seksjon, så du kan sjekke alt jeg påstår.</p>
+<p>Jeg har prøvd å holde fagsjargongen ute av de korte versjonene. Når et faguttrykk dukker opp, forklarer jeg det første gang.</p>
+<h2 id="contents">Innhold</h2>
+<ol>
+<li><a href="#1-what-visualization-is">Hva visualisering er</a></li>
+<li><a href="#2-from-data-to-picture">Fra data til bilde</a></li>
+<li><a href="#3-how-your-eyes-and-brain-read-a-chart">Hvordan øynene og hjernen leser et diagram</a></li>
+<li><a href="#4-choosing-the-right-chart">Å velge riktig diagram</a></li>
+<li><a href="#5-honest-and-dishonest-charts">Ærlige og uærlige diagrammer</a></li>
+<li><a href="#6-color">Farge</a></li>
+<li><a href="#7-interaction">Interaksjon</a></li>
+<li><a href="#8-networks-and-trees">Nettverk og trær</a></li>
+<li><a href="#9-time">Tid</a></li>
+<li><a href="#10-maps">Kart</a></li>
+<li><a href="#11-visual-analytics">Visuell analyse</a></li>
+<li><a href="#12-sets-and-text">Mengder og tekst</a></li>
+<li><a href="#13-fields-and-volumes-seeing-inside-things">Felt og volumer: å se inn i ting</a></li>
+<li><a href="#14-flow">Strømning</a></li>
+<li><a href="#15-communicating-with-data">Å kommunisere med data</a></li>
+<li><a href="#16-uncertainty">Usikkerhet</a></li>
+<li><a href="#17-how-do-you-know-a-visualization-works">Hvordan vet du at en visualisering fungerer?</a></li>
+<li><a href="#18-accessibility">Tilgjengelighet</a></li>
+<li><a href="#19-what-i-took-away">Hva jeg tok med meg</a></li>
+<li><a href="#sources-and-further-reading">Kilder og videre lesing</a></li>
+</ol>
+<h2 id="1-what-visualization-is">1. Hva visualisering er</h2>
+<p><strong>Den korte versjonen.</strong> En visualisering er et bilde laget av data, slik at et menneske kan gjøre noe med det. Sjekke været, oppdage et problem, sammenligne alternativer, overbevise en venn. Hvis bildet ikke hjelper noen med å gjøre noe bedre enn de kunne uten det, er det pynt.</p>
+<h3 id="a-working-definition">En arbeidsdefinisjon</h3>
+<p>Definisjonen de fleste i feltet bruker, kommer fra Tamara Munzner, hvis lærebok var ryggraden i kurset:</p>
+<blockquote>
+<p>Datamaskinbaserte visualiseringssystemer gir visuelle representasjoner av datasett, utformet for å hjelpe folk med å utføre oppgaver mer effektivt. [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]</p>
+</blockquote>
+<p>Hver del av den setningen betyr noe. «Datasett» betyr at bildet styres av data, ikke tegnes for hånd. «Folk» betyr at det er et menneske som ser på det. «Oppgaver» betyr at dette mennesket prøver å få gjort noe bestemt. Og «mer effektivt» er den egentlige prøven. Et diagram må slå alternativet, som ofte bare er å lese en tabell.</p>
+<p>En eldre og mer poetisk versjon kommer fra den franske kartografen Jacques Bertin, som beskrev grafikk som å finne det «kunstige minnet» som best støtter våre naturlige måter å oppfatte på [<a class="cite" href="#ref-bertin-1967">Bertin 1967</a>]. Et bilde lar deg lagre informasjon utenfor hodet og hente den inn igjen med øynene.</p>
+<h3 id="why-pictures-work-perception-versus-cognition">Hvorfor bilder virker: persepsjon kontra kognisjon</h3>
+<p>Hjernen din har to svært forskjellige måter å håndtere informasjon på.</p>
+<p>Persepsjon er rask, automatisk og parallell. Du ser at en prikk er rød, eller at en sky av punkter heller oppover, før du har bestemt deg for å se. Kognisjon er langsom og krevende. Det er å lese tall ett for ett, holde dem i minnet og sammenligne dem.</p>
+<p>Prøv det i <a href="#fig-1-1">Figur 1.1</a>. Tell V-ene, og trykk så på knappen for å skrive hver V i rødt.</p>
+<figure class="viz-fig" id="fig-1-1" data-fig="1.1"></figure>
+<p>Første gang må du lete deg gjennom bokstav for bokstav. Med V-ene i rødt teller du dem med et blikk. Ingenting ved dataene endret seg. Oppgaven flyttet seg fra kognisjon til persepsjon.</p>
+<p>Det er hele poenget i én setning, med Tamara Munzners ord: erstatt kognisjon med persepsjon [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>].</p>
+<h3 id="same-numbers-different-stories">Samme tall, forskjellige historier</h3>
+<p>I 1973 publiserte statistikeren Francis Anscombe fire små datasett [<a class="cite" href="#ref-anscombe-1973">Anscombe 1973</a>]. De har samme gjennomsnitt, samme varians, samme korrelasjon og samme regresjonslinje. På papiret er de identiske. Plottet i <a href="#fig-1-2">Figur 1.2</a> er ett av dem en ren, rett linje, ett er en kurve, ett er en rett linje som blir dratt skjev av en enkelt uteligger, og ett er en loddrett stabel med punkter med ett punkt langt unna.</p>
+<figure class="viz-fig" id="fig-1-2" data-fig="1.2"></figure>
+<p>I 2017 tok Justin Matejka og George Fitzmaurice ideen videre med <a href="https://www.research.autodesk.com/publications/same-stats-different-graphs/">Datasaurus Dozen</a>: tretten datasett med samme oppsummerende statistikk på to desimaler, der ett av dem er en tegning av en dinosaur [<a class="cite" href="#ref-matejka-2017">Matejka og Fitzmaurice 2017</a>]. Bytt mellom dem i <a href="#fig-1-3">Figur 1.3</a> og følg med på statistikken under.</p>
+<figure class="viz-fig" id="fig-1-3" data-fig="1.3"></figure>
+<p>Lærdommen er enkel. Oppsummeringer kan miste informasjon. Detaljene betyr noe.</p>
+<h3 id="why-we-visualize-at-all">Hvorfor vi i det hele tatt visualiserer</h3>
+<p>Det finnes flere grunner til å visualisere, og de er verdt å kjenne hver for seg:</p>
+<ul>
+<li>For å registrere informasjon. En seismograf er en visualisering som tegner seg selv.</li>
+<li>For å utvide menneskelige evner. Mange virkelige problemer er dårlig definert. Du vet ikke hva du leter etter før du ser det.</li>
+<li>For å skape nye spørsmål. Hvordan ser dataene mine ut? Kan jeg stole på denne modellen?</li>
+<li>For å bekrefte en hypotese. I 1854 plottet legen John Snow koleradødsfall på et gatekart over London (<a href="#fig-1-4">Figur 1.4</a>). Dødsfallene samlet seg rundt én vannpumpe i Broad Street. På den tiden trodde de fleste at kolera spredte seg gjennom dårlig luft, og kartet var et sterkt bevis på at den kom fra forurenset vann [<a class="cite" href="#ref-snow-1855">Snow 1855</a>; se <a href="https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak">Wikipedia-artikkelen om utbruddet</a>].</li>
+<li>For å kommunisere. Folk vurderer godt utformede figurer som mer interessante og grundigere, og vitenskapelige artikler som siteres mye, har gjerne flere diagrammer per side.</li>
+</ul>
+<figure class="viz-fig" id="fig-1-4" data-fig="1.4"></figure>
+<h3 id="the-human-in-the-loop">Mennesket i loopen</h3>
+<p>Du lurer kanskje på hvorfor vi ikke bare lar datamaskinene finne svarene. Noen ganger burde vi det. Tamara Munzner sier det rett ut: visualisering trengs ikke når det finnes en pålitelig, tidsbesparende automatisk løsning [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]. Et spamfilter trenger ikke et diagram.</p>
+<p>Men automatisk analyse fungerer bare pålitelig for problemer som er godt definert og godt forstått [<a class="cite" href="#ref-keim-2008">Keim et al. 2008</a>]. Ekte data er rotete, og ulike modeller kan fortelle ulike historier om de samme tallene. Et menneske som ser på dataene, tar med seg kunnskap algoritmen ikke har. Hun kan legge merke til det ingen ba henne se etter. Keim formulerer det slik at mennesket kan «oppdage det forventede og finne det uventede».</p>
+<p>Så «mennesket i loopen» betyr en syklus. Datamaskinen viser noe. Mennesket leser det, får en idé og handler ved å filtrere, velge ut eller endre en innstilling. Datamaskinen oppdaterer. Rundt og rundt. Visualisering forsterker mennesker. Den erstatter dem ikke.</p>
+<h2 id="2-from-data-to-picture">2. Fra data til bilde</h2>
+<p><strong>Den korte versjonen.</strong> Hvert diagram går gjennom de samme få trinnene. Du rydder dataene, plukker ut den delen du bryr deg om, bestemmer hvilken visuell egenskap som viser hvilket tall, og tegner det. Hvert trinn innebærer valg, og de valgene former hva folk ender opp med å se.</p>
+<h3 id="the-visualization-pipeline">Visualiseringsrørledningen</h3>
+<figure class="viz-fig" id="fig-2-1" data-fig="2.1"></figure>
+<p>Selan dos Santos og Ken Brodlie beskriver rørledningen som en kjede av dataprodukter, der hvert lages av ett trinn [<a class="cite" href="#ref-dos-santos-2004">dos Santos og Brodlie 2004</a>] (<a href="#fig-2-1">Figur 2.1</a>):</p>
+<ol>
+<li>Rådata går gjennom <strong>dataanalyse</strong> og kommer ut som bearbeidede, ryddede data.</li>
+<li><strong>Filtrering</strong> plukker ut fokusdataene, den delen du faktisk vil vise.</li>
+<li><strong>Avbildning</strong> gjør data om til merker og visuelle egenskaper: punkter, linjer, farger, størrelser.</li>
+<li><strong>Rendering</strong> gjør dem om til piksler.</li>
+</ol>
+<p>To ting ligger over hele kjeden. Domenet gir dataene mening. Er tallene 5001, 5007 og 5009 mengder, ID-er eller postnumre? Det kan du ikke se på tallene. Oppgaven er spørsmålet du prøver å besvare.</p>
+<p>Én advarsel om rørledningen har festet seg hos meg. Beslutninger i bearbeidingen og filtreringen former allerede det du ser, og de er ikke automatisk objektive.</p>
+<h3 id="an-example-from-my-own-work">Et eksempel fra mitt eget arbeid</h3>
+<p>Min første programmeringsøvelse var et verdenskart over solskinn. Dataene var et regneark med månedlige soltimer for 382 byer i 140 land, én rad per by og én kolonne per måned. Gjennom rørledningen:</p>
+<ul>
+<li><strong>Analyse.</strong> Jeg formet om tabellen fra «bred» til «lang», én rad per by og måned, og rettet landnavn så de stemte med kartfilen. «United States» i dataene måtte bli «United States of America» i kartet. Jeg delte også de månedlige timene på antall dager i måneden, så februar ikke ble straffet for å være kort.</li>
+<li><strong>Filtrering.</strong> En glidebryter valgte én måned om gangen.</li>
+<li><strong>Avbildning.</strong> Hvert land ble en fylt form på en Equal Earth-projeksjon, farget fra svart for lite sol til gult for mye.</li>
+<li><strong>Rendering.</strong> Observable Plot tegnet det, med tegnforklaring og verktøytips.</li>
+</ul>
+<p>Det så bra ut. Det var også feil, på en måte jeg først oppdaget mye senere. Dataene hadde mange byer per land, 54 av dem for USA, og koden min beholdt i stillhet den siste i listen for hvert land. Hele USA ble farget etter Yuma i Arizona, et av de mest solrike stedene på jorden, med rundt 4000 timer i året. Gjennomsnittet for de 54 amerikanske byene ligger nærmere 2800. En bearbeidingsbeslutning jeg ikke tenkte over, endret bildet. Løsningen er å ta gjennomsnittet av byene per land, eller å droppe landformene og tegne én prikk per by.</p>
+<p>I <a href="#fig-2-2">Figur 2.2</a> kan du sette “Color by” til gjennomsnittet av hvert lands byer, og sammenligne USA med de 54 byene i stripen under kartet.</p>
+<figure class="viz-fig" id="fig-2-2" data-fig="2.2"></figure>
+<p>Det er nøyaktig advarselen over, og jeg gikk rett i fella.</p>
+<h3 id="what-kind-of-data-is-it">Hva slags data er det?</h3>
+<p>Før du kan tegne noe som helst, må du vite hva slags data du har. Munzner deler datasett inn i noen få typer [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]:</p>
+<ul>
+<li><strong>Tabeller.</strong> Rader er elementer, kolonner er attributter. Et regneark.</li>
+<li><strong>Nettverk.</strong> Ting koblet til andre ting. Venner, flyruter, nettsider.</li>
+<li><strong>Trær.</strong> Et nettverk med et hierarki, der hvert barn har nøyaktig én forelder. Mappene på datamaskinen din.</li>
+<li><strong>Felt.</strong> Kontinuerlige målinger samplet på et rutenett. Temperatur over et område, eller tetthet inne i en kropp i en CT-skanning.</li>
+<li><strong>Geometri.</strong> Former med posisjoner. Landegrenser, veier.</li>
+</ul>
+<p>De tre første er abstrakte. Du velger selv hvor ting havner på siden. De to siste er romlige. Posisjonene deres kommer fra den virkelige verden, så posisjon er allerede opptatt.</p>
+<p>Også kolonnene finnes i ulike typer. Kategoriske data har ingen rekkefølge, som hunderaser. Ordinale data har en rekkefølge, men ingen meningsfull avstand, som liten, middels og stor. Kvantitative data er tall du kan regne med, som vekt. Ordnede data har i tillegg en retning. De kan være sekvensielle, fra lav til høy. De kan være divergerende, rundt et meningsfullt midtpunkt som null. Eller de kan være sykliske, som måneder eller timer i døgnet.</p>
+<p>Ett skille til gjør mye av jobben senere. En <strong>nøkkel</strong> er et attributt du slår opp etter. Den er uavhengig og forteller deg hvilket element du ser på. En <strong>verdi</strong> er det du slår opp. Den er avhengig og forteller deg hvor mye. I en tabell over antall pingviner per art er arten nøkkelen og antallet verdien.</p>
+<h3 id="marks-and-channels">Merker og kanaler</h3>
+<p>Ethvert diagram kan tas fra hverandre i <strong>merker</strong> og <strong>kanaler</strong>. Et merke er den geometriske tingen som representerer et element: et punkt, en linje, en flate. En kanal er en visuell egenskap som koder et attributt: posisjon, lengde, farge, størrelse, form.</p>
+<p>Et spredningsplott bruker punktmerker med vannrett og loddrett posisjon. Et stolpediagram bruker linjemerker, noe som overrasker folk, der lengden koder verdien. Et varmekart bruker flatemerker med farge. <a href="#fig-2-3">Figur 2.3</a> tegner alle tre fra samme tabell.</p>
+<figure class="viz-fig" id="fig-2-3" data-fig="2.3"></figure>
+<p>Dette høres akademisk ut, men det er det mest nyttige verktøyet i feltet. Når du først ser diagrammer som merker og kanaler, kan du beskrive et hvilket som helst diagram, sammenligne to diagrammer og utforme nye.</p>
+<h3 id="some-channels-are-better-than-others">Noen kanaler er bedre enn andre</h3>
+<p>I 1984 ba William Cleveland og Robert McGill folk sammenligne verdier vist på ulike måter, og målte hvor nøyaktige de var [<a class="cite" href="#ref-cleveland-1984">Cleveland og McGill 1984</a>]. Rangeringen som kom ut av det, senere finjustert, er omtrent slik:</p>
+<ol>
+<li>Posisjon langs en felles skala</li>
+<li>Posisjon på separate, men like skalaer</li>
+<li>Lengde</li>
+<li>Vinkel og helning</li>
+<li>Areal</li>
+<li>Volum, fargeintensitet</li>
+</ol>
+<p>Test deg selv med <a href="#fig-2-4">Figur 2.4</a>. Gjett hvor mange ganger større E er enn A i hvert panel, og trykk så på “Show the values”.</p>
+<figure class="viz-fig" id="fig-2-4" data-fig="2.4"></figure>
+<p>Dette er grunnen til at stolpediagrammer slår kakediagrammer når du skal sammenligne presist, og til at de fleste gode diagrammer legger det viktige tallet på en posisjonsakse.</p>
+<p>To prinsipper styrer valget. <strong>Uttrykksfullhet</strong> betyr at diagrammet viser alle dataene og bare dataene. Ikke trekk en linje mellom kategorier som ikke har noen rekkefølge. <strong>Effektivitet</strong> betyr at det viktigste attributtet får den mest effektive kanalen. Bruk størrelseskanaler som posisjon og lengde for ordnede data, og identitetskanaler som fargetone og form for kategorier.</p>
+<h3 id="the-most-famous-chart">Det mest berømte diagrammet</h3>
+<figure class="viz-fig" id="fig-2-5" data-fig="2.5"></figure>
+<p>Charles Minards kart fra 1869 over Napoleons felttog i Russland blir ofte kalt den beste statistiske grafikken som noen gang er tegnet [<a class="cite" href="#ref-tufte-1983">Tufte 1983</a>]. Den koder seks variabler samtidig (<a href="#fig-2-5">Figur 2.5</a>). Bredden på båndet er størrelsen på hæren. Posisjonen er ruten over kartet. Fargen skiller fremrykningen fra tilbaketrekningen. Et linjediagram langs bunnen viser temperaturen under tilbaketrekningen, med datoer. Du kan lese hvordan en hær på over 400 000 mann ble redusert til rundt 10 000 uten å lese et eneste tall. <a href="https://en.wikipedia.org/wiki/Charles_Joseph_Minard">Wikipedia har en god gjengivelse</a>.</p>
+<h3 id="a-test-for-whether-a-chart-is-grammatically-correct">En test på om et diagram er «grammatisk korrekt»</h3>
+<p>Gordon Kindlmann og Carlos Scheidegger foreslo en fin måte å sjekke et design på [<a class="cite" href="#ref-kindlmann-2014">Kindlmann og Scheidegger 2014</a>]. Spørsmålet deres er enkelt: når dataene endrer seg på en viktig måte, endrer bildet seg da på en tydelig og meningsfull måte? De deler det inn i tre prinsipper:</p>
+<ol>
+<li><strong>Representasjonsinvarians.</strong> De samme dataene skal alltid gi det samme bildet. Hvis diagrammet endrer seg når du stokker om radene i regnearket, har du skapt et mønster ut av ingenting. Det kaller de en hallusinator (hallucinator).</li>
+<li><strong>Entydig avbildning av data.</strong> Hvis dataene endrer seg på en viktig måte, må bildet endre seg synlig. Gjør det ikke det, er endringen skjult. Det er en forvirrer (confuser).</li>
+<li><strong>Samsvar mellom det visuelle og dataene.</strong> Størrelsen og typen på den visuelle endringen skal passe til endringen i dataene. En stor endring i dataene vist som en bitte liten visuell endring er en rotemaker (jumbler). En bitte liten endring i dataene vist som en dramatisk visuell endring er en villeder (misleader). Eksemplet deres er høyde over og under havnivå på en divergerende fargeskala. Snu fortegnet på dataene med “Negate the data” i <a href="#fig-2-6">Figur 2.6</a>, så bytter de to fargene plass, noe som stemmer med det som skjedde.</li>
+</ol>
+<figure class="viz-fig" id="fig-2-6" data-fig="2.6"></figure>
+<p>De kaller det algebraisk fordi de skriver disse reglene som likninger om endringer i data og endringer i bildet. Du trenger ikke matematikken for å bruke det. Det fungerer som en sjekkliste.</p>
+<h2 id="3-how-your-eyes-and-brain-read-a-chart">3. Hvordan øynene og hjernen leser et diagram</h2>
+<p><strong>Den korte versjonen.</strong> Noen ting hopper ut mot deg med en gang, som én rød prikk blant grå. Andre ting krever innsats, som å sammenligne to stolper i hver sin ende av et diagram. Godt design legger det viktige der øynene fanger det opp gratis.</p>
+<h3 id="things-that-pop-out">Ting som springer i øynene</h3>
+<p><a href="#fig-3-1">Figur 3.1</a> er en liten versjon av eksperimentet. Trykk på “Start trial” og svar så raskt du kan: finnes det et rødt kvadrat? Med “Color only” finner du det umiddelbart, og det tar like lang tid enten det er ti elementer eller tusen. Dette kalles <strong>preattentiv prosessering</strong>. Det skjer på under omtrent 200 millisekunder, og til tross for navnet involverer det fortsatt oppmerksomhet. Jeremy Wolfe og Igor Utochkin definerer et preattentivt trekk som et trekk som styrer oppmerksomheten [<a class="cite" href="#ref-wolfe-2019">Wolfe og Utochkin 2019</a>]. Det som teller, er kontrast. Det røde kvadratet springer i øynene fordi det er annerledes enn naboene, ikke fordi rødt er spesielt.</p>
+<figure class="viz-fig" id="fig-3-1" data-fig="3.1"></figure>
+<p>Trekk som springer i øynene, er blant annet farge, størrelse, retning, linjelengde og -bredde, bevegelse og flimring. Kombinasjoner gjør det ikke. Sett figuren til “Color and shape”. Å finne det ene røde kvadratet blant røde sirkler og blå kvadrater betyr å sjekke elementene ett om gangen, fordi målet bare skiller seg ut gjennom kombinasjonen av farge og form.</p>
+<p>For design betyr dette at du velger ett trekk for å få det viktigste til å skille seg ut. Fremhever du alt, skiller ingenting seg ut.</p>
+<h3 id="grouping-gestalt-principles">Gruppering: gestaltprinsipper</h3>
+<figure class="viz-fig" id="fig-3-2" data-fig="3.2"></figure>
+<p>Gestalt er tysk for «form». Ideen fra gestaltpsykologien er at vi ser helheter, ikke deler, og at vi grupperer ting automatisk (<a href="#fig-3-2">Figur 3.2</a>):</p>
+<ul>
+<li><strong>Nærhet.</strong> Ting som står tett sammen, ser ut som en gruppe.</li>
+<li><strong>Likhet.</strong> Ting med samme farge eller form ser ut til å høre sammen.</li>
+<li><strong>Symmetri.</strong> Symmetriske former leses som ett objekt.</li>
+<li><strong>Parallellitet.</strong> Parallelle linjer grupperes.</li>
+<li><strong>Figur og grunn.</strong> Vi deler scenen i et objekt i forgrunnen og en bakgrunn.</li>
+</ul>
+<p>Diagrammer er avhengige av disse. Stolper som står ved siden av hverandre, blir sammenlignet først. Punkter med samme farge leses som én serie. Kraftige rutenettlinjer er dårlige blant annet fordi de konkurrerer med dataene om rollen som «figur».</p>
+<p>En nyanse: forskere har funnet at disse prinsippene varierer mellom kulturer, så de er delvis lært og ikke universelle lover for øyet [<a class="cite" href="#ref-kroupin-2025">Kroupin et al. 2025</a>].</p>
+<h3 id="quick-impressions-versus-careful-comparisons">Raske inntrykk kontra nøye sammenligninger</h3>
+<p>Steven Franconeri og kolleger gikk gjennom flere tiår med forskning på hvordan folk leser diagrammer [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>]. Et av funnene er at visuell statistikk går raskt. Med et blikk kan du se gjennomsnittsstørrelsen i en sverm av bobler, spennvidden, den generelle trenden. Sammenligninger går sakte. «Denne stolpen er høyere enn den» krever at øynene hopper mellom de to, og du klarer bare noen få sammenligninger om gangen.</p>
+<p>Derfor må den som lager diagrammet, styre sammenligningen. Vil du at folk skal sammenligne A og B, plasser dem ved siden av hverandre på en felles grunnlinje. Posisjon og nærhet er sterke signaler. Å gi to stolper samme farge mens de står langt fra hverandre, er svakt.</p>
+<p>Franconeri advarer også mot «kunnskapens forbannelse». Når du først kjenner mønsteret i diagrammet ditt, klarer du ikke å la være å se det, og du tar for gitt at publikum ser det også. Ofte gjør de ikke det. Fremhev det og skriv det ned.</p>
+<h3 id="the-trouble-with-pie-charts">Problemet med kakediagrammer</h3>
+<p>Kakediagrammer er laget for å vise andeler gjennom vinkel. Men da Drew Skau og Robert Kosara testet kake- og smultringdiagrammer der bare én egenskap bar dataene, så det ut til at folk leste kakene mest etter buelengde og areal, ikke etter vinkel [<a class="cite" href="#ref-skau-2016">Skau og Kosara 2016</a>]. Alle tre er mindre nøyaktige enn å sammenligne lengder.</p>
+<p>Før du leser videre: velg det nest største kakestykket i <a href="#fig-3-3">Figur 3.3</a>, og trykk så på “Show as sorted bars”.</p>
+<figure class="viz-fig" id="fig-3-3" data-fig="3.3"></figure>
+<p>Likevel er kakediagrammer ikke alltid dårlige. En vanlig tommelfingerregel er at de går fint for å vise deler av en helhet når det er færre enn fem stykker. Til alt som krever presis sammenligning, bruk stolper.</p>
+<h2 id="4-choosing-the-right-chart">4. Å velge riktig diagram</h2>
+<p><strong>Den korte versjonen.</strong> Riktig diagram avhenger av to ting: hvordan dataene dine ser ut, og hvilket spørsmål du stiller. Tell kategoriene du deler opp etter, bestem hva du vil at folk skal sammenligne, så gir valget seg stort sett selv.</p>
+<h3 id="start-with-the-task">Begynn med oppgaven</h3>
+<p>Munzner beskriver oppgaver som par av en handling og et mål [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]. Handlingen er det du gjør. Målet er det du gjør det med.</p>
+<p>Handlinger finnes på flere nivåer. Øverst analyserer du, som betyr å ta inn informasjon eller lage ny informasjon. I midten søker du. Nederst spør du: identifiserer én ting, sammenligner noen ting eller oppsummerer alle sammen.</p>
+<p>Søk har en ryddig to-ganger-to-struktur som jeg synes er nyttig også i hverdagen:</p>
+<ul>
+<li>Du vet hva du vil ha og hvor det er: <strong>oppslag</strong>. Å finne et ord i en ordbok.</li>
+<li>Du vet hva du vil ha, men ikke hvor: <strong>lokalisering</strong>. Å finne navnet til en venn i et stort nettverksdiagram.</li>
+<li>Du vet ikke hva du vil ha, men du vet hvor du skal lete: <strong>blaing</strong>. Å skumme toppen av en sortert liste.</li>
+<li>Du vet ingen av delene: <strong>utforsking</strong>. Å se på et nytt spredningsplott for å se om det er noe der.</li>
+</ul>
+<p>Målene kan være hele datasettet, med trender, uteliggere og kjennetegn. Eller ett attributt, med fordelingen og ytterpunktene. Eller sammenhenger mellom attributter, som korrelasjon.</p>
+<h3 id="four-ways-to-arrange-a-table">Fire måter å ordne en tabell på</h3>
+<p>De fleste hverdagsdiagrammer viser tabeller. Munzner gir fire designvalg for å ordne dem, og antallet nøkler avgjør stort sett hvilket du bruker [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>].</p>
+<ol>
+<li><strong>Uttrykk verdier.</strong> Null nøkler. Plasser bare hvert element der verdiene sier. Med to kvantitative verdier er det et spredningsplott.</li>
+<li><strong>Skill, ordne og juster regioner.</strong> Én eller flere nøkler. Gi hver kategori sin egen region i rommet, sett regionene i en fornuftig rekkefølge, og still dem opp på en felles grunnlinje. Med én kategorisk nøkkel og én verdi er det et stolpediagram.</li>
+<li><strong>Akseorientering.</strong> Rettvinklet, med vanlige x- og y-akser. Parallell, som i parallelle koordinater. Eller radiell, som i kake- og radardiagrammer.</li>
+<li><strong>Layouttetthet.</strong> Tette layouter krymper merkene ned til enkeltpiksler for å få plass til enorme datamengder. Plassfyllende layouter bruker hver eneste piksel, som trekart.</li>
+</ol>
+<h3 id="a-field-guide-to-common-charts">En feltguide til vanlige diagrammer</h3>
+<p>Her er idiomene fra kurset, beskrevet med den samme oppdelingen i data, merke, kanaler og oppgave. Oppdelingen fungerer for ethvert diagram du møter. <a href="#fig-4-1">Figur 4.1</a> har et lite eksempel på hvert.</p>
+<figure class="viz-fig" id="fig-4-1" data-fig="4.1"></figure>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Diagram</th><th>Data</th><th>Merke</th><th>Kanaler</th><th>Egnet til</th></tr></thead><tbody><tr><td>Spredningsplott</td><td>0 nøkler, 2 kvantitative verdier</td><td>Punkter</td><td>Vannrett og loddrett posisjon</td><td>Korrelasjon, klynger, uteliggere. Hundrevis av elementer</td></tr><tr><td>Stolpediagram</td><td>1 kategorisk nøkkel, 1 verdi</td><td>Linjer</td><td>Lengde, pluss én region per stolpe</td><td>Sammenligning og rangering. Dusinvis til hundrevis av stolper</td></tr><tr><td>Linjediagram</td><td>1 ordnet nøkkel, 1 verdi</td><td>Punkter forbundet med linjer</td><td>Posisjon</td><td>Trender over en ordnet nøkkel, som regel tid</td></tr><tr><td>Stablet stolpe</td><td>2 kategoriske nøkler, 1 verdi</td><td>Stablede linjer</td><td>Lengde, farge for den andre nøkkelen</td><td>Del av helhet per kategori. Bare det nederste segmentet er lett å sammenligne</td></tr><tr><td>Varmekart</td><td>2 kategoriske nøkler, 1 verdi</td><td>Flater</td><td>Farge</td><td>Mange kategorier samtidig, men bare en håndfull fargetrinn som lar seg skille</td></tr><tr><td>Strømgraf</td><td>1 ordnet nøkkel, 1 kategorisk nøkkel, 1 verdi</td><td>Flater</td><td>Stablet tykkelse</td><td>Hvordan mange serier stiger og synker over tid</td></tr><tr><td>Spredningsplottmatrise</td><td>Mange kvantitative attributter</td><td>Punkter</td><td>Posisjon, ett lite spredningsplott per par</td><td>Å finne korrelasjoner på tvers av mange attributter</td></tr><tr><td>Parallelle koordinater</td><td>Mange kvantitative attributter</td><td>Linjer</td><td>Posisjon på parallelle akser</td><td>Mønstre på tvers av mange attributter. Rekkefølgen på aksene endrer hva du kan se</td></tr><tr><td>Kakediagram</td><td>1 kategorisk nøkkel, 1 verdi</td><td>Kakestykker</td><td>Vinkel, areal, buelengde</td><td>Del av helhet med få stykker</td></tr></tbody></table>
+<h3 id="bars-or-lines">Stolper eller linjer?</h3>
+<figure class="viz-fig" id="fig-4-2" data-fig="4.2"></figure>
+<p>En linje antyder at det som står på den vannrette aksen, er kontinuerlig eller i det minste ordnet, så du kan lese mellom punktene. Linjer mellom kategorier som «epler, appelsiner, bananer» antyder en trend som ikke finnes (<a href="#fig-4-2">Figur 4.2</a>). Stolper sier «disse er adskilte». Spørsmålet du bør stille, er om det dataene betyr, stemmer med det diagrammet antyder.</p>
+<p>Et histogram ser ut som et stolpediagram, men er ikke det. Et stolpediagram teller ting per kategori. Et histogram deler først et kontinuerlig tall inn i intervaller og teller så per intervall, så intervallbredden er et designvalg som kan skjule eller skape mønstre.</p>
+<h3 id="sketch-before-you-build">Skisser før du bygger</h3>
+<figure class="viz-fig" id="fig-4-3" data-fig="4.3"></figure>
+<p>Til gruppeprosjektet vårt Oslo on Two Wheels, en datahistorie om bysyklene i Oslo, brukte vi Five Design-Sheet-metoden til Jonathan Roberts og kolleger [<a class="cite" href="#ref-roberts-2016">Roberts et al. 2016</a>]. Du begynner med et ark med raske idéskisser, tegner så tre ulike hoveddesign, og videreutvikler til slutt ett av dem til et endelig design. Det tvinger deg til å vurdere alternativer før du skriver en eneste kodelinje, og det er billig. Papir går fortere enn et rammeverk.</p>
+<h2 id="5-honest-and-dishonest-charts">5. Ærlige og uærlige diagrammer</h2>
+<p><strong>Den korte versjonen.</strong> Et diagram kan være bygget på sanne tall og likevel villede deg. De vanlige triksene er å kutte bunnen av en akse, utelate kontekst og velge farger eller skalaer som overdriver. Den motsatte feilen finnes også. Noen ganger skjuler det «trygge» valget det som betyr noe.</p>
+<h3 id="tuftes-lie-factor">Tuftes løgnfaktor</h3>
+<p>Edward Tufte definerte et enkelt mål på ærlighet [<a class="cite" href="#ref-tufte-1983">Tufte 1983</a>]:</p>
+<div class="equation" role="math" aria-label="Løgnfaktor er lik størrelsen på effekten vist i grafikken, delt på størrelsen på effekten i dataene">
+<span class="eq-lhs" aria-hidden="true">Løgnfaktor =</span>
+<math display="block" aria-hidden="true">
+<mfrac>
+<mtext>størrelsen på effekten vist i grafikken</mtext>
+<mtext>størrelsen på effekten i dataene</mtext>
+</mfrac>
+</math>
+</div>
+<p>En løgnfaktor på omtrent 1 er ærlig. Hvis salget økte med 10 % og stolpene får det til å se ut som 300 %, er løgnfaktoren 30. Tuftes bredere prinsipp er grafisk integritet: vis variasjon i dataene, ikke variasjon i designet, og gi kontekst.</p>
+<h3 id="cutting-off-the-axis">Å kutte aksen</h3>
+<p>Det klassiske trikset er å kutte y-aksen så den ikke starter på null. Franconeri og kolleger beskriver et ekte eksempel: et diagram over påmeldinger til helseforsikring som viste 6 millioner mot et mål på 7 millioner [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>]. Det faktiske forholdet er 6 til 7. De kuttede stolpene fikk det til å se ut som nærmere 1 til 3.</p>
+<p>Flytt glidebryteren “Axis starts at” i <a href="#fig-5-1">Figur 5.1</a> oppover og følg med på løgnfaktoren.</p>
+<figure class="viz-fig" id="fig-5-1" data-fig="5.1"></figure>
+<p>Michael Correll og kolleger testet dette direkte. Folk vurderte forskjellene som større i kuttede diagrammer, og effekten holdt seg selv når diagrammene hadde et symbol for brutt akse [<a class="cite" href="#ref-correll-2020">Correll et al. 2020</a>]. Å merke kuttet opphever det ikke.</p>
+<h3 id="but-zero-isnt-always-honest-either">Men null er heller ikke alltid ærlig</h3>
+<p>Correll skrev også om det motsatte tilfellet, et diagram over global temperatur tegnet på en akse som starter på null grader Fahrenheit <a href="https://mcorrell.medium.com/an-inconvenient-graph-addc218579e9">se essayet hans «An inconvenient graph»</a>. Løgnfaktoren er omtrent 1. Diagrammet får også global oppvarming til å se ut som en flat linje, som skjuler en endring på en grad eller to som har enorme konsekvenser. Den mer sannferdige versjonen viser temperaturavvik på en kuttet akse, med usikkerheten tegnet inn. Bytt mellom “From 0 °F” og “As anomalies” i <a href="#fig-5-2">Figur 5.2</a> for å se begge.</p>
+<figure class="viz-fig" id="fig-5-2" data-fig="5.2"></figure>
+<p>Det finnes altså ingen enkel regel. Rådet fra Correll og kolleger koker ned til tre spørsmål [<a class="cite" href="#ref-correll-2020">Correll et al. 2020</a>]:</p>
+<ol>
+<li>Ta aktivt ansvar for å velge hvor stor effekten skal se ut.</li>
+<li>Spør hva som regnes som en viktig endring innenfor dette domenet.</li>
+<li>Spør om null er et meningsfullt holdepunkt. For antall, penger og påmeldinger er det det. For temperaturer i Fahrenheit er det ikke det.</li>
+</ol>
+<p>Diagramtypen betyr også noe. Lengden på en stolpe koder verdien, så en kuttet stolpe lyver om sin egen lengde. Et linjediagram koder endring gjennom posisjon og helning, så det er lettere å forsvare å kutte det.</p>
+<h3 id="months-arent-the-same-length">Månedene er ikke like lange</h3>
+<p>Noen forvrengninger kommer fra kalenderen og ikke fra diagrammet. Februar har 28 dager og mars har 31. Tenk deg en butikk som selger nøyaktig 100 ting hver dag. Månedssummene blir 3100 i januar, 2800 i februar og 3100 i mars. Som stolper leses det som et fall på 10 % i februar og en oppgang på 11 % i mars, selv om ingenting endret seg. Del hver sum på antall dager i måneden, så får du flate 100 per dag, som er den egentlige historien.</p>
+<p>Det samme problemet rammer alt som telles over perioder av ulik lengde: en måned med fem helger i stedet for fire, påsken som flytter seg mellom mars og april, 29. februar i et skuddår. Offisiell statistikk korrigerer for dette. US Census Bureau justerer den månedlige detaljhandelsstatistikken for «forskjeller i helligdager og handelsdager», så en kort måned eller en ekstra lørdag ikke dukker opp som en endring i forbruket (<a href="https://www.census.gov/retail/marts/how_surveys_are_collected.html">se hvordan undersøkelsen justeres</a>). Når et diagram sammenligner måneder, sjekk om det viser summer eller en rate per dag. På solskinnskartet mitt i <a href="#an-example-from-my-own-work">seksjon 2</a> delte jeg de månedlige timene på antall dager i hver måned av nettopp denne grunnen.</p>
+<h3 id="slices-the-wrong-size">Kakestykker med feil størrelse</h3>
+<p>Chicago Project on Security and Threats (CPOST) spurte voksne amerikanere om politisk vold i juni 2021 og presenterte resultatet som en halvsirkel delt i tre stykker [<a class="cite" href="#ref-cpost-2021">CPOST 2021</a>]. 21 millioner mennesker, 8 %, var enige både i at Biden var en illegitim president og i at makt var berettiget for å gjeninnsette Trump. 18 % var enige i én av de to påstandene, og 74 % i ingen av dem [<a class="cite" href="#ref-pape-2021">Pape 2021</a>]. Hvert tall i diagrammet er riktig, og hele undersøkelsen er med. Men stykkene er kuttet med rette, loddrette linjer, og en halvsirkel er tykkest på midten, så arealene følger ikke tallene. Stykket på 8 % dekker omtrent en tredjedel av formen, en løgnfaktor på rundt 4. Stykket på 74 % dekker mindre enn halvparten. Trykk på “Size the slices to the data” i <a href="#fig-5-3">Figur 5.3</a> for å se det samme diagrammet tegnet ærlig.</p>
+<figure class="viz-fig" id="fig-5-3" data-fig="5.3"></figure>
+<h3 id="leaving-out-the-whole-picture">Å utelate helheten</h3>
+<p>Noen ganger ligger problemet i det et diagram utelater, og den konteksten forsvinner ofte ved et uhell snarere enn av ond vilje. Solskinnskartet mitt fra <a href="#2-from-data-to-picture">seksjon 2</a> er et eksempel. Ingen prøvde å villede noen. Jeg visste bare ikke at dataene hadde mange byer per land.</p>
+<h3 id="i-built-a-deceptive-chart-on-purpose">Jeg laget et villedende diagram med vilje</h3>
+<p>Den andre programmeringsøvelsen ba oss lage et ærlig diagram og deretter et bevisst villedende diagram fra de samme dataene. Jeg brukte IMDBs topp 1000 filmer og regnet ut, per sjanger, avstanden mellom publikums vurderinger og kritikernes poeng.</p>
+<p>Den ærlige versjonen var et divergerende stolpediagram rundt null, sortert etter avstanden. Blått betydde at publikum likte sjangeren bedre, rødt at kritikerne gjorde det. Antallet filmer bak hver stolpe sto skrevet på den, og en bildetekst advarte om at noen sjangre hadde svært få filmer.</p>
+<p>Den villedende versjonen brukte de samme tallene og endret bare designbeslutninger:</p>
+<ul>
+<li>Jeg sorterte etter hvor stor avstanden var og så bort fra retningen, og ga den tittelen “Which genres are most controversial?” («Hvilke sjangre er mest kontroversielle?»).</li>
+<li>Jeg fjernet utvalgsstørrelsene.</li>
+<li>Jeg farget stolpene som et trafikklys, grønt, gult, rødt, etter hvor stor avstanden var, noe som skjulte hvilken side som likte sjangeren best.</li>
+</ul>
+<p>Bytt mellom “Honest” og “Deceptive” i <a href="#fig-5-4">Figur 5.4</a>.</p>
+<figure class="viz-fig" id="fig-5-4" data-fig="5.4"></figure>
+<p>Film-Noir, med tre filmer, og Thriller, med én, endte opp med å se ut som de mest kontroversielle sjangrene i filmhistorien. Hvert tall i diagrammet var sant.</p>
+<p>Å gjøre dette endret måten jeg leser diagrammer på. Hver kodingsparameter og hver datatransformasjon er et sted der ærligheten kan lekke ut.</p>
+<h2 id="6-color">6. Farge</h2>
+<p><strong>Den korte versjonen.</strong> Farge er egentlig tre ting: lyshet, fargerikhet og hvilken type farge det er. Lyshet og fargerikhet egner seg til «hvor mye». Typen farge, rødt kontra grønt kontra blått, egner seg til «hvilken sort». Den populære regnbuefargeskalaen bryter begge reglene, og omtrent én av tolv menn klarer ikke å skille noen av fargene i den.</p>
+<h3 id="three-channels-not-one">Tre kanaler, ikke én</h3>
+<p>Farge har tre separate kanaler:</p>
+<ul>
+<li><strong>Luminans</strong> er hvor lyst eller mørkt noe er.</li>
+<li><strong>Metning</strong> er hvor sterk fargen er, fra grått til full farge.</li>
+<li><strong>Fargetone</strong> er det vi vanligvis mener med «farge»: rød, grønn, blå.</li>
+</ul>
+<p>Luminans og metning har en naturlig rekkefølge. Mørkere kan bety mer. Derfor er de størrelseskanaler, egnet til ordnede og kvantitative data. Fargetone har ingen naturlig rekkefølge. Er grønt mer enn rødt? Derfor er fargetone en identitetskanal, egnet til kategorier.</p>
+<p>Hold antallet farger lavt. Tre til ni trinn er ideelt, fordi leseren må holde koblingen i arbeidsminnet mens hun leser diagrammet.</p>
+<h3 id="what-makes-a-good-color-scale">Hva som gjør en fargeskala god</h3>
+<figure class="viz-fig" id="fig-6-1" data-fig="6.1"></figure>
+<p>For kontinuerlige data trenger du et fargekart, en jevn overgang fra lavt til høyt. To egenskaper betyr mest (<a href="#fig-6-1">Figur 6.1</a>):</p>
+<ol>
+<li><strong>Luminans som bare går én vei.</strong> Fra mørkt til lyst, aldri ned igjen. Da overlever rekkefølgen når diagrammet skrives ut i gråtoner, og for de fleste fargeblinde lesere.</li>
+<li><strong>Perseptuell jevnhet.</strong> Like store trinn i dataene skal se ut som like store trinn i fargen. Forskere måler dette i fargerom bygget på eksperimenter med menneskelig syn, der en avstand på én omtrent tilsvarer én knapt merkbar forskjell.</li>
+</ol>
+<p>Fargekartet <a href="https://bids.github.io/colormap/">viridis</a>, fra lilla gjennom blått og grønt til gult, ble laget for å oppfylle begge, og det ble standard i matplotlib av den grunn [<a class="cite" href="#ref-van-der-walt-2015">van der Walt og Smith 2015</a>]. Designerne sjekket det slik trinndiagrammet i <a href="#fig-6-1">Figur 6.1</a> gjør: mål hvor langt hvert lite trinn langs kartet flytter seg i et perseptuelt fargerom, og plott det. For viridis er linjen nesten flat. For jet hopper den opp og ned. Patrick Cooper og kolleger gjorde den samme sammenligningen på data fra hjerneopptak, og tegnet ett spektrogram i gråtoner, regnbue, MATLABs parula, magma, viridis og et rødt–blått divergerende kart, med lyshetskurven til hvert av dem under [<a class="cite" href="#ref-cooper-2021">Cooper et al. 2021</a>]. Bare regnbuens kurve går opp og ned igjen uten at dataene gir grunn til det. Sammenlign radene for jet og magma i <a href="#fig-6-1">Figur 6.1</a>.</p>
+<p>Testbildet til Peter Kovesi gjør den samme sjekken synlig uten noen diagrammer [<a class="cite" href="#ref-kovesi-2015">Kovesi 2015</a>]. Det legger en fin bølge over fargekartet og lar bølgen tone ut mot bunnen. På et jevnt kart er bølgen like lett å se fra ende til ende. Der kartet har en flat strekning, forsvinner bølgen; der kartet hopper, ser bølgen sterkere ut. Det er den stripete stripen i hver rad i Figur 6.1: i viridis holder bølgen seg omtrent like synlig, mens den i jet nesten forsvinner på strekningen fra cyan til grønt og stikker seg ut i det blå og det gul-oransje.</p>
+<p>Det samme problemet dukker opp hver gang programvare blander to farger, i en fargeovergang, en animasjon eller et diagram som velger farger imellom. I flere tiår var standarden å blande de røde, grønne og blå verdiene direkte, og det gir ujevne trinn og en matt, gråaktig midte. CIELAB, fra 1976, var det første fargerommet bygget slik at avstander omtrent stemmer med det folk ser, men det håndterer blå fargetoner dårlig. OKLab, som Björn Ottosson publiserte i 2020, retter mye av dette og er fortsatt enkelt å regne ut [<a class="cite" href="#ref-ottosson-2020">Ottosson 2020</a>]. Det spredte seg raskt og er nå en del av CSS, så en nettside kan be om <code>linear-gradient(in oklab, …)</code> eller <code>oklch()</code>-farger direkte [<a class="cite" href="#ref-w3c-css-color-4">W3C 2026</a>]. De to siste radene i Figur 6.1 blander den samme marineblå og gule fargen på begge måter. Blandet i sRGB ser det største trinnet nesten fem ganger større ut enn det minste. Blandet i OKLab er det under to ganger, nær viridis.</p>
+<h3 id="why-the-rainbow-scale-is-a-problem">Hvorfor regnbueskalaen er et problem</h3>
+<p>Regnbue- eller «jet»-fargekartet stryker på begge testene. Luminansen går opp fra mørkeblått til knallgult og så ned igjen til mørkerødt, så i gråtoner ser den høye og den lave enden like ut. De perseptuelle trinnene er ujevne. Noen strekninger endrer seg knapt, mens andre, rundt gult og cyan, hopper. Leserne ser skarpe grenser i data som endrer seg jevnt. Sammenlign jet og viridis på den samme glatte flaten i <a href="#fig-6-2">Figur 6.2</a>, og trykk så på “Show in greyscale”.</p>
+<figure class="viz-fig" id="fig-6-2" data-fig="6.2"></figure>
+<p>Matt Hall viste havbunnen utenfor Nova Scotia tegnet med regnbuefargekart, der fargebånd ser ut som koter [<a class="cite" href="#ref-hall-2017">Hall 2017</a>]. Strukturen kom fra fargeskalaen, ikke fra havbunnen.</p>
+<p>Formler, lyshetskurver og testbilder er alle tilnærminger til det folk ser. Yang Liu og Jeffrey Heer testet i stedet fargekart på mennesker [<a class="cite" href="#ref-liu-2018">Liu og Heer 2018</a>]. I tre nettbaserte eksperimenter med rundt 55 personer hver så deltakerne en referansefarge og to andre farger fra samme fargekart, én med lavere verdi og én med høyere, og valgte den som lå nærmest referansen. Viridis ga de mest nøyaktige svarene. Jet var tregest og ga flest feil, og forfatterne «bekrefter at et naivt regnbuefargekart gjør det dårligst av alle fargekartene som ble vurdert». Kart med én fargetone, som lys- til mørkeblått, holdt mål for store forskjeller, men ga flere feil på små, så et godt utformet kart som legger fargetone oppå lyshet, gir faktisk ekstra oppløsning. Mørke farger på hvit bakgrunn var mye vanskeligere å skille enn formler for fargeforskjell forutsier, noe som setter en grense for sjekker som trinndiagrammet i <a href="#fig-6-1">Figur 6.1</a>. Prøv noen runder av oppgaven deres i <a href="#fig-6-3">Figur 6.3</a>.</p>
+<figure class="viz-fig" id="fig-6-3" data-fig="6.3"></figure>
+<p>Det betyr likevel ikke at regnbuen bør forbys. Colin Ware, Maureen Stone og Danielle Albers Szafir argumenterer for at regnbuekart ikke er bare dårlige [<a class="cite" href="#ref-ware-2023">Ware, Stone og Szafir 2023</a>]. Fordi fargetonene er lette å sette navn på, egner de seg godt til å lese av en bestemt verdi ved hjelp av en tegnforklaring, og de kan omformes slik at de blir perseptuelt jevne.</p>
+<p>Farge bærer også mening. Blått for kaldt og rødt for varmt er så innarbeidet at det å snu det koster leseren innsats uten å gi noe igjen.</p>
+<h3 id="color-blindness">Fargeblindhet</h3>
+<p>Vi ser farger med tre typer tapper i øyet, som er følsomme for korte, mellomlange og lange bølgelengder. Grovt sagt blått, grønt og rødt. Når én type mangler eller fungerer annerledes, blir noen farger vanskelige å skille fra hverandre. De vanligste formene er rød-grønn-svakhet. Protanopi rammer tappene for lange bølgelengder og deuteranopi de mellomlange. De rammer omtrent 1 av 12 menn og 1 av 200 kvinner med nordeuropeisk opphav. Bruk Simulate i <a href="#fig-6-4">Figur 6.4</a> for å se en rød-grønn palett med deres øyne.</p>
+<figure class="viz-fig" id="fig-6-4" data-fig="6.4"></figure>
+<p>Å designe rundt det handler mest om å ikke stole på fargetone alene:</p>
+<ul>
+<li>Unngå å sette rødt sammen med grønt, og lilla sammen med blått.</li>
+<li>Bruk en ekstra kanal. Varier luminansen i tillegg til fargetonen, eller legg til former, mønstre eller direkte etiketter.</li>
+<li>Bruk paletter laget for dette, som de fargeblindvennlige fargeskjemaene i <a href="https://colorbrewer2.org">ColorBrewer</a>.</li>
+<li>Sjekk diagrammet ditt med en simulator for fargeblindhet, og i gråtoner.</li>
+</ul>
+<p>Et fargekart med jevnt stigende luminans, som viridis, består de fleste av disse sjekkene automatisk.</p>
+<h2 id="7-interaction">7. Interaksjon</h2>
+<p><strong>Kortversjonen.</strong> Et statisk diagram forteller deg noe. Et interaktivt diagram lar deg stille det spørsmål. Du kan filtrere, zoome, holde musepekeren over noe for å få detaljer, eller klikke på noe i ett diagram og se det lyse opp i et annet. Interaksjon koster også tid og oppmerksomhet, og de fleste bruker den aldri, så den må være verdt det.</p>
+<h3 id="why-make-it-interactive">Hvorfor gjøre det interaktivt?</h3>
+<p>Én måte å oppsummere det på: visualisering viser brukeren noe, interaksjon forteller datamaskinen noe. Argumentene for interaksjon:</p>
+<ul>
+<li>Den engasjerer folk.</li>
+<li>Den håndterer kompleksitet. Du kan ikke vise alt på én gang, så du lar folk filtrere og gå i dybden.</li>
+<li>Den gjør det mulig å teste hypoteser underveis. Endre en parameter og se hva som skjer.</li>
+<li>Den kan registrere hva du gjorde, så du kan gå tilbake i dine egne spor.</li>
+</ul>
+<p>Det finnes også argumenter mot. Interaksjon tar tid. Den øker den kognitive belastningen. Mange brukere interagerer aldri i det hele tatt. Tallet på rundt 85 % av leserne som ikke interagerer, spores ofte tilbake til Gregor Aischs essay fra 2017 om interaktiv grafikk i New York Times [<a class="cite" href="#ref-aisch-2017">Aisch 2017</a>]. Og det er en spenning mellom synlige kontroller, som tar plass, og usynlige som hover, som ingen oppdager.</p>
+<p>Christian Tominski og Heidrun Schumann samler balansen i én regel de kaller effektivitetsprinsippet: «Gevinsten ved å bruke en interaktiv visuell tilnærming bør veie opp for datakraften og den menneskelige innsatsen som trengs for å gjennomføre analysen» [<a class="cite" href="#ref-tominski-2020">Tominski og Schumann 2020</a>].</p>
+<h3 id="the-mantra">Mantraet</h3>
+<p>Ben Shneidermans mantra for visuell informasjonssøking er trolig den mest siterte setningen i fagfeltet [<a class="cite" href="#ref-shneiderman-1996">Shneiderman 1996</a>]:</p>
+<blockquote>
+<p>Oversikt først, zoom og filtrer, deretter detaljer ved behov.</p>
+</blockquote>
+<p>Vis alt på et grovt nivå. La folk snevre det inn. Gi de fulle detaljene om ett element først når de ber om det. <a href="#fig-7-1">Figur 7.1</a> fungerer slik. Filtrer på art eller øy, og klikk så på en pingvin for å se detaljene.</p>
+<figure class="viz-fig" id="fig-7-1" data-fig="7.1"></figure>
+<p>Min tredje programmeringsoppgave fulgte mantraet tett. Spørsmålet var hvilke skuespillere som opptrer sammen i filmer, basert på IMDBs topp 1000.</p>
+<ul>
+<li><strong>Oversikt.</strong> Et chord-diagram over alle skuespillerne, med bånd for felles filmer, ved siden av et rutenett av filmplakater.</li>
+<li><strong>Zoom og filtrer.</strong> Et årsintervall, en glidebryter for minste antall felles filmer og en sorteringsmeny. Et klikk på et bånd mellom to skuespillere filtrerte plakatrutenettet til filmene de hadde felles. Et klikk på en plakat gjorde det motsatte.</li>
+<li><strong>Detaljer ved behov.</strong> Et klikk på en plakat viste et panel med filmens stjerner.</li>
+</ul>
+<p>Filmer som ble filtrert bort, forsvant ikke. De ble tonet ned til lav opasitet, så du fortsatt kunne se utvalget mot hele samlingen. Teknisk sett er det utheving og ikke filtrering, og det var et bevisst valg.</p>
+<p><a href="#fig-7-2">Figur 7.2</a> gjenskaper chord-diagrammet. Øk “Minimum shared films” (minste antall felles filmer), og velg så et par eller klikk på et bånd for å se filmene de har felles.</p>
+<figure class="viz-fig" id="fig-7-2" data-fig="7.2"></figure>
+<p>I laben før den oppgaven bygde vi de samme ideene med nedtrekksmenyer og glidebrytere som oppdaterer et diagram umiddelbart. Dette kalles ofte dynamiske spørringer. En liten lærdom fra den laben: når du filtrerer, hold aksene faste. Hvis skalaene hopper hver gang dataene endrer seg, kan du ikke sammenligne én filterinnstilling med den neste. Slå av “Keep axes fixed” i <a href="#fig-7-1">Figur 7.1</a> og filtrer på nytt for å se det.</p>
+<h3 id="a-taxonomy-of-interactions">En taksonomi for interaksjoner</h3>
+<p>Jeffrey Heer og Ben Shneiderman sorterte interaksjoner i tre grupper, med fire verb i hver [<a class="cite" href="#ref-heer-2012">Heer og Shneiderman 2012</a>]. Jeg husker dem som spesifiser, manipuler, husk.</p>
+<ul>
+<li><strong>Spesifikasjon av data og visning</strong> handler om hva som skal vises: visualisere, filtrere, sortere, utlede.</li>
+<li><strong>Manipulering av visningen</strong> handler om hvordan du ser på det: velge, navigere, koordinere, organisere.</li>
+<li><strong>Prosess og proveniens</strong> handler om å holde oversikt: registrere, annotere, dele, veilede.</li>
+</ul>
+<p>En angrehistorikk er «registrere». En lenke til en lagret tilstand i et dashbord er «dele». En guidet tur gjennom en historie er «veilede».</p>
+<h3 id="several-views-at-once">Flere visninger samtidig</h3>
+<p>Å dele data opp over flere visninger kalles fasettering. Argumentet for det får plass i fire ord: øynene slår hukommelsen. Det er lettere å sammenligne to ting side om side enn å huske den ene mens du ser på den andre. Munzner beskriver tre måter å gjøre det på [<a class="cite" href="#ref-munzner-2014">Munzner 2014</a>]:</p>
+<ul>
+<li><strong>Sidestille.</strong> Plasser visninger ved siden av hverandre. Small multiples (små multipler), Tuftes betegnelse på et rutenett av små diagrammer med de samme aksene, er det klassiske eksempelet.</li>
+<li><strong>Partisjonere.</strong> Del dataene etter kategoriene i et attributt, som ett diagram per passasjerklasse på Titanic.</li>
+<li><strong>Legge over hverandre.</strong> Legg visninger i lag oppå hverandre, slik Google Maps legger trafikk over gatene.</li>
+</ul>
+<p><a href="#fig-7-3">Figur 7.3</a> viser de samme dataene på begge måter. Bytt mellom “Superimpose” (legg over hverandre) og “Juxtapose” (sidestill).</p>
+<figure class="viz-fig" id="fig-7-3" data-fig="7.3"></figure>
+<p>Kostnadene er mindre plass per visning, øyebevegelser mellom visningene, og rot når for mange lag hoper seg opp.</p>
+<h3 id="linked-highlighting">Koblet utheving</h3>
+<p>Når visninger vises sammen, kan de kobles. Velg noen elementer i én visning, og de samme elementene lyser opp i alle de andre. Dette kalles også brushing og linking. Visningene trenger ikke ligne hverandre. Et histogram over temperaturer kan kobles til en 3D-modell av en motor, og når du markerer de varmeste stolpene, ser du hvor på motoren de er.</p>
+<p>Hver visning viser bare noen få attributter, og uthevingen binder dem sammen. Det er det som gjør teknikken så kraftig for data med mange dimensjoner. En spredningsplottmatrise med koblet brushing er lærebokeksempelet. Velg en klynge i ett lite plott og se hvor de punktene havner i hvert annet par av attributter. Dra en boks i hvilken som helst av de tre visningene i <a href="#fig-7-4">Figur 7.4</a>.</p>
+<figure class="viz-fig" id="fig-7-4" data-fig="7.4"></figure>
+<h3 id="focus-and-context">Fokus og kontekst</h3>
+<p>«Se trærne uten å miste skogen.» Fokus pluss kontekst betyr å vise den delen du bryr deg om i full detalj, mens resten forblir synlig rundt den, så du ikke mister orienteringen. Et vanlig eksempel er et diagram over aksjekurser. Et stort diagram viser de valgte månedene, og en smal stripe under viser hele tidslinjen med et vindu du kan dra, som markerer hvor du er. <a href="#fig-7-5">Figur 7.5</a> bruker det samme oppsettet for karbondioksid på Mauna Loa. Dra i vinduet i stripen eller endre størrelsen på det.</p>
+<figure class="viz-fig" id="fig-7-5" data-fig="7.5"></figure>
+<p>Oversikt pluss detalj er noe annet. Se for deg et dashbord med flere nivåer: en oversiktsstripe, et mer detaljert diagram og en liten tabell for det valgte elementet. Hvert nivå har sin egen koding.</p>
+<p>Du vil finne lærebøker som trekker grensen annerledes, og som kaller aksjediagrammønsteret oversikt pluss detalj og reserverer «fokus pluss kontekst» for enkeltvisninger med forvrengning, som en fiskeøyelinse. Den underliggende ideen er den samme uansett. Behold konteksten på skjermen mens du zoomer inn.</p>
+<h2 id="8-networks-and-trees">8. Nettverk og trær</h2>
+<p><strong>Kortversjonen.</strong> Et nettverk er ting som er koblet til andre ting: venner, flyruter, lenker på nettet. Du kan tegne det som prikker og streker, eller som et rutenett der hver fylt celle betyr «disse to er koblet sammen». Hver av dem fungerer best for ulike spørsmål. Trær, som mappene på datamaskinen din, er en spesiell type nettverk, og de har sine egne knep.</p>
+<h3 id="what-people-want-from-a-network">Hva folk vil ha fra et nettverk</h3>
+<p>Nettverksoppgaver finnes i to typer. Attributtoppgaver handler om verdier på nodene og koblingene, som den travleste flyplassen eller den tyngste forbindelsen. Topologioppgaver handler om selve strukturen: stier, naboer, sentrale noder, grupperinger.</p>
+<p>Begge typene deler seg i tre mål:</p>
+
+<table><thead><tr><th><span class="sr-only">Mål</span></th><th>Attributtbasert</th><th>Topologibasert</th></tr></thead><tbody><tr><td><strong>Lokalisere</strong>, finne ting med en egenskap</td><td>Koblingen med høyest vekt</td><td>Alle naboene til en node</td></tr><tr><td><strong>Kvantifisere</strong>, telle eller anslå</td><td>Antall noder</td><td>Hvor mange koblinger som peker inn mot en node</td></tr><tr><td><strong>Sortere eller ordne</strong></td><td>Sortere koblinger etter vekt</td><td>Følge en sti fra en startnode</td></tr></tbody></table>
+<h3 id="dots-and-lines">Prikker og streker</h3>
+<p>Den kjente tegningen er node-lenke-diagrammet. Et godt oppsett prøver å:</p>
+<ul>
+<li>minimere kryssende kanter, overlappende noder og knekk i kantene</li>
+<li>holde koblede noder nær hverandre og kantlengdene omtrent like</li>
+<li>spre vinklene mellom kanter som møtes i en node</li>
+<li>tegne like strukturer på samme måte, altså symmetri</li>
+<li>bruke en rimelig mengde plass</li>
+</ul>
+<p>Disse målene kjemper mot hverandre. Færre kryssinger betyr ofte mer plass. Symmetri og like kantlengder kan man ikke alltid få samtidig. Det finnes ikke noe perfekt oppsett, bare avveininger.</p>
+<p>To algoritmer dukket opp igjen og igjen.</p>
+<p><strong>Kraftstyrt oppsett</strong> behandler nettverket som en fysikksimulering. Kantene er fjærer som trekker koblede noder mot hverandre. Hver node skyver alle andre noder unna, som ladde partikler. Start fra tilfeldige posisjoner, kjør simuleringen til den roer seg, og klynger av tett koblede noder har en tendens til å trekke seg sammen av seg selv. Metoden er fleksibel og ser ofte bra ut. Den er også ikke-deterministisk, så du får et nytt bilde for hver kjøring. Den er treg for store nettverk, fordi hver node skyver på hver annen node, selv om knep som å gruppere fjerne noder i et quadtree hjelper. Og seerne leser mening inn i avstander som ikke har noen.</p>
+<p>I <a href="#fig-8-1">Figur 8.1</a> kan du trykke “Start again from new random positions” for å få et annet oppsett, eller dra i en karakter for å trekke i fjærene.</p>
+<figure class="viz-fig" id="fig-8-1" data-fig="8.1"></figure>
+<p><strong>Sugiyama-oppsettet</strong>, fra Kozo Sugiyama og kolleger i 1981, er for nettverk med en retning, som et flytskjema eller et slektstre [<a class="cite" href="#ref-sugiyama-1981">Sugiyama et al. 1981</a>]. Det plasserer hver node i et lag etter dybden, omordner nodene innenfor hvert lag for å redusere kryssinger og setter deretter de endelige posisjonene. Resultatet leses ryddig ovenfra og ned. Det er til ingen nytte for nettverk uten et naturlig hierarki. Verktøyet GraphViz bruker denne tilnærmingen.</p>
+<h3 id="the-grid-view-adjacency-matrices">Rutenettvisningen: nabomatriser</h3>
+<p>Den andre hovedtegningen er nabomatrisen. Hver node får en rad og en kolonne, og en fylt celle betyr at de to er koblet sammen. Farge kan vise hvor sterk forbindelsen er.</p>
+<p>Den ser abstrakt ut i starten, men har reelle fordeler. Det finnes ingen kryssende linjer, så den forblir lesbar for tette nettverk der et node-lenke-diagram blir til et hårnøste. Du kan svare på «er A og B koblet sammen?» ved å slå opp én celle. Grupper av tett koblede noder dukker opp som mørke blokker langs diagonalen, hvis radene står i riktig rekkefølge. Mike Bostocks <a href="https://bost.ocks.org/mike/miserables/">samforekomstmatrise over karakterene i Les Misérables</a> lar deg omordne radene og se klyngene dukke opp og forsvinne. <a href="#fig-8-2">Figur 8.2</a> er en versjon av den. Endre “Order rows by” og prøv selv.</p>
+<figure class="viz-fig" id="fig-8-2" data-fig="8.2"></figure>
+<p>Den største svakheten er stier. Å følge en rute fra A til C via B er naturlig i et node-lenke-diagram og plagsomt i en matrise. NodeTrix kombinerer begge: et node-lenke-diagram for den overordnede strukturen, med tette klynger tegnet som små matriser [<a class="cite" href="#ref-henry-2007">Henry, Fekete og McGuffin 2007</a>].</p>
+<p>Oslo on Two Wheels, en datahistorie om bysyklene i Oslo som jeg laget sammen med teamet mitt, har en opprinnelse-destinasjon-matrise over sykkelturer. Bydeler går langs begge aksene, og hver celle er farget etter antall turer mellom dem. Sykkelturer danner et tett, vektet nettverk, og det er akkurat det matriser håndterer godt. <a href="#fig-8-3">Figur 8.3</a> viser den samme ideen for alle turer i 2025.</p>
+<figure class="viz-fig" id="fig-8-3" data-fig="8.3"></figure>
+<h3 id="flows-between-places">Strømmer mellom steder</h3>
+<p>Chord-diagrammer og Sankey-diagrammer er to andre alternativer når koblingene bærer en mengde, som penger eller folk som flytter mellom steder. Begge får problemer når strømmene går begge veier mellom det samme paret, noe som er det vanlige for migrasjon.</p>
+<p>Kriskogrammet, introdusert av Ningchuan Xiao og Yongwan Chun for migrasjonsdata, håndterer dette direkte [<a class="cite" href="#ref-xiao-2009">Xiao og Chun 2009</a>]. Alle stedene står på rad langs én horisontal akse. Hver strøm er en halvsirkelformet bue mellom to steder. Buer over aksen går i én retning, og buer under går i den andre, og bredden på en bue viser hvor mange som flyttet. Retningen er synlig uten pilspisser, og begge retningene mellom ethvert par er synlige samtidig. <a href="#fig-8-4">Figur 8.4</a> er et lite kriskogram med sju vestlige delstater. Velg en delstat under “Focus on” for å se bare dens flyttinger.</p>
+<figure class="viz-fig" id="fig-8-4" data-fig="8.4"></figure>
+<p>I den opprinnelige artikkelen var kriskogrammene statiske og i svart-hvitt, og de har blitt lite brukt siden. Til et seminarprosjekt i masteren min laget jeg en <a href="https://portfolio.nickmarcha.com/projects/kriskogram/">interaktiv kriskogramutforsker</a> med data om flytting mellom amerikanske delstater fra Census Bureau. Jeg hentet interaksjonsideer fra en oversiktsartikkel om visualisering av geografiske nettverk av Sarah Schöttler og kolleger [<a class="cite" href="#ref-schottler-2021">Schöttler et al. 2021</a>]. To funksjoner kom ut av det:</p>
+<ul>
+<li><strong>Ego-fokus</strong> velger én delstat og filtrerer visningen til naboene, ett eller flere steg ut. Velger du for eksempel California, står bare strømmene inn til og ut fra California igjen.</li>
+<li><strong>Tidsoverlegg</strong> tegner flere år oppå hverandre, med farge for året. I en animert modus beveger streker seg langs hver bue i strømmens retning, og farten kan følge størrelsen på strømmen.</li>
+</ul>
+<p>Et kriskogram krever litt trening å lese, på samme måte som en nabomatrise. Når du først kan regelen om over og under, springer mønstre som en delstat som mest mister folk til naboene, raskt i øynene.</p>
+<h3 id="trees">Trær</h3>
+<p>Det finnes fire hovedmåter å tegne et tre på. Michael McGuffin og Jean-Marc Robert sammenligner hvor mye plass hver av dem trenger [<a class="cite" href="#ref-mcguffin-2010">McGuffin og Robert 2010</a>]. <a href="#fig-8-5">Figur 8.5</a> tegner ett mappetre på hver av måtene. Velg en med “Draw it as”.</p>
+<figure class="viz-fig" id="fig-8-5" data-fig="8.5"></figure>
+<p><strong>Innrykk</strong> er filutforskeren. Hvert element får en rad, og dybden vises ved hvor langt det er skjøvet mot høyre. Det er flott for å lese etiketter og elendig for å se den overordnede formen på et stort tre.</p>
+<p><strong>Node-lenke</strong>-tegninger av trær har en klassisk algoritme, Reingold-Tilfords «ryddige tre» (tidy tree) [<a class="cite" href="#ref-reingold-1981">Reingold og Tilford 1981</a>]. Reglene er å plassere noder med samme dybde på samme nivå, unngå kryssinger, pakke undertrær så tett som mulig, tegne identiske undertrær identisk og sentrere hver forelder over barna sine. Haken er at trær vanligvis blir veldig brede veldig fort, så du trenger zooming, filtrering, sammenleggbare grener eller et annet oppsett.</p>
+<p><strong>Innkapsling</strong> plasserer barna inne i forelderens rektangel. Den mest kjente varianten er trekartet (treemap), oppfunnet av Ben Shneiderman [<a class="cite" href="#ref-shneiderman-1992">Shneiderman 1992</a>], der arealet til hvert rektangel viser en mengde, som filstørrelse. Trekart bruker hver eneste piksel, men i et flatt trekart er det vanskelig å se hvor dypt ting er nøstet. Jarke van Wijk og Huub van de Weterings putetrekart (cushion treemaps) løser det med skyggelegging som får hvert nivå til å se ut som en hevet pute [<a class="cite" href="#ref-van-wijk-1999">van Wijk og van de Wetering 1999</a>]. Har du noen gang brukt WinDirStat for å finne ut hva som spiser opp harddisken din, har du brukt et putetrekart. Slå på “Cushion shading” i <a href="#fig-8-6">Figur 8.6</a> for å se forskjellen.</p>
+<figure class="viz-fig" id="fig-8-6" data-fig="8.6"></figure>
+<p><strong>Lagdeling</strong> stabler barna ved siden av forelderen i rader eller ringer. Et istappdiagram (icicle plot) henger nivåene under hverandre. Et sunburst-diagram bøyer det samme til ringer. Programmerere kjenner en variant av dette som flammegrafen (flame graph), der hvert lag er et funksjonskall og bredden er tiden som ble brukt. Jeg har brukt flammegrafer for å finne ut hvorfor en nettside ble tegnet tregt. Hierarkiet viser hvilken komponent som utløste hvilken treg funksjon, noe en flat liste med tidsmålinger ikke kan.</p>
+<h2 id="9-time">9. Tid</h2>
+<p><strong>Kortversjonen.</strong> Tid er spesiell fordi den bare går én vei, og fordi den gjentar seg. Dager, uker og årstider kommer tilbake. Du kan vise tid ved å animere et diagram, noe som føles naturlig, men gjør sammenligning vanskelig. Eller du kan legge tiden ut langs en akse, noe som tar et øyeblikk å lese, men lar deg sammenligne to vilkårlige tidspunkter direkte.</p>
+<h3 id="space-versus-time">Rom mot tid</h3>
+<p>Nesten alle målinger gir bare mening med et hvor og et når. Prisen på en bærbar PC avhenger av butikken og av datoen. Men rom og tid oppfører seg forskjellig. Du kan gå tilbake dit du kom fra. Du kan ikke gå tilbake til i går. Tid har også naturlige sykluser, som timer, ukedager og årstider, som rom vanligvis ikke har. En god tidsvisualisering respekterer begge egenskapene, retningen og syklusene.</p>
+<h3 id="questions-people-ask-about-time">Spørsmål folk stiller om tid</h3>
+<p>Alan MacEachren listet opp sju grunnleggende spørsmål du kan stille til tidsorienterte data [<a class="cite" href="#ref-maceachren-1995">MacEachren 1995</a>]. De danner en naturlig kjede:</p>
+<ol>
+<li><strong>Eksistens.</strong> Finnes det? Ble det gjort en måling i juli 1960?</li>
+<li><strong>Plassering i tid.</strong> Når finnes det?</li>
+<li><strong>Tidsintervall.</strong> Hvor lenge varer det?</li>
+<li><strong>Tidsmessig tekstur.</strong> Hvor ofte skjer det?</li>
+<li><strong>Endringstakt.</strong> Hvor raskt endrer det seg?</li>
+<li><strong>Rekkefølge.</strong> I hvilken rekkefølge skjer ting? Skjedde eksplosjonen før eller etter krasjet?</li>
+<li><strong>Synkronisering.</strong> Skjer ting samtidig? Faller bursdagen min på andre påskedag i år?</li>
+</ol>
+<p>Et design som er godt for «hvor ofte», kan være ubrukelig for «i hvilken rekkefølge», så det hjelper å vite hvilket spørsmål du svarer på.</p>
+<h3 id="two-ways-to-show-time">To måter å vise tid på</h3>
+<p>Wolfgang Aigner og kolleger beskriver to grunnleggende avbildninger [<a class="cite" href="#ref-aigner-2011">Aigner et al. 2011</a>].</p>
+<p><strong>Dynamisk: tid vist som tid.</strong> Animasjon. Det er trolig den mest naturlige avbildningen, fordi du ikke trenger å oversette noe i hodet, og den er god for å følge bevegelser og trender. Men du kan ikke sammenligne to tidspunkter direkte. For å sammenligne dette bildet med ett fra ti sekunder siden må du huske det gamle.</p>
+<p><strong>Statisk: tid vist som rom.</strong> Tiden legges på en akse eller en annen visuell egenskap, og alt er på skjermen samtidig. Du må lese tid som rom, men du kan sammenligne to vilkårlige tidspunkter direkte.</p>
+<p>Prøv begge i <a href="#fig-9-1">Figur 9.1</a>. Bytt “Show as” mellom “Animation” og “Small multiples”, og sammenlign juni med juli.</p>
+<figure class="viz-fig" id="fig-9-1" data-fig="9.1"></figure>
+<p>Konklusjonen i kurset var at animasjon brukes overraskende lite i praksis, og at det trengs mer interaktivitet. En glidebryter som lar deg bla gjennom tiden selv, ligger midt imellom. Solskinnskartet mitt brukte en månedsglidebryter, så du kunne bla fram og tilbake mellom månedene for å sammenligne dem.</p>
+<h3 id="which-visual-properties-can-carry-time">Hvilke visuelle egenskaper kan bære tid?</h3>
+<figure class="viz-fig" id="fig-9-2" data-fig="9.2"></figure>
+<ul>
+<li><strong>Posisjon</strong> er den vanligste og den mest nøyaktige. Tiden legges på x-aksen.</li>
+<li><strong>Lengde</strong> viser varighet, som i en tidslinje eller et Gantt-diagram.</li>
+<li><strong>Vinkel</strong> fungerer for klokkelignende, sykliske visninger.</li>
+<li><strong>Forbindelse</strong>, med linjer eller piler, viser rekkefølge, fra «før» til «etter».</li>
+<li><strong>Etiketter</strong> markerer bestemte datoer, ofte kombinert med forbindelser.</li>
+<li><strong>Lysstyrke</strong> kan vise alder, der eldre elementer blekner inn i bakgrunnen.</li>
+</ul>
+<p>Areal, form og tekstur fungerer dårlig for tid.</p>
+<h3 id="the-space-time-cube">Rom-tid-kuben</h3>
+<p>Hva om du trenger både hvor og når? Rom-tid-kuben, en idé som går tilbake til geografen Torsten Hägerstrand, legger et kart på gulvet og lar tiden gå rett opp. En person eller et kjøretøy i bevegelse blir en linje som klatrer gjennom kuben. Å stå stille gir en loddrett linje. Å bevege seg raskt gir en nesten flat linje. Hvis to linjer berører hverandre, var to ting på samme sted til samme tid.</p>
+<p>Prøv det i <a href="#fig-9-3">Figur 9.3</a>. Det røde punktet er et veikryss klokka 20.33. Roter kuben for å se hvilken linje som faktisk berører det.</p>
+<figure class="viz-fig" id="fig-9-3" data-fig="9.3"></figure>
+<p>Ett eksempel er GeoTime, som bruker dette til å analysere bevegelser [<a class="cite" href="#ref-kapler-2004">Kapler og Wright 2004</a>]. I eksempelet brukte etterforskere som så på en flukt fra ulykkessted, GPS-sporene til fire drosjer for å finne ut hvilken av dem som kunne ha vært på stedet. Kostnaden er den vanlige kostnaden ved 3D: ting skjuler seg bak hverandre, perspektivet forvrenger avstander, og du må rotere visningen for å lese den godt.</p>
+<h2 id="10-maps">10. Kart</h2>
+<p><strong>Kortversjonen.</strong> Du kan ikke flate ut en globus uten å strekke den, på samme måte som du ikke kan flate ut et appelsinskall uten å rive det. Alle verdenskart forvrenger noe: størrelser, avstander, retninger eller former. Hvilket kart som er riktig, avhenger av hva du trenger. Og den mest populære typen datakart, der land fargelegges etter et tall, har sine egne feller.</p>
+<h3 id="two-kinds-of-maps">To typer kart</h3>
+<p>Et <strong>referansekart</strong> handler om hvor ting er: veier, elver, grenser. Nøyaktighet er avgjørende, fordi folk bruker det til regulering, skatt, bygging og navigasjon.</p>
+<p>Et <strong>tematisk kart</strong> legger data oppå et referansekart for å vise hvordan noe er fordelt i rommet. Snows kolerakart fra <a href="#1-what-visualization-is">seksjon 1</a> er et tematisk kart. Det samme er alle valgkart du har sett.</p>
+<h3 id="projections-you-cant-keep-everything">Projeksjoner: du kan ikke beholde alt</h3>
+<p>En projeksjon gjør breddegrad og lengdegrad på en kule om til x og y på en flat overflate. Den forvrenger alltid minst én av fire ting:</p>
+<ul>
+<li><strong>Areal.</strong> Er størrelsene riktige?</li>
+<li><strong>Kurs.</strong> Er kompassretningene riktige?</li>
+<li><strong>Avstand.</strong> Er avstandene riktige?</li>
+<li><strong>Form.</strong> Ser formene riktige ut lokalt?</li>
+</ul>
+<p>Du kan ikke beholde både form og areal. Den avveiningen er kjernen i kartdesign.</p>
+<p>Projeksjoner kommer i tre familier, oppkalt etter formen du ser for deg at du svøper rundt globusen før du ruller den ut:</p>
+<p><strong>Sylindriske</strong>, et rør rundt globusen. Mercator-projeksjonen fra 1569 er den berømte. Den bevarer kompasskurser som rette linjer, så en sjømann kan følge en fast kurs tegnet på kartet. Den bevarer også lokale former. Prisen er arealet, som vokser enormt mot polene. Grønland ser omtrent like stort ut som Afrika, men Afrika er omtrent fjorten ganger større. Mercator er flott til navigasjon og et dårlig valg for et verdenskart med data.</p>
+<p><strong>Koniske</strong>, en kjegle satt på globusen som en hatt. Disse passer for land på de midlere breddegradene. Albers-projeksjonen bevarer arealene og er vanlig for kart over USA. Former og avstander er nesten riktige nær to valgte breddegrader og avviker mer jo lenger unna du kommer.</p>
+<p><strong>Asimutale</strong>, et flatt ark som berører globusen i ett punkt. Den asimutale ekvidistante projeksjonen bevarer avstander og retninger fra det midtre punktet, noe som er nyttig for å tegne hvor langt et fly kan fly fra én flyplass. Den gnomoniske projeksjonen gjør storsirkler, de korteste rutene over globusen, om til rette linjer.</p>
+<h3 id="seeing-the-distortion">Å se forvrengningen</h3>
+<p>På 1800-tallet kom Nicolas Tissot på en måte å gjøre forvrengning synlig på. Tegn identiske små sirkler over hele globusen og projiser dem. På Mercator forblir sirklene runde, fordi formene bevares, men de sveller opp mot polene, fordi arealet ikke gjør det. På et arealriktig kart beholder alle det samme arealet, men blir klemt til ellipser. Sirklene er kjent som Tissots indikatriks. Bytt mellom fire projeksjoner i <a href="#fig-10-1">Figur 10.1</a> for å se dem.</p>
+<figure class="viz-fig" id="fig-10-1" data-fig="10.1"></figure>
+<h3 id="the-choropleth-map-and-its-traps">Koropletkartet og fellene det har</h3>
+<figure class="viz-fig" id="fig-10-2" data-fig="10.2"></figure>
+<figure class="viz-fig" id="fig-10-3" data-fig="10.3"></figure>
+<p>Et koropletkart fargelegger hver region etter en verdi, som arbeidsledighet per fylke. Det er overalt, og det har to velkjente farer.</p>
+<p><strong>Falske korrelasjoner.</strong> Mange rå antall følger bare folketallet. Et kart over totalt antall tilfeller av nesten hva som helst ser ut som et kart over hvor folk bor. <a href="https://xkcd.com/1138/">xkcd-stripen «Heatmap»</a> gjør denne vitsen perfekt. Løsningen er å normalisere, for eksempel per 100 innbyggere. Bytt “Color by” i <a href="#fig-10-2">Figur 10.2</a> fra det rå antallet til andelen for å se forskjellen.</p>
+<p><strong>Store regioner roper.</strong> En stor region tar mye blekk uansett hvor få som bor der. På et kart over USA dominerer Montana blikket selv om svært få bor der. Datawrapper har en <a href="https://www.datawrapper.de/blog/choroplethmaps">god veiledning</a> i å lage gode koropletkart.</p>
+<p>Et koropletkart fungerer best med én variabel om gangen, normalisert der det gir mening, med et gjennomtenkt valg av regioner og farger [<a class="cite" href="#ref-muth-2018">Muth 2018</a>], og med regioner av omtrent lik størrelse. Jeg vil legge til en arealriktig projeksjon, så Mercator ikke får Skandinavia til å se viktigere ut enn det er. Solskinnskartet mitt brukte Equal Earth av akkurat den grunnen.</p>
+<h3 id="alternatives-to-the-choropleth">Alternativer til koropletkartet</h3>
+<figure class="viz-fig" id="fig-10-4" data-fig="10.4"></figure>
+<ul>
+<li><strong>Symbolkart</strong> tegner et symbol, vanligvis en sirkel, på hvert sted, med størrelse etter verdien. Den virkelige geografien blir liggende i bakgrunnen, og store regioner dominerer ikke lenger. Gi sirklene en størrelse der arealet, ikke radien, svarer til verdien, som i <a href="#fig-10-4">Figur 10.4</a>. Bysykkelprosjektet vårt brukte dette for stasjonene. Overlappende symboler er hovedproblemet.</li>
+<li><strong>Kartogrammer</strong> strekker selve geografien slik at arealet til hver region svarer til verdien, som et verdenskart der landene har størrelse etter folketall. De er slående, men vanskelige å lese med mindre du allerede kjenner geografien godt.</li>
+<li><strong>Rutenettkartogrammer</strong> gjør hver region om til en like stor flis, plassert omtrent der den hører hjemme. Amerikanske valgkart bruker ofte én rute per delstat. Skjevheten fra størrelse forsvinner, og det samme gjør de gjenkjennelige formene.</li>
+<li><strong>Rutenettkart</strong>, som sekskantbinning, deler området i like celler og fargelegger dem etter dataene inni.</li>
+<li><strong>Punkttetthetskart</strong> plasserer én prikk per fast antall ting, som én prikk per 100 innbyggere. De er gode for å vise klynger, men må fortsatt normaliseres.</li>
+</ul>
+<h2 id="11-visual-analytics">11. Visuell analyse</h2>
+<p><strong>Kortversjonen.</strong> Visuell analyse er det du gjør når dataene er for store og rotete for enten et menneske eller en algoritme alene. Datamaskinen regner, mennesket ser og styrer, og de to bytter på. Det fungerer som en løkke: vis noe, velg det som ser interessant ut, se hvor ellers det dukker opp, og gjenta med skarpere verktøy.</p>
+<h3 id="why-combine-humans-and-algorithms">Hvorfor kombinere mennesker og algoritmer</h3>
+<p>Daniel Keim og kolleger definerer visuell analyse som en kombinasjon av automatisert analyse og interaktiv visualisering [<a class="cite" href="#ref-keim-2008">Keim et al. 2008</a>]. Argumentet deres er at automatiserte metoder bare fungerer pålitelig for problemer som er veldefinerte og godt forstått. Virkelige data, særlig fra simuleringer og målinger, har mange fasetter. Ulike modeller kan passe like godt til de samme dataene og likevel fortelle ulike historier om dem. Statistikeren Leo Breiman kalte dette Rashomon-effekten, etter filmen der vitner gir motstridende beretninger om den samme hendelsen [<a class="cite" href="#ref-breiman-2001">Breiman 2001</a>]. Visuell analyse holder et menneske i løkka for å vurdere hvilken historie som holder.</p>
+<p>Dette kalles noen ganger visuell datavitenskap. Det kommer til sin rett på data som er store, har mange attributter per element og ofte har en romlig eller tidsmessig side. Utdata fra simuleringer er det typiske tilfellet: millioner av rutenettceller, hver med temperatur, trykk, hastighet og mer, over mange tidssteg.</p>
+<h3 id="the-running-example-an-engines-cooling-jacket">Gjennomgangseksempelet: kjølekappen i en motor</h3>
+<p>Forelesningene brukte en simulering av kjølevæske som strømmer gjennom kjølekappen i en bilmotor. Hver celle i 3D-modellen har en temperatur, en hastighet og andre verdier. Ingeniørene vil vite hvor det blir farlig varmt, og hvorfor.</p>
+<h3 id="four-nested-loops">Fire nøstede løkker</h3>
+<p>Helwig Hausers gruppe ved Universitetet i Bergen beskriver interaktiv visuell analyse som fire nivåer av stadig kraftigere utvalg [<a class="cite" href="#ref-muigg-2008">Muigg et al. 2008</a>]. De er nøstede løkker, med nivå én innerst. Det et dypere nivå produserer, mates tilbake inn i nivå én. <a href="#fig-11-1">Figur 11.1</a> tegner de fire løkkene. Velg et nivå for å se hva det tilfører.</p>
+<figure class="viz-fig" id="fig-11-1" data-fig="11.1"></figure>
+<p><strong>Nivå én, vis og marker.</strong> Den tetteste løkka. Vis en visning, marker et utvalg, og se det uthevet i koblede visninger. Marker de varmeste stolpene i et temperaturhistogram, og 3D-modellen av motoren lyser opp der de cellene er, mens resten av motoren er tonet ned som kontekst. Markering kan gå tre veier. Å markere et sted og spørre hvilke verdier som finnes der, er lokal undersøkelse. Å markere verdier og spørre hvor de forekommer, er lokalisering av trekk. Å relatere flere attributter til hverandre er multivariat analyse.</p>
+<p><a href="#fig-11-2">Figur 11.2</a> gjør dette på en enkel kjølekappe i 2D. Marker de varmeste stolpene i histogrammet og se hvor de cellene er.</p>
+<figure class="viz-fig" id="fig-11-2" data-fig="11.2"></figure>
+<p><strong>Nivå to, mellom linjene.</strong> Kombiner markeringer med logikk: OG, ELLER og trekk fra. «Varm OG langsom» finner stedene der kjølevæsken står stille og varmes opp. Å kombinere markeringer på denne måten bygger opp en presis beskrivelse av et trekk, noen ganger kalt et språk for trekkdefinisjon [<a class="cite" href="#ref-doleisch-2003">Doleisch, Gasser og Hauser 2003</a>].</p>
+<p>Prøv det i <a href="#fig-11-3">Figur 11.3</a>. Markering A velger varme celler, markering B langsomme, og “Combine” slår dem sammen.</p>
+<figure class="viz-fig" id="fig-11-3" data-fig="11.3"></figure>
+<p><strong>Nivå tre, gå dypere.</strong> Noen interessante ting finnes ikke i noen kolonne i dataene. De er implisitte. Nivå tre gjør dem eksplisitte ved å utlede nye attributter og deretter markere dem. Hvert brukermål har en tilhørende metode:</p>
+
+<table><thead><tr><th>Hva du vil se</th><th>Hvordan du utleder det</th></tr></thead><tbody><tr><td>Relative verdier</td><td>Normalisering</td></tr><tr><td>Endring</td><td>Deriverte, som en temperaturgradient</td></tr><tr><td>Egenskaper som avhenger av mer enn ett punkt</td><td>Integrasjon langs en bane eller over et område</td></tr><tr><td>Statistiske egenskaper</td><td>Beskrivende statistikk, som gjennomsnittet eller spredningen over tid per celle</td></tr><tr><td>Forhold eller differanser</td><td>Forholdstall og differanser</td></tr><tr><td>Alt annet</td><td>Datautvinning, som klynging eller embeddinger</td></tr></tbody></table>
+<p>Hvis hver celle for eksempel har 100 tidssteg med temperatur, kan du regne ut hver celles standardavvik over tid og markere cellene som svinger mest. De kan lide av termisk stress selv om gjennomsnittet ser greit ut.</p>
+<p>Nivå tre har også smartere markeringsverktøy. Vinkelmarkering velger linjer i et plott med parallelle koordinater etter stigningen deres [<a class="cite" href="#ref-hauser-2002">Hauser, Ledermann og Doleisch 2002</a>]. Likhetsmarkering lar deg skissere en kurve og velge alle kurver som ligner på den [<a class="cite" href="#ref-muigg-2008">Muigg et al. 2008</a>].</p>
+<p><strong>Nivå fire, domenespesifikke trekk.</strong> På det dypeste nivået er verktøyene bygd for ett domene. Ett eksempel er AVOCLA (<a href="#fig-11-4">Figur 11.4</a>), en klassifisering av virvler i aorta for kardiologer [<a class="cite" href="#ref-meuschke-2016">Meuschke et al. 2016</a>]. Leger mistenker at virvlende blodstrøm i aorta henger sammen med hjertesykdom, men de har klassifisert virvler for hånd, ut fra egenskaper som ikke er standardiserte. AVOCLA grupperer banelinjene som utgjør hver virvel, og klassifiserer dem halvautomatisk etter størrelse, orientering, form, når i hjerteslaget de oppstår og hvor langs blodåren de ligger. Ingenting ved det ville hjelpe med aksjekurser.</p>
+<figure class="viz-fig" id="fig-11-4" data-fig="11.4"></figure>
+<p>Mesteparten av arbeidet skjer på nivå én, en slags Pareto-regel. Du går bare dypere når den enklere løkka ikke finner det du trenger, fordi hvert dypere nivå krever mer regnekraft og ekspertise, og er mindre generelt.</p>
+<h2 id="12-sets-and-text">12. Mengder og tekst</h2>
+<p><strong>Kortversjonen.</strong> Mengder er grupper som kan overlappe, som «folk som har katt» og «folk som har hund». De kjente sirklene i et Venn-diagram slutter å fungere etter tre eller fire grupper. Tekst er enda vanskeligere, fordi ord har betydninger som en datamaskin ikke forstår. Ordskyer er den berømte tekstvisualiseringen, og de har flere svakheter enn styrker.</p>
+<h3 id="sets">Mengder</h3>
+<p>Mengdedata dukker opp overalt: hvilke sjangre en film hører til, hvilke symptomer en pasient har, hvilken programvare en person bruker. Bilal Alsallakh og kolleger kartla feltet og grupperte oppgavene i tre nivåer [<a class="cite" href="#ref-alsallakh-2014">Alsallakh et al. 2014</a>]. Det finnes oppgaver om selve mengdene, som hvor stor hver mengde er og hvor mye to mengder overlapper. Det finnes oppgaver om elementene, som hvilke mengder en bestemt film hører til. Og det finnes oppgaver om elementenes attributter, som om filmer som er både komedie og drama, får bedre vurderinger.</p>
+<p><strong>Venn- og Euler-diagrammer.</strong> Begge tegner mengder som lukkede kurver, der overlapp betyr snitt. Et Venn-diagram tegner alltid alle mulige overlapp, så tre mengder gir åtte regioner, enten det er noe i dem eller ikke. Et Euler-diagram tegner bare overlappene som faktisk finnes. Hvis mengdene dine er pattedyr, fugler og katter, som i <a href="#fig-12-1">Figur 12.1</a>, plasserer et Euler-diagram kattene inne i pattedyrene og holder fuglene for seg. Et Venn-diagram er tvunget til å ta med en region for katter som også er fugler, og en tom region antyder likevel at «dette kan skje».</p>
+<figure class="viz-fig" id="fig-12-1" data-fig="12.1"></figure>
+<p>Begge bryter raskt sammen. Det finnes et Venn-diagram med seks mengder. Et berømt et, fra en artikkel om bananens genom, er tegnet som bananer, men ingen klarer å lese det [<a class="cite" href="#ref-dhont-2012">D’Hont et al. 2012</a>]. Euler-diagrammer kan noen ganger ikke tegnes med sirkler i det hele tatt.</p>
+<p><strong>UpSet</strong> løser dette ved å droppe sirklene helt [<a class="cite" href="#ref-lex-2014">Lex et al. 2014</a>]. Den lister opp hver kombinasjon av mengder som en rad i en matrise, med prikker som viser hvilke mengder som er med i kombinasjonen, og tegner et stolpediagram over hvor mange elementer hver kombinasjon har. Den skalerer til mange mengder og lar deg sortere kombinasjonene etter størrelse (<a href="#fig-12-2">Figur 12.2</a>). Det tar et minutt å lære, og etterpå er den langt mer nyttig.</p>
+<figure class="viz-fig" id="fig-12-2" data-fig="12.2"></figure>
+<h3 id="text">Tekst</h3>
+<p>Ord er en merkelig type data. For en datamaskin er de nominelle, bare etiketter. Men det finnes titusenvis av dem, og de har betydning. «Norge», «Bergen» og «Hardangervidda» henger sammen. Januar kommer før februar. «Tennis», «løping» og «piano» er alle hobbyer. Ingenting av dette kan ses ut fra bokstavene.</p>
+<p>Kostiantyn Kucher og Andreas Kerren laget en stor visuell oversikt over teknikker for tekstvisualisering, som er et godt sted å bla [<a class="cite" href="#ref-kucher-2015">Kucher og Kerren 2015</a>]. Det folk vil ha ut av tekst, faller grovt sett i fem oppgaver:</p>
+<ul>
+<li><strong>Forstå</strong> et dokument ved å lese det, med hjelp fra utheving.</li>
+<li><strong>Oppsummere</strong> det, for å få med seg hovedpoenget.</li>
+<li><strong>Gruppere</strong> like ord eller dokumenter.</li>
+<li><strong>Kvantifisere</strong> det, ved å gjøre ord om til tall som frekvens og rangering.</li>
+<li><strong>Korrelere</strong> tekst med andre data. I «A Viz of Ice and Fire» sammenlignet Fred Hohman og kolleger dialogen i scener fra Game of Thrones med fargepaletten i hver scene [<a class="cite" href="#ref-hohman-2017">Hohman et al. 2017</a>].</li>
+</ul>
+<h3 id="from-words-to-numbers">Fra ord til tall</h3>
+<p>De fleste tekstvisualiseringer starter med den samme prosesseringskjeden:</p>
+<ol>
+<li><strong>Tokeniser.</strong> Del teksten opp i ord. Bestem hva du gjør med tall, emneknagger og navn som «Flesland lufthavn».</li>
+<li><strong>Fjern stoppord</strong> som «og», «i» og «det» (på engelsk «the», «of» og «to»), som er hyppige og meningsløse.</li>
+<li><strong>Stem eller lemmatiser.</strong> Grupper ulike former av et ord, så «visualisering», «visualisere» og «visuelt» teller som ett, og «gikk» og «gått» blir til «gå».</li>
+<li><strong>Tell.</strong> Resultatet er en «ordpose» (bag of words), en liste over ord og hvor ofte de forekommer, der all rekkefølge er kastet.</li>
+<li>Eventuelt kan du <strong>vekte</strong> tellingene. TF-IDF løfter fram ord som er vanlige i ett dokument, men sjeldne i samlingen som helhet, og slik finner du det som skiller et dokument fra de andre.</li>
+</ol>
+<h3 id="word-clouds">Ordskyer</h3>
+<p>En ordsky, eller taggsky, tegner ordene fra en ordpose med skriftstørrelse etter frekvens. Avveiningene er tydelige.</p>
+<p>Styrker: den er god for raskt å få med seg hovedpoenget, og for å finne ord å søke etter videre.</p>
+<p>Svakheter:</p>
+<ul>
+<li>Størrelse er en svak kanal sammenlignet med posisjon.</li>
+<li>Lange ord ser større ut enn korte ord med samme antall.</li>
+<li>Oppsettet er tilfeldig, så du kan ikke sammenligne to skyer.</li>
+<li>Rå frekvens er ofte ikke meningsfull. Uten fjerning av stoppord er det største ordet «the» i den engelske teksten i Figur 12.3.</li>
+<li>All struktur går tapt. En ordpose har ingen rekkefølge og ingen kontekst.</li>
+</ul>
+<p>Et sortert stolpediagram over de vanligste ordene er mer nøyaktig, om enn mindre pent. Sammenlign de to i <a href="#fig-12-3">Figur 12.3</a>, og slå så av “Remove stop words”.</p>
+<figure class="viz-fig" id="fig-12-3" data-fig="12.3"></figure>
+<h3 id="keeping-the-context">Å beholde konteksten</h3>
+<figure class="viz-fig" id="fig-12-4" data-fig="12.4"></figure>
+<p>To teknikker beholder ordene i sin kontekst. Et <strong>ordtre</strong> velger et ord eller en frase og viser hver fortsettelse som følger etter det i teksten, som et forgreinet tre (<a href="#fig-12-4">Figur 12.4</a>), litt som en interaktiv versjon av en konkordans [<a class="cite" href="#ref-wattenberg-2008">Wattenberg og Viégas 2008</a>]. <strong>Frasenett</strong> (phrase nets) tegner et nettverk av ord koblet sammen etter et valgt mønster, som «X og Y», som avslører par i teksten [<a class="cite" href="#ref-van-ham-2009">van Ham, Wattenberg og Viégas 2009</a>].</p>
+<h2 id="13-fields-and-volumes-seeing-inside-things">13. Felt og volumer: å se inn i ting</h2>
+<p><strong>Kortversjonen.</strong> Noen data er en måling i hvert punkt i rommet: temperaturen over et helt land, eller tettheten i vevet inne i en kropp fra en CT-skanning. Du kan vise slike data på tre måter. Du kan skjære et snitt gjennom dem. Du kan trekke ut en flate der verdien krysser en terskel, som omrisset av et bein. Eller du kan tegne hele volumet som en halvgjennomsiktig sky og bestemme hvilke verdier som skal lyse og hvilke som skal være gjennomsiktige.</p>
+<h3 id="fields">Felt</h3>
+<p>Et felt er kontinuerlige data, som temperatur, målt i atskilte punkter i et rutenett. Hvis hvert punkt har ett tall, er det et skalarfelt. Hvis det har en retning og en styrke, som vind, er det et vektorfelt.</p>
+<p>To begreper er viktige her. <strong>Sampling</strong> er å måle noe kontinuerlig i atskilte punkter. <strong>Interpolasjon</strong> er å anslå verdiene mellom disse punktene. De enkleste variantene er nærmeste nabo, som gir et kantete resultat, og lineær, som trekker en rett linje mellom målepunktene. I 2D blir det bilineær og i 3D trilineær interpolasjon. Hvis du måler for glissent, havner små detaljer mellom målepunktene, og ingen interpolasjon kan hente dem tilbake.</p>
+<p>Skalarfelt finnes i alle dimensjoner:</p>
+<ul>
+<li><strong>1D.</strong> Høyden langs en tursti, tegnet som et linjeplott.</li>
+<li><strong>2D.</strong> Lufttemperatur over et kart, vist som et fargekart, eller høyde over havet vist med høydekurver på et topografisk kart.</li>
+<li><strong>3D.</strong> Vevstetthet inne i en kropp fra en CT- eller MR-skanner.</li>
+</ul>
+<h3 id="voxels-and-cells">Voksler og celler</h3>
+<p>I 3D kommer dataene i et rutenett av voksler, kort for volumelementer, slik en piksel er et bildeelement. En voksel er en punktmåling i rommet, ikke en liten kube. Når du grupperer de åtte vokslene i hjørnene av en liten kube, får du en celle, og verdiene inne i cellen finnes med trilineær interpolasjon. Dette er to måter å tolke de samme dataene på.</p>
+<h3 id="three-ways-to-show-a-scalar-field">Tre måter å vise et skalarfelt på</h3>
+<p><strong>Snitt.</strong> Lås én koordinat og vis det todimensjonale snittet. Det er dette en radiolog blar gjennom i et CT-program. Verdiene er nøyaktige og ingenting skjuler noe annet, men den som ser på, må sette sammen 3D-formen i hodet selv.</p>
+<p><strong>Isokonturer.</strong> Velg en verdi og vis hvor dataene er lik den. I 2D er dette isolinjer, som høydekurver på et kart. I 3D er det isoflater, som flaten der vevstettheten er lik tettheten til bein. Den klassiske algoritmen er marching cubes [<a class="cite" href="#ref-lorensen-1987">Lorensen og Cline 1987</a>]. Den går gjennom hver celle og sjekker hvilke av de åtte hjørnene som ligger over terskelen. Det gir 256 tilfeller, som av symmetrigrunner kan reduseres til 15 grunntilfeller, hvert med et ferdig mønster av trekanter. Deretter interpolerer den langs cellekantene for å plassere trekantene der flaten faktisk krysser. Resultatet er en tydelig flate, men bare for én verdi. Alt er enten innenfor eller utenfor.</p>
+<p><strong>Direkte volumvisualisering.</strong> Hopp over flaten helt og tegn selve volumet, halvgjennomsiktig, slik at du kan se flere strukturer samtidig.</p>
+<p>Prøv alle tre i <a href="#fig-13-1">Figur 13.1</a>. Flytt “Slice” og “Isovalue”, og drei volumet.</p>
+<figure class="viz-fig" id="fig-13-1" data-fig="13.1"></figure>
+<h3 id="how-a-volume-becomes-an-image">Hvordan et volum blir et bilde</h3>
+<figure class="viz-fig" id="fig-13-2" data-fig="13.2"></figure>
+<p>Direkte volumvisualisering følger en pipeline som Marc Levoy beskrev i en artikkel fra 1988 [<a class="cite" href="#ref-levoy-1988">Levoy 1988</a>]. Se for deg en stråle som skytes fra øyet ditt gjennom hver piksel på skjermen og rett gjennom volumet, og som tar målinger med jevne mellomrom (<a href="#fig-13-2">Figur 13.2</a>):</p>
+<ol>
+<li><strong>Rekonstruksjon.</strong> Anslå verdien i hvert målepunkt ut fra vokslene rundt, som regel med trilineær interpolasjon. Det finnes mer avanserte filtre. Stephen Marschner og Richard Lobb laget et testsignal som viser hvor dårlig enkel interpolasjon kan gjøre det [<a class="cite" href="#ref-marschner-1994">Marschner og Lobb 1994</a>].</li>
+<li><strong>Klassifisering.</strong> Bestem hva hver verdi betyr og hvordan den skal se ut. En overføringsfunksjon gir hver verdi en farge og en opasitet. Hud kan være svak og gjennomsiktig, bein hvitt og massivt. Å utforme denne funksjonen er det vanskeligste. Joe Kniss og kolleger viste at det hjelper å også bruke hvor raskt verdien endrer seg, gradienten, for å skille grensene mellom materialer [<a class="cite" href="#ref-kniss-2002">Kniss, Kindlmann og Hansen 2002</a>].</li>
+<li><strong>Skyggelegging.</strong> Legg til lys slik at flater ser tredimensjonale ut. Lysmodeller må vite hvilken vei en flate vender. I et volum peker gradienten til dataene i den retningen, så den fungerer som flatenormal.</li>
+<li><strong>Sammensetting.</strong> Kombiner alle målingene langs strålen til én pikselfarge.</li>
+</ol>
+<p>I motsetning til strålesporingen i filmer og spill blir strålene her ikke reflektert eller bøyd. Hver måling legger bare til litt farge og stenger for noe av lyset bak seg.</p>
+<h3 id="two-details-that-matter">To detaljer som betyr noe</h3>
+<p><strong>Klassifisere før eller etter interpolering?</strong> Hvis du bruker overføringsfunksjonen på hver voksel først og så blander fargene, kan tynne detaljer forsvinne. Si at bare tetthet 50 skal lyse rødt, og at to nabovoksler har tetthet 0 og 100. Begge er gjennomsiktige, så en blanding av dem blir gjennomsiktig, og membranen på 50 mellom dem forsvinner. Hvis du interpolerer tetthetene først, passerer strålen gjennom 50 og fanger den opp. Å blande farger er ikke det samme som å fargelegge blandede verdier. Den andre fremgangsmåten, post-interpolativ klassifisering, er dagens standard.</p>
+<p><strong>Forfra eller bakfra?</strong> Sammensettingen kan begynne i den fjerne enden av strålen og male hver måling over resultatet, som lag med maling. Eller den kan begynne ved øyet og legge målinger bak det som allerede er der, og holde rede på hvor ugjennomsiktig pikselen har blitt. Begge gir samme bilde. Forfra og bakover har en stor fordel: når pikselen er nesten ugjennomsiktig, er alt bak den usynlig, så du kan stoppe tidlig. Det trikset kalles tidlig strålestopp (early ray termination).</p>
+<p>Prøv begge i <a href="#fig-13-3">Figur 13.3</a>. Flytt “Glowing density” i øvre halvdel, og gå gjennom “Samples processed” i nedre halvdel.</p>
+<figure class="viz-fig" id="fig-13-3" data-fig="13.3"></figure>
+<p>Det finnes også enklere måter å sette sammen på. <strong>Første treff</strong> viser den første målingen over en terskel. <strong>Maksimumsintensitetsprojeksjon</strong> viser den lyseste målingen langs strålen, noe som er populært for blodårer fylt med kontrastvæske. <strong>Gjennomsnitt</strong> gir noe som ligner et røntgenbilde.</p>
+<p>I <a href="#fig-13-4">Figur 13.4</a> kan du redigere overføringsfunksjonen og så sette “Compositing” til “Maximum intensity projection” eller “Average”.</p>
+<figure class="viz-fig" id="fig-13-4" data-fig="13.4"></figure>
+<h2 id="14-flow">14. Strømning</h2>
+<p><strong>Kortversjonen.</strong> Luft som strømmer over en vinge, blod gjennom en arterie, vind over et land. Strømningsdata er en retning og en fart i hvert punkt. Ingeniører gjorde det synlig med røyk, fargestoff og tråder i vindtunneler. I dag simulerer de strømningen på datamaskiner og tegner linjer og teksturer som etterligner de gamle forsøkene.</p>
+<h3 id="where-flow-data-comes-from">Hvor strømningsdata kommer fra</h3>
+<p>Det finnes to kilder. <strong>Eksperimentell fluiddynamikk</strong> gjør ekte strømning synlig rundt en skalamodell, som med røyk i en vindtunnel. <strong>Beregningsbasert fluiddynamikk</strong> simulerer strømningen ved å løse Navier-Stokes-ligningene og visualiserer så resultatet. Mange av de beregningsbaserte metodene ble laget etter mønster av de eksperimentelle [<a class="cite" href="#ref-post-1993">Post og van Walsum 1993</a>].</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Fysisk forsøk</th><th>Hvordan det virker</th><th>Tilsvarende på datamaskin</th></tr></thead><tbody><tr><td>Tråder (tufts)</td><td>Korte tråder festet i den ene enden legger seg etter den lokale strømningen</td><td>Pilglyfer i et rutenett, kalt et pinnsvinplott (hedgehog plot)</td></tr><tr><td>Oljestriper</td><td>Olje smurt på en overflate blir dratt ut i striper</td><td>Teksturmetoder som line integral convolution</td></tr><tr><td>Innsprøyting av fargestoff eller røyk</td><td>Sluppet ut fra ett punkt følger det strømningen nedstrøms</td><td>Strøklinjer fra partikkelsporing</td></tr><tr><td>Particle image velocimetry</td><td>Et laserlag lyser opp bittesmå partikler. To bilder tatt med et øyeblikks mellomrom viser hvor langt hver av dem har flyttet seg</td><td>Et målt vektorfelt i et rutenett</td></tr><tr><td>Skyggebilde og schlieren</td><td>Lys bøyes gjennom luft med ulik tetthet og avslører sjokkbølger og varmesøyler</td><td>Avledede skalarfelt som tetthet, tegnet med farge eller volumvisualisering</td></tr></tbody></table>
+<h3 id="two-ways-to-simulate">To måter å simulere på</h3>
+<p>En simulering kan se på strømningen fra faste punkter eller følge med den. Den <strong>eulerske</strong> tilnærmingen følger farten i faste punkter i rutenettet mens væsken passerer, så størrelser som tetthet i rutenettet får du gratis. Den <strong>lagrangeske</strong> tilnærmingen følger enkeltpartikler mens de beveger seg, så banene deres får du gratis, men egenskaper ved væsken som helhet er vanskeligere å finne.</p>
+<h3 id="following-the-flow-step-by-step">Å følge strømningen, steg for steg</h3>
+<p>For å tegne en linje som følger strømningen, begynner du i et punkt, ser på farten der, tar et lite steg og gjentar. Dette er numerisk integrasjon, og hvordan du tar hvert steg, betyr mye.</p>
+<p><strong>Euler-integrasjon</strong> tar et rett steg i retningen pilen peker der du står. I en krum strømning skyter den over. I en strømning som går rundt i en sirkel, spiralerer den utover, som om det fantes en kilde i midten som ikke er der. Feilen krymper i takt med steglengden.</p>
+<p><strong>Runge-Kutta 2</strong> tar først et halvt steg, måler farten i dette midtpunktet, går så tilbake til start og tar hele steget med farten fra midtpunktet. Det er dobbelt så mye arbeid per steg, og feilen krymper med kvadratet av steglengden.</p>
+<p><strong>Runge-Kutta 4</strong> gjør fire prøvemålinger, ved start, to ganger i midtpunktet og ved slutten, og tar ett steg med et vektet gjennomsnitt. Det er fire ganger så mye arbeid, og feilen krymper med fjerde potens av steglengden. Det er standardvalget for komplekse strømninger.</p>
+<p><a href="#fig-14-1">Figur 14.1</a> kjører alle tre én runde i en strømning som går rundt i en sirkel. Gjør “Step size” større.</p>
+<figure class="viz-fig" id="fig-14-1" data-fig="14.1"></figure>
+<h3 id="four-kinds-of-lines">Fire slags linjer</h3>
+<p>Disse er lette å blande sammen, og forskjellen viser seg bare når strømningen endrer seg over tid. Se for deg en skorstein en dag da vinden stadig skifter retning, som i <a href="#fig-14-2">Figur 14.2</a>:</p>
+<ul>
+<li>En <strong>strømlinje</strong> tegnes på et frosset øyeblikksbilde av strømningen. I ett øyeblikk begynner du i et punkt og følger pilene. Den viser hvor strømningen er på vei akkurat nå. Tenk på vindlinjene på et værkart klokka tolv.</li>
+<li>En <strong>banelinje</strong> følger én partikkel over tid. Den er den faktiske ruten til en enkelt røykdott, eller et langtidseksponert bilde av én lysende partikkel.</li>
+<li>En <strong>strøklinje</strong> forbinder alle partiklene som har passert gjennom ett fast punkt. Den er røykfanen du ser. Når vinden snur, fortsetter eldre røyk å drive den gamle veien, så fanen viser historien til vinden ved skorsteinen og er ikke banen til noen enkelt røykdott.</li>
+<li>En <strong>tidslinje</strong> forbinder partikler sluppet ut i samme øyeblikk, som en rad med hydrogenbobler sluppet ut langs en ledning, og viser hvordan linjen bøyer seg mens den beveger seg.</li>
+</ul>
+<figure class="viz-fig" id="fig-14-2" data-fig="14.2"></figure>
+<p>I stasjonær strømning som aldri endrer seg, er strømlinjer, banelinjer og strøklinjer identiske.</p>
+<p>Å plassere strømlinjer er et problem for seg. For få, og du går glipp av detaljer. For mange, og det blir rot. Metoden til Bruno Jobard og Wilfrid Lefer holder linjene jevnt fordelt. Den starter nye linjer i fast avstand fra eksisterende linjer og stopper en linje når den kommer for nær en nabo [<a class="cite" href="#ref-jobard-1997">Jobard og Lefer 1997</a>].</p>
+<h3 id="points-where-the-flow-stops">Punkter der strømningen stopper</h3>
+<p>Kritiske punkter er der farten er null, og de organiserer hele strømningen. Ved en <strong>kilde</strong> sprer strømningen seg utover. Ved et <strong>sluk</strong> samles den. Ved et <strong>sadelpunkt</strong> kommer den inn langs én retning og forlater det langs en annen. Rundt et <strong>senter</strong> går den i ring. Finner du dem, får du et skjelett av strømningen, ofte langt enklere enn hele bildet.</p>
+<h3 id="textures-that-show-everything-at-once">Teksturer som viser alt på en gang</h3>
+<figure class="viz-fig" id="fig-14-3" data-fig="14.3"></figure>
+<figure class="viz-fig" id="fig-14-4" data-fig="14.4"></figure>
+<p>Linjer kan gå glipp av det som skjer mellom dem. Teksturmetoder dekker i stedet hele bildet:</p>
+<ul>
+<li><strong>Spot noise</strong> strør ut tusenvis av små flekker, hver strukket ut langs strømningen, slik at de overlappende utsmøringene viser retningen [<a class="cite" href="#ref-van-wijk-1991">van Wijk 1991</a>].</li>
+<li><strong>Line integral convolution</strong>, eller LIC, begynner med tilfeldig svart-hvitt-støy. For hver piksel sporer den en kort strømlinje og tar gjennomsnittet av støyen langs den, slik at piksler på samme strømlinje ender opp like. Støyen smøres ut til striper som følger strømningen, akkurat som olje på en modell i vindtunnelen [<a class="cite" href="#ref-cabral-1993">Cabral og Leedom 1993</a>].</li>
+<li><strong>Image-based flow visualization</strong>, eller IBFV, forvrenger et bilde langs strømningen for hvert bilde i animasjonen og blander inn ny støy. Det gir jevne animasjoner i interaktiv hastighet, og du kan sprøyte inn virtuelt fargestoff [<a class="cite" href="#ref-van-wijk-2002">van Wijk 2002</a>]. Det finnes en <a href="https://www.win.tue.nl/~vanwijk/ibfv/">demo på forfatterens nettside</a>.</li>
+</ul>
+<p>Avveiningen er at teksturer viser hele feltet, men gjør enkeltbaner mindre tydelige, og likeså hvilken vei strømningen går langs en stripe. Sammenlign pilene og teksturen i <a href="#fig-14-3">Figur 14.3</a>.</p>
+<h2 id="15-communicating-with-data">15. Å kommunisere med data</h2>
+<p><strong>Kortversjonen.</strong> Et diagram du lager for å utforske dine egne data, og et diagram du lager for å fortelle noen andre noe, er to forskjellige jobber. Når du skal kommunisere, må diagrammet være lesbart, det hjelper ofte om det er lett å huske, og det fungerer som regel best inne i en historie. Og hvert designvalg påvirker hva folk konkluderer med, enten du mener det eller ikke.</p>
+<h3 id="exploring-versus-presenting">Å utforske eller å presentere</h3>
+<p>Robert Kosara påpeker at mesteparten av visualiseringsforskningen handler om analyse, der du stiller dataene mange spørsmål [<a class="cite" href="#ref-kosara-2016">Kosara 2016</a>]. Til det vil du ha kjente, generelle diagrammer som skalerer, som stolpediagrammer og spredningsplott. Presentasjon er noe annet. Du vil få fram ett poeng og få det til å sitte, og det rettferdiggjør teknikker en analytiker aldri ville brukt, som annotasjoner, utheving og en bevisst leserekkefølge.</p>
+<h3 id="making-a-chart-readable">Å gjøre et diagram lesbart</h3>
+<figure class="viz-fig" id="fig-15-1" data-fig="15.1"></figure>
+<figure class="viz-fig" id="fig-15-2" data-fig="15.2"></figure>
+<p>Noen konkrete teknikker:</p>
+<ul>
+<li><strong>Banking til 45 grader.</strong> Folk bedømmer helningen til linjer mest nøyaktig når den er rundt 45 grader, så du kan velge diagrammets sideforhold for å komme dit [<a class="cite" href="#ref-cleveland-1988">Cleveland, McGill og McGill 1988</a>]. Trykk “Bank to 45°” i <a href="#fig-15-1">Figur 15.1</a> for å prøve. Senere arbeid av Justin Talbot og kolleger viste at det ikke er en absolutt regel [<a class="cite" href="#ref-talbot-2012">Talbot, Gerth og Hanrahan 2012</a>].</li>
+<li><strong>Gode akseinndelinger.</strong> Talbot og kolleger formaliserte hva som gjør aksetall gode. Enkelhet betyr runde tall som multipler av 10, 5 eller 2. Dekning betyr at tallene når nær endene av dataene. Tetthet betyr ikke for mange og ikke for få. Lesbarhet betyr vannrett tekst med luft rundt [<a class="cite" href="#ref-talbot-2010">Talbot, Lin og Hanrahan 2010</a>].</li>
+<li><strong>Logaritmisk skala eller brutt akse</strong> for data som spenner over mange størrelsesordener. En logaritmisk skala lar deg sammenligne alt direkte, men krever verdier over null og en leser som forstår den. En brutt lineær skala er mer kjent, men gir leseren mer arbeid.</li>
+<li><strong>Data-blekk-forhold.</strong> Tufte argumenterte for å gjøre andelen blekk som viser data, så stor som mulig, noe som betyr å fjerne tunge rutenettlinjer, rammer og 3D-effekter [<a class="cite" href="#ref-tufte-1983">Tufte 1983</a>].</li>
+<li><strong>Direkte etiketter i stedet for tegnforklaring.</strong> En tegnforklaring får leseren til å se fram og tilbake og holde koblingen i arbeidsminnet. Å skrive navnet på hver linje ved enden av den fjerner det arbeidet [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>]. Sammenlign de to i <a href="#fig-15-2">Figur 15.2</a>.</li>
+</ul>
+<h3 id="chart-junk-and-when-it-isnt-junk">Diagramsøppel, og når det ikke er søppel</h3>
+<figure class="viz-fig" id="fig-15-3" data-fig="15.3"></figure>
+<p>Tufte kalte pynt som ikke viser data, «chart junk» (diagramsøppel), og ville ha det bort. Forskningen siden har vært mildere. Scott Bateman og kolleger fant at pyntede diagrammer, som Nigel Holmes’ berømte «Monstrous Costs» med stolpene i munnen på et monster (<a href="#fig-15-3">Figur 15.3</a>), ble lest omtrent like nøyaktig som enkle diagrammer og ble husket bedre [<a class="cite" href="#ref-bateman-2010">Bateman et al. 2010</a>]. Mønstre og teksturer, som ofte avfeies som søppel, hjelper lesere som ikke kan skille farger.</p>
+<p>Regelen jeg satt igjen med: pynt som har med dataene å gjøre, hjelper på hukommelse og engasjement, og pynt som ikke har det, distraherer. Simon Scarrs «Iraq’s Bloody Toll» for South China Morning Post snudde et stolpediagram opp ned og farget det blodrødt, så stolpene drypper nedover siden. Ingenting er lagt til. Selve kodingen bærer følelsen.</p>
+<h3 id="what-makes-a-chart-memorable">Hva som gjør et diagram lett å huske</h3>
+<p>Michelle Borkin og kolleger viste folk tusenvis av ekte visualiseringer og testet hvilke de husket [<a class="cite" href="#ref-borkin-2013">Borkin et al. 2013</a>]. Visualiseringer som ble husket, hadde en tendens til å:</p>
+<ul>
+<li>inneholde et gjenkjennelig objekt, som et menneske eller et dyr</li>
+<li>være visuelt tette</li>
+<li>ha et lavt data-blekk-forhold, altså mye «søppel»</li>
+<li>bruke mange farger</li>
+<li>bruke en uvanlig diagramtype</li>
+</ul>
+<p>En oppfølgingsstudie fant at folk husker titler best, og at piktogrammer, brukt riktig, hjelper gjenkjenning uten å gå ut over forståelsen [<a class="cite" href="#ref-borkin-2016">Borkin et al. 2016</a>]. Borkin og kolleger sier det rett ut: en visualisering som er lettere å huske, er ikke nødvendigvis lettere å forstå [<a class="cite" href="#ref-borkin-2013">Borkin et al. 2013</a>]. Det å bli husket betyr mest når du snakker til allmennheten, som ser et diagram én gang. En analytiker som ser på et dashbord hver dag, trenger presisjon.</p>
+<h3 id="engagement-and-emotion">Engasjement og følelser</h3>
+<p>Engasjement er et uklart ord. Kevin Doherty og Gavin Doherty foreslår et rammeverk som deler det i tre [<a class="cite" href="#ref-doherty-2018">Doherty og Doherty 2018</a>]. Kognitivt engasjement er tenkning, innsatsen og oppmerksomheten noen legger i det. Atferdsmessig engasjement er handling, som å klikke, skrolle og utforske. Emosjonelt engasjement er følelser.</p>
+<p>Følelser måles ofte på to skalaer. Valens er hvor behagelig noe føles, og aktivering (arousal) er hvor intenst. Helen Kennedy og Rosemary Lucy Hill intervjuet vanlige folk om diagrammene de møter i hverdagen, og fant at følelser former hvordan folk forholder seg til tall, fra glede over et vakkert diagram til mistillit til en kilde [<a class="cite" href="#ref-kennedy-2018">Kennedy og Hill 2018</a>]. En studie fra 2024 fant at selv meningsløse data med en stigende trend gjør at folk føler seg bedre enn med en synkende, og at mer variasjon gjør dem mer anspente [<a class="cite" href="#ref-blair-2024">Blair, Wang og Perin 2024</a>]. Designere kan endre den følelsen med aksegrenser og skalaer, og det er nettopp derfor de bør være forsiktige.</p>
+<h3 id="telling-stories">Å fortelle historier</h3>
+<figure class="viz-fig" id="fig-15-4" data-fig="15.4"></figure>
+<p>Narrativ visualisering kombinerer historiefortelling med data [<a class="cite" href="#ref-segel-2010">Segel og Heer 2010</a>]. Edward Segel og Jeffrey Heer studerte dusinvis av eksempler fra journalistikken og fant sju sjangre: magasinstil, annotert diagram, oppdelt plakat, flytskjema, tegneserie, lysbildeserie og film eller animasjon.</p>
+<p>De beskriver også et spekter. I den ene enden har forfatterstyrte historier en fast rekkefølge, mye forklaring og lite interaksjon, som en dokumentar. I den andre enden har leserstyrte historier ingen fast rekkefølge og mye interaksjon, som et dashbord. Tre vanlige strukturer ligger mellom dem (<a href="#fig-15-4">Figur 15.4</a>):</p>
+<ul>
+<li><strong>Martiniglasset.</strong> En smal, forfatterstyrt stett forteller historien først, så åpner glasset seg for fri utforsking.</li>
+<li><strong>Den interaktive lysbildeserien.</strong> Forfatteren styrer rekkefølgen på lysbildene, men leserne kan utforske inne i hvert av dem.</li>
+<li><strong>Drill-down-historien.</strong> Forfatteren setter et overordnet tema, og leserne velger hvilke deler de vil åpne.</li>
+</ul>
+<p>Ekte eksempler dekker hele spekteret. New York Times-saken <a href="https://www.nytimes.com/interactive/2023/12/14/opinion/my-life-with-long-covid.html">«My Life With Long Covid»</a> er forfatterstyrt. Die Zeits <a href="https://www.zeit.de/politik/deutschland/2019-05/east-west-exodus-migration-east-germany-demography">East-West exodus</a> fungerer som en interaktiv lysbildeserie. OECDs <a href="https://www.oecdbetterlifeindex.org/">Better Life Index</a> er leserstyrt og lar deg vekte det som betyr noe for deg. Segel og Heer konkluderte med at datahistorier som regel fungerer best med begrenset interaksjon ved bestemte stoppunkter.</p>
+<p>Hvorfor historier i det hele tatt? Forskningsformidlere gikk tidligere ut fra en «underskuddsmodell» (deficit model): gi folk nok informasjon, så vet de hva de skal gjøre. Men folk tar også beslutninger ut fra målene, verdiene og overbevisningene sine. En historie kobler dataene til disse.</p>
+<h3 id="framing">Innramming</h3>
+<p>Hvert valg i et diagram er et redaksjonelt valg: hvilke data som tas med, hvordan de kodes, hva som står i tittelen, hva som utheves. Jessica Hullman og Nicholas Diakopoulos kaller dette visualiseringsretorikk [<a class="cite" href="#ref-hullman-2011">Hullman og Diakopoulos 2011</a>]. De samme dataene rammet inn på to måter får folk til å trekke ulike konklusjoner. Du kan ikke unngå innramming. Du kan være bevisst på den og ærlig om den.</p>
+<h2 id="16-uncertainty">16. Usikkerhet</h2>
+<p><strong>Kortversjonen.</strong> Nesten hvert tall kommer med en viss tvil: målefeil, en prognose som kan gå flere veier, manglende data. Å vise den tvilen er mer ærlig og hjelper folk å ta bedre beslutninger. Det er også vanskelig, fordi folk mistolker visninger av usikkerhet hele tiden, også eksperter.</p>
+<h3 id="what-uncertainty-is">Hva usikkerhet er</h3>
+<p>En enkel arbeidsdefinisjon er et kvantitativt anslag av feilen som finnes i dataene. To beslektede begreper er verdt å holde fra hverandre:</p>
+<ul>
+<li><strong>Nøyaktighet</strong> (accuracy) er hvor nær en måling er den sanne verdien.</li>
+<li><strong>Presisjon</strong> er hvor nær gjentatte målinger av det samme er hverandre.</li>
+</ul>
+<p>De er uavhengige av hverandre. Tenk på dart, som i <a href="#fig-16-1">Figur 16.1</a>. Alle pilene dine i en tett klynge er presist. En klynge i blinken er presist og nøyaktig. En tett klynge i feil hjørne er presist feil.</p>
+<figure class="viz-fig" id="fig-16-1" data-fig="16.1"></figure>
+<h3 id="two-kinds-of-uncertainty">To slags usikkerhet</h3>
+<p><strong>Epistemisk</strong> usikkerhet kommer av manglende kunnskap, fra det greske ordet for kunnskap. Den dekker dårlige målinger, manglende data og dårlige modeller. Du kan redusere den ved å kalibrere instrumentene, samle inn mer data eller lage en bedre modell.</p>
+<p><strong>Aleatorisk</strong> usikkerhet kommer av tilfeldighet, fra det latinske ordet for terning. Den dekker tilfeldig målestøy, naturlig variasjon og spredningen i en prognose. Den er vanskelig å redusere, fordi den ligger i selve det du måler.</p>
+<h3 id="why-bother">Hvorfor bry seg?</h3>
+<p>Franconeri og kolleger sier det godt: uten å forstå usikkerhet kan folk ikke kalibrere sin egen oppfatning av hvor pålitelig et mønster eller en påstand er [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>].</p>
+<p>Men det finnes ærlige grunner til at folk utelater den. Den kan være vanskelig å tolke. Diagrammet kan allerede være komplekst. Og den kan svekke tilliten, siden noen lesere tar synlig usikkerhet som et tegn på svak analyse. Jessica Hullman intervjuet forfattere og fant at det er normen å utelate usikkerhet. Mange mener at diagrammet deres viser et signal, at analysen allerede har bekreftet det, og at usikkerhet bare ville gjort det uklart [<a class="cite" href="#ref-hullman-2020">Hullman 2020</a>].</p>
+<h3 id="the-challenges">Utfordringene</h3>
+<p>Fem skiller seg ut:</p>
+<ol>
+<li>Det varierer mellom fagfelt. 70 % sjanse for regn er kjent for de fleste. Usikkerhet om hvor en svulst slutter, er noe helt annet.</li>
+<li>De visuelle kanalene er begrenset. Hvis posisjon og farge allerede viser dataene, er det lite igjen til usikkerheten.</li>
+<li>Usikkerhet er i seg selv komplekst, med mange typer og kilder.</li>
+<li>Visualiseringen legger til egen usikkerhet, gjennom gruppering i intervaller, interpolasjon og fargevalg.</li>
+<li>Folk forveksler usikkerhet med sikkerhet. En tegnet grense blir lest som en skarp linje.</li>
+</ol>
+<h3 id="ways-to-show-it">Måter å vise den på</h3>
+<figure class="viz-fig" id="fig-16-2" data-fig="16.2"></figure>
+<p>Daniel Weiskopf grupperer strategiene, med utgangspunkt i arbeid av Lace Padilla og kolleger [<a class="cite" href="#ref-weiskopf-2022">Weiskopf 2022</a>]. Kort fortalt:</p>
+<ul>
+<li><strong>Vis fordelingen.</strong> Et fiolinplott viser hele formen på dataene, mens et boksplott kan skjule svært ulike fordelinger bak like bokser (<a href="#fig-16-2">Figur 16.2</a>).</li>
+<li><strong>Vis utvalg.</strong> Tegn mange mulige utfall. Et ensemble av orkanbaner, eller hypotetiske utfallsplott (hypothetical outcome plots) som animerer tilfeldige trekninger én om gangen.</li>
+<li><strong>Vis et sammendrag.</strong> Et intervall som en feilstolpe eller en kjegle, eller en visuell egenskap som uskarphet, gjennomsiktighet eller falming mot grått.</li>
+</ul>
+<h3 id="error-bars-and-the-hurricane-cone">Feilstolper og orkankjeglen</h3>
+<p>Feilstolper er den vanligste visningen, og de forvirrer folk. De kan bety et standardavvik, en standardfeil eller et konfidensintervall, som er svært forskjellige ting, og leserne vet sjelden hvilken. De viser også endene av en kontinuerlig fordeling som om de var harde grenser. George Newman og Brian Scholl viste folk stolpediagrammer som det øverst i <a href="#fig-16-3">Figur 16.3</a>, med to prikker like langt fra gjennomsnittet, én like innenfor stolpen og én like over den. Folk mente at den innenfor stolpen mer sannsynlig hørte til [<a class="cite" href="#ref-newman-2012">Newman og Scholl 2012</a>]. Visuelle grenser blir mentale kategorier.</p>
+<p>Orkanvarsler viser det samme problemet i en skala der det betyr noe. Den kjente «usikkerhetskjeglen» (cone of uncertainty) viser hvor sentrum av stormen kan gå. Mange leser den som at stormen blir større. Le Liu og kolleger foreslo i stedet å tegne et lite, godt valgt utvalg av mulige baner, slik at spredningen er synlig uten et villedende omriss [<a class="cite" href="#ref-liu-2019">Liu et al. 2019</a>]. Bytt nederst i figuren mellom “A cone” og “A sample of tracks” for å sammenligne.</p>
+<figure class="viz-fig" id="fig-16-3" data-fig="16.3"></figure>
+<h3 id="icon-arrays">Ikonrutenett</h3>
+<p>Når risiko skal formidles til allmennheten, fungerer ikonrutenett (icon arrays) godt. For å vise at en bivirkning rammer 3 av 100 pasienter, tegner du 100 små personikoner og farger 3 av dem. Folk forstår dette bedre enn «3 %», og det slår skriftlige beskrivelser av sannsynlighet [<a class="cite" href="#ref-franconeri-2021">Franconeri et al. 2021</a>]. To rutenett du vil sammenligne, må likevel ha samme total. Å sammenligne 3 av 100 med 25 av 1000 ødelegger hele poenget. Prøv begge sammenligningene under “Show” i <a href="#fig-16-4">Figur 16.4</a>.</p>
+<figure class="viz-fig" id="fig-16-4" data-fig="16.4"></figure>
+<h2 id="17-how-do-you-know-a-visualization-works">17. Hvordan vet du at en visualisering fungerer?</h2>
+<p><strong>Kortversjonen.</strong> En visualisering kan feile på fire nivåer. Du kan misforstå hva folk trenger. Du kan vise feil data for oppgaven deres. Du kan vise riktige data på en dårlig måte. Eller koden din kan være for treg. Hvert nivå trenger sin egen type sjekk, og et raskt, pent diagram beviser ikke at du løste riktig problem.</p>
+<h3 id="munzners-nested-model">Munzners nøstede modell</h3>
+<figure class="viz-fig" id="fig-17-1" data-fig="17.1"></figure>
+<p>Tamara Munzners nøstede modell beskriver design som fire nivåer, hvert inne i det forrige [<a class="cite" href="#ref-munzner-2009">Munzner 2009</a>]:</p>
+<ol>
+<li><strong>Domene.</strong> Hvem er dette for, og hvilket problem har de?</li>
+<li><strong>Abstraksjon.</strong> Oversett problemet deres til generelle visualiseringsbegreper. Hvilke data som vises, dataabstraksjonen, og hvorfor de ser på dem, oppgaveabstraksjonen.</li>
+<li><strong>Idiom.</strong> Hvordan vises det, og hvordan samhandler man med det?</li>
+<li><strong>Algoritme.</strong> Hvordan beregnes det effektivt?</li>
+</ol>
+<p>Nøstingen betyr noe fordi feil forplanter seg innover. Hvis du misforsto problemet, er et perfekt diagram og rask kode fortsatt ubrukelig.</p>
+<h3 id="what-can-go-wrong-and-how-to-check">Hva som kan gå galt, og hvordan du sjekker</h3>
+<p>Hvert nivå har en typisk trussel, og sjekker du kan gjøre under utviklingen, kalt umiddelbar validering, eller etterpå, kalt nedstrøms validering.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Nivå</th><th>Trussel</th><th>Sjekk under utvikling</th><th>Sjekk etterpå</th></tr></thead><tbody><tr><td>Domene</td><td>Du misforsto behovene deres</td><td>Observer og intervju folk i det faktiske arbeidet deres, kjent som kontekstuell undersøkelse (contextual inquiry)</td><td>Se om folk faktisk tar i bruk verktøyet</td></tr><tr><td>Abstraksjon</td><td>Du viser dem feil ting</td><td>La målbrukerne gjøre sitt eget arbeid med en prototype, ikke oppgaver du har funnet på</td><td>Test med brukere fra målgruppen, og undersøk om atferden deres endrer seg</td></tr><tr><td>Idiom</td><td>Måten du viser det på, fungerer ikke</td><td>Begrunn valgene med persepsjonsforskning. La eksperter vurdere det</td><td>Laboratoriestudier som måler hvor godt folk løser oppgaver</td></tr><tr><td>Algoritme</td><td>Koden din er for treg</td><td>Analyser kompleksiteten</td><td>Mål tid og minnebruk</td></tr></tbody></table>
+<p>Munzner advarer også mot feilkoblinger, der du validerer på feil nivå. Å vise at diagrammet tegnes på 10 millisekunder sier ingenting om hvorvidt det viser de riktige dataene.</p>
+<h3 id="an-honest-look-at-my-own-project">Et ærlig blikk på mitt eget prosjekt</h3>
+<figure class="viz-fig" id="fig-17-2" data-fig="17.2"></figure>
+<p>Oslo on Two Wheels (<a href="#fig-17-2">Figur 17.2</a>) er en interaktiv datahistorie gruppen min laget om Oslo bysykkel, med åpne turdata fra april 2019 til januar 2026 koblet med daglig vær. Ser jeg tilbake på den med den nøstede modellen:</p>
+<ul>
+<li><strong>Domene.</strong> Historien henvender seg til nysgjerrige Oslo-folk, pendlere og fritidssyklister, og nevner operatørene som flytter sykler rundt om natta. Men vi skrev aldri ned én målgruppe og hva den trengte. Det gjorde alle senere beslutninger vanskeligere å vurdere.</li>
+<li><strong>Abstraksjon.</strong> Fordi målgruppen var uklar, var oppgaven det også. Vi hadde mange sanne, interessante visninger, som sesongvariasjon i bruken, effekten av været og stasjoner der langt flere sykler drar enn kommer, men vi slet med å lande på én tydelig historie. I den nøstede modellens termer er det en risiko for å vise feil ting. Ikke feil data, bare ikke noe klart svar på «hva bør en leser sitte igjen med?»</li>
+<li><strong>Idiom.</strong> Vi sjekket fargene med tilgjengelighetsverktøy og fikk tilbakemeldinger fra medstudenter i fagfellevurdering, noe som teller som ekspertvurdering. Ett valg jeg ville endret, er bydelskartet, som farger bydelene etter den rå differansen mellom avganger og ankomster. Større bydeler med flere stasjoner får naturlig nok større tall, som er koropletfellen fra <a href="#10-maps">seksjon 10</a>. Å normalisere per stasjon eller per tur ville løst det.</li>
+<li><strong>Algoritme.</strong> Vi forhåndsbehandlet millioner av turer til små sammendragsfiler og bekreftet at nettsiden kjørte jevnt på en vanlig bærbar PC.</li>
+</ul>
+<p>Venner gikk gjennom den ferdige historien mens vi noterte hvor overgangene forvirret dem. Det er en liten nedstrøms test. Hvis jeg gjorde det på nytt, ville jeg begynt med å skrive ned målgruppen og den ene tingen de skulle sitte igjen med, og avsluttet med å spørre testleserne hva de husket.</p>
+<h2 id="18-accessibility">18. Tilgjengelighet</h2>
+<p><strong>Kortversjonen.</strong> Et diagram som bare fungerer for folk med perfekt syn, en mus og en stødig hånd, utelukker mange. Tilgjengelighet betyr å gjøre informasjonen tilgjengelig for alle, gjennom god kontrast og gode etiketter, en datatabell, og noen ganger lyd eller berøring i stedet for syn.</p>
+<h3 id="who-its-for">Hvem det er for</h3>
+<p>Frank Elavsky og kolleger definerer tilgjengelighet som «praksisen med å gjøre informasjon, innhold og funksjonalitet fullt tilgjengelig for og brukbart for personer med funksjonsnedsettelser» [<a class="cite" href="#ref-elavsky-2022">Elavsky, Bennett og Moritz 2022</a>]. Verdens helseorganisasjon anslår at rundt 16 % av verdens befolkning lever med en eller annen form for funksjonsnedsettelse [<a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health">WHO</a>]. Funksjonsnedsettelser kan være visuelle, som fargeblindhet eller nedsatt syn. De kan være kognitive, som demens eller lærevansker. Eller de kan være motoriske, som Parkinsons sykdom eller leddgikt.</p>
+<p>Microsofts Inclusive Design-verktøysett beskriver også situasjonsbetinget funksjonsnedsettelse [<a class="cite" href="#ref-microsoft-2016">Microsoft 2016</a>]. Å lese på mobilen i sterkt sollys, å høre på en melding på en bråkete bar, eller å holde et barn mens du prøver å bruke et nettbrett. Tilgjengelig design hjelper i alle disse tilfellene. Tim Berners-Lee, som fant opp nettet, sa rett ut hva som står på spill: «The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect.» (Nettets styrke ligger i at det er universelt. At alle har tilgang, uansett funksjonsnedsettelse, er helt vesentlig.) W3C siterer det i <a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">sin introduksjon til tilgjengelighet på nett</a>.</p>
+<h3 id="guidelines">Retningslinjer</h3>
+<p>Den generelle standarden for nettet er <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines</a>, WCAG. Den bygger på fire prinsipper. Innhold må være mulig å oppfatte, mulig å betjene, forståelig og robust, på engelsk ofte forkortet til POUR.</p>
+<p>Spesifikt for diagrammer laget Elavsky og kolleger Chartability, et sett med rundt 50 testbare heuristikker ordnet under POUR pluss tre prinsipper til: kompromissvillig, hjelpende og fleksibel (compromising, assistive, flexible) [<a class="cite" href="#ref-elavsky-2022">Elavsky, Bennett og Moritz 2022</a>]. Noen av de kritiske:</p>
+<ul>
+<li><strong>Lav kontrast.</strong> Merker trenger nok kontrast mot bakgrunnen, og tekst enda mer.</li>
+<li><strong>Innholdet er bare visuelt.</strong> Hvis dataene bare finnes i bildet, får en skjermleserbruker ingenting.</li>
+<li><strong>Ingen tittel, oppsummering eller bildetekst.</strong> Uten dem vet ingen hva hovedpoenget er.</li>
+<li><strong>Ingen tabell.</strong> En datatabell lar en skjermleserbruker gå gjennom hver verdi.</li>
+<li><strong>Risiko for anfall.</strong> Unngå blinking mer enn tre ganger i sekundet.</li>
+<li><strong>Bare én måte å samhandle på.</strong> Diagrammer som bare virker med mus, utelukker tastaturbrukere.</li>
+</ul>
+<p>Prøv det i <a href="#fig-18-1">Figur 18.1</a>. Bytt mellom “Inaccessible” og “Accessible” og følg med på sjekklisten.</p>
+<figure class="viz-fig" id="fig-18-1" data-fig="18.1"></figure>
+<h3 id="beyond-sight-sound">Utover synet: lyd</h3>
+<p>Sonifisering gjør data om til lyd. De viktigste kanalene er tonehøyde, volum, tempo og klangfarge, egenskapen som gjør at et piano høres annerledes ut enn en fiolin. Klangfarge fungerer som fargetone, god for kategorier heller enn mengder. Duncan Geere, den ene halvdelen av sonifiseringsstudioet Loud Numbers, laget en av hetebølgen i Storbritannia i juli 2022, der hver by er en tone som blir høyere og grovere jo varmere det blir [<a class="cite" href="#ref-geere-2022">Geere 2022</a>]. Trykk “Play” i <a href="#fig-18-2">Figur 18.2</a> for å høre den globale temperaturen siden 1880.</p>
+<figure class="viz-fig" id="fig-18-2" data-fig="18.2"></figure>
+<p>Hørsel virker annerledes enn syn. Synet tar inn et helt diagram på en gang. Lyd kommer én bit om gangen, så den er seriell og lener seg på hukommelsen. Sonifisering går raskere enn å la en skjermleser lese opp hvert tall, men den er ikke alltid nøyaktig, og koblingene er ikke alltid intuitive. Hva skal «høyere» bety for en ordnet kategori?</p>
+<h3 id="beyond-sight-touch">Utover synet: berøring</h3>
+<p>Taktil grafikk, som diagrammer med opphøyde linjer eller 3D-printede modeller, lar blinde og svaksynte utforske data romlig, noe tale ikke så lett kan gi dem. Slik grafikk er vanlig i undervisning og formidling, og i motsetning til lyd lar berøring deg utforske flere deler av et diagram når du vil, i hvilken som helst rekkefølge.</p>
+<p>Berøring har likevel sine egne begrensninger. Det finnes ingen preattentiv utstikking (pop-out), så tunge rutenettlinjer, trange elementer og tvetydige teksturer blir fort forvirrende. Lesingen krever håndbevegelser, og det er avgjørende å finne ut hvor man er på diagrammet. Taktil grafikk kan også være dyr å lage, både i tid og penger. Nyere enheter som oppdaterbare punktskriftplater og haptisk tilbakemelding begynner å endre på det.</p>
+<h2 id="19-what-i-took-away">19. Det jeg sitter igjen med</h2>
+<p>Hvis jeg måtte koke hele kurset ned til noen få setninger, ville det vært disse.</p>
+<p>En visualisering er et verktøy for en oppgave, og den bedømmes etter om den hjelper noen å gjøre den oppgaven bedre. Pent er valgfritt.</p>
+<p>Det meste av håndverket handler om merker og kanaler. Legg det viktigste på den mest nøyaktige kanalen, som regel posisjon. La persepsjonen gjøre jobben, så leseren slipper å tenke.</p>
+<p>Hvert steg, fra å rydde i data til å velge fargeskala, er en beslutning som former hva folk ser. Mitt eget solskinnskart viste meg at du kan villede uten å mene det.</p>
+<p>Ærlighet er ikke én regel. Å starte aksen på null kan skjule sannheten like lett som å kutte den. Det egentlige spørsmålet er alltid hvilken endring som betyr noe, og for hvem.</p>
+<p>Og mennesket er fortsatt med i loopen. De beste verktøyene, fra en radiologs volumvisualisering til en ingeniørs koblede visninger av en simulering, erstatter ikke skjønn. De gir det noe å arbeide med.</p>
+<p>Alberto Cairo sier det slik: et bilde sier mer enn tusen ord, hvis du kan lese det [<a class="cite" href="#ref-cairo-2019">Cairo 2019</a>]. Mye av dette feltet handler om å sørge for at flere kan det.</p>
+<h2 id="sources-and-further-reading">Kilder og videre lesning</h2>
+<p>Kildene er gruppert etter seksjonen der de først dukker opp. Hvis du bare skal lese én bok, bør det være Munzners. Selve kildelisten står på originalspråket.</p>
+<p><strong>Generelt</strong></p>
+<ul>
+<li id="ref-munzner-2014">Munzner, T. (2014). <em>Visualization Analysis and Design</em>. CRC Press. <a class="ref-link" href="https://doi.org/10.1201/b17511">doi.org/10.1201/b17511</a></li>
+<li id="ref-heer-2010">Heer, J., Bostock, M., &#x26; Ogievetsky, V. (2010). A tour through the visualization zoo. <em>Communications of the ACM</em>, 53(6), 59-67. <a class="ref-link" href="https://doi.org/10.1145/1743546.1743567">doi.org/10.1145/1743546.1743567</a></li>
+</ul>
+<p><strong>1. Hva visualisering er</strong></p>
+<ul>
+<li id="ref-anscombe-1973">Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, 27(1), 17-21. <a class="ref-link" href="https://doi.org/10.1080/00031305.1973.10478966">doi.org/10.1080/00031305.1973.10478966</a></li>
+<li id="ref-bertin-1967">Bertin, J. (1967). <em>Sémiologie graphique</em>. Gauthier-Villars. English translation: <em>Semiology of Graphics</em>, University of Wisconsin Press, 1983. <a class="ref-link" href="https://www.esri.com/en-us/esri-press/browse/semiology-of-graphics-diagrams-networks-maps">esri.com</a></li>
+<li id="ref-keim-2008">Keim, D., Andrienko, G., Fekete, J.-D., Görg, C., Kohlhammer, J., &#x26; Melançon, G. (2008). Visual analytics: Definition, process, and challenges. In <em>Information Visualization</em>, LNCS 4950, 154-175. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-3-540-70956-5_7">doi.org/10.1007/978-3-540-70956-5_7</a></li>
+<li id="ref-matejka-2017">Matejka, J., &#x26; Fitzmaurice, G. (2017). Same stats, different graphs: Generating datasets with varied appearance and identical statistics through simulated annealing. <em>Proceedings of CHI 2017</em>, 1290-1294. <a class="ref-link" href="https://doi.org/10.1145/3025453.3025912">doi.org/10.1145/3025453.3025912</a></li>
+<li id="ref-snow-1855">Snow, J. (1855). <em>On the Mode of Communication of Cholera</em> (2nd ed.). John Churchill. <a class="ref-link" href="https://archive.org/details/b28985266">archive.org</a></li>
+</ul>
+<p><strong>2. Fra data til bilde</strong></p>
+<ul>
+<li id="ref-cleveland-1984">Cleveland, W. S., &#x26; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association</em>, 79(387), 531-554. <a class="ref-link" href="https://doi.org/10.1080/01621459.1984.10478080">doi.org/10.1080/01621459.1984.10478080</a></li>
+<li id="ref-dos-santos-2004">dos Santos, S., &#x26; Brodlie, K. (2004). Gaining understanding of multivariate and multidimensional data through visualization. <em>Computers &#x26; Graphics</em>, 28(3), 311-325. <a class="ref-link" href="https://doi.org/10.1016/j.cag.2004.03.013">doi.org/10.1016/j.cag.2004.03.013</a></li>
+<li id="ref-kindlmann-2014">Kindlmann, G., &#x26; Scheidegger, C. (2014). An algebraic process for visualization design. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 20(12), 2181-2190. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2014.2346325">doi.org/10.1109/TVCG.2014.2346325</a></li>
+<li id="ref-tufte-1983">Tufte, E. R. (1983). <em>The Visual Display of Quantitative Information</em>. Graphics Press. 2nd edition 2001. <a class="ref-link" href="https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/">edwardtufte.com</a></li>
+</ul>
+<p><strong>3. Hvordan øynene og hjernen leser et diagram</strong></p>
+<ul>
+<li id="ref-franconeri-2021">Franconeri, S. L., Padilla, L. M., Shah, P., Zacks, J. M., &#x26; Hullman, J. (2021). The science of visual data communication: What works. <em>Psychological Science in the Public Interest</em>, 22(3), 110-161. <a class="ref-link" href="https://doi.org/10.1177/15291006211051956">doi.org/10.1177/15291006211051956</a></li>
+<li id="ref-kroupin-2025">Kroupin, I., Davis, H., Lopes, R., Konkle, T., &#x26; Muthukrishna, M. (2025). Visual illusions reveal wide range of cross-cultural differences in visual perception. Preprint, PsyArXiv. <a class="ref-link" href="https://doi.org/10.31234/osf.io/gxzcp_v3">doi.org/10.31234/osf.io/gxzcp_v3</a></li>
+<li id="ref-skau-2016">Skau, D., &#x26; Kosara, R. (2016). Arcs, angles, or areas: Individual data encodings in pie and donut charts. <em>Computer Graphics Forum</em>, 35(3), 121-130. <a class="ref-link" href="https://doi.org/10.1111/cgf.12888">doi.org/10.1111/cgf.12888</a></li>
+<li id="ref-wolfe-2019">Wolfe, J. M., &#x26; Utochkin, I. S. (2019). What is a preattentive feature? <em>Current Opinion in Psychology</em>, 29, 19-26. <a class="ref-link" href="https://doi.org/10.1016/j.copsyc.2018.11.005">doi.org/10.1016/j.copsyc.2018.11.005</a></li>
+</ul>
+<p><strong>4. Å velge riktig diagram</strong></p>
+<ul>
+<li id="ref-roberts-2016">Roberts, J. C., Headleand, C., &#x26; Ritsos, P. D. (2016). Sketching designs using the Five Design-Sheet methodology. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 22(1), 419-428. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2015.2467271">doi.org/10.1109/TVCG.2015.2467271</a></li>
+</ul>
+<p><strong>5. Ærlige og uærlige diagrammer</strong></p>
+<ul>
+<li id="ref-correll-2020">Correll, M., Bertini, E., &#x26; Franconeri, S. (2020). Truncating the y-axis: Threat or menace? <em>Proceedings of CHI 2020</em>. <a class="ref-link" href="https://doi.org/10.1145/3313831.3376222">doi.org/10.1145/3313831.3376222</a></li>
+<li id="ref-correll">Correll, M. An inconvenient graph. Essay on Medium. <a class="ref-link" href="https://mcorrell.medium.com/an-inconvenient-graph-addc218579e9">mcorrell.medium.com</a></li>
+<li id="ref-cpost-2021">Chicago Project on Security and Threats (2021). Deep, destructive and disturbing: What we know about today’s American insurrectionist movement. Briefing slides, University of Chicago, 6 August 2021. <a class="ref-link" href="https://d3qi0qp55mx5f5.cloudfront.net/cpost/i/docs/Pape_AmericanInsurrectionistMovement_2021-08-06.pdf">cpost.uchicago.edu</a></li>
+<li id="ref-pape-2021">Pape, R. A. (2021). 21 million Americans say Biden is ‘illegitimate’ and Trump should be restored by violence, survey finds. <em>The Conversation</em>, 23 September 2021. <a class="ref-link" href="https://theconversation.com/21-million-americans-say-biden-is-illegitimate-and-trump-should-be-restored-by-violence-survey-finds-168359">theconversation.com</a></li>
+</ul>
+<p><strong>6. Farge</strong></p>
+<ul>
+<li id="ref-cooper-2021">Cooper, P. S., Baillet, S., Maroun, R. E. K., &#x26; Chong, T. T.-J. (2021). Over the rainbow: Guidelines for meaningful use of colour maps in neurophysiology. <em>NeuroImage</em>, 245, 118628. <a class="ref-link" href="https://doi.org/10.1016/j.neuroimage.2021.118628">doi.org/10.1016/j.neuroimage.2021.118628</a></li>
+<li id="ref-kovesi-2015">Kovesi, P. (2015). Good colour maps: How to design them. arXiv:1509.03700. <a class="ref-link" href="https://arxiv.org/abs/1509.03700">arxiv.org/abs/1509.03700</a></li>
+<li id="ref-liu-2018">Liu, Y., &#x26; Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps. In <em>Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems</em>. <a class="ref-link" href="https://doi.org/10.1145/3173574.3174172">doi.org/10.1145/3173574.3174172</a></li>
+<li id="ref-ottosson-2020">Ottosson, B. (2020). A perceptual color space for image processing. Blog post, 23 December 2020. <a class="ref-link" href="https://bottosson.github.io/posts/oklab/">bottosson.github.io</a></li>
+<li id="ref-w3c-css-color-4">W3C (2026). CSS Color Module Level 4. Candidate Recommendation Draft, 7 December 2026. <a class="ref-link" href="https://www.w3.org/TR/css-color-4/">w3.org/TR/css-color-4</a></li>
+<li id="ref-hall-2017">Hall, M. (2017). No more rainbows! Blog post, Agile Scientific. <a class="ref-link" href="https://agilescientific.com/blog/2017/12/14/no-more-rainbows">agilescientific.com</a></li>
+<li id="ref-harrower-2003">Harrower, M., &#x26; Brewer, C. A. (2003). ColorBrewer.org: An online tool for selecting colour schemes for maps. <em>The Cartographic Journal</em>, 40(1), 27-37. <a class="ref-link" href="https://doi.org/10.1179/000870403235002042">doi.org/10.1179/000870403235002042</a></li>
+<li id="ref-van-der-walt-2015">van der Walt, S., &#x26; Smith, N. (2015). A better default colormap for Matplotlib. Talk at SciPy 2015. <a class="ref-link" href="https://bids.github.io/colormap/">bids.github.io</a></li>
+<li id="ref-ware-2023">Ware, C., Stone, M., &#x26; Szafir, D. A. (2023). Rainbow colormaps are not all bad. <em>IEEE Computer Graphics and Applications</em>. <a class="ref-link" href="https://doi.org/10.1109/MCG.2023.3246111">doi.org/10.1109/MCG.2023.3246111</a></li>
+</ul>
+<p><strong>7. Interaksjon</strong></p>
+<ul>
+<li id="ref-aisch-2017">Aisch, G. (2017). In defense of interactive graphics. Blog post, vis4.net. <a class="ref-link" href="https://www.vis4.net/blog/in-defense-of-interactive-graphics/">vis4.net</a></li>
+<li id="ref-heer-2012">Heer, J., &#x26; Shneiderman, B. (2012). Interactive dynamics for visual analysis. <em>Communications of the ACM</em>, 55(4), 45-54. <a class="ref-link" href="https://doi.org/10.1145/2133806.2133821">doi.org/10.1145/2133806.2133821</a></li>
+<li id="ref-shneiderman-1996">Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. <em>Proceedings of the IEEE Symposium on Visual Languages</em>, 336-343. <a class="ref-link" href="https://doi.org/10.1109/VL.1996.545307">doi.org/10.1109/VL.1996.545307</a></li>
+<li id="ref-tominski-2020">Tominski, C., &#x26; Schumann, H. (2020). <em>Interactive Visual Data Analysis</em>. CRC Press. <a class="ref-link" href="https://doi.org/10.1201/9781315152707">doi.org/10.1201/9781315152707</a></li>
+</ul>
+<p><strong>8. Nettverk og trær</strong></p>
+<ul>
+<li id="ref-henry-2007">Henry, N., Fekete, J.-D., &#x26; McGuffin, M. J. (2007). NodeTrix: A hybrid visualization of social networks. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 13(6), 1302-1309. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2007.70582">doi.org/10.1109/TVCG.2007.70582</a></li>
+<li id="ref-mcguffin-2010">McGuffin, M. J., &#x26; Robert, J.-M. (2010). Quantifying the space-efficiency of 2D graphical representations of trees. <em>Information Visualization</em>, 9(2), 115-140. <a class="ref-link" href="https://doi.org/10.1057/ivs.2009.4">doi.org/10.1057/ivs.2009.4</a></li>
+<li id="ref-reingold-1981">Reingold, E. M., &#x26; Tilford, J. S. (1981). Tidier drawings of trees. <em>IEEE Transactions on Software Engineering</em>, SE-7(2), 223-228. <a class="ref-link" href="https://doi.org/10.1109/TSE.1981.234519">doi.org/10.1109/TSE.1981.234519</a></li>
+<li id="ref-shneiderman-1992">Shneiderman, B. (1992). Tree visualization with tree-maps: 2-d space-filling approach. <em>ACM Transactions on Graphics</em>, 11(1), 92-99. <a class="ref-link" href="https://doi.org/10.1145/102377.115768">doi.org/10.1145/102377.115768</a></li>
+<li id="ref-schottler-2021">Schöttler, S., Yang, Y., Pfister, H., &#x26; Bach, B. (2021). Visualizing and interacting with geospatial networks: A survey and design space. <em>Computer Graphics Forum</em>, 40(6), 5-33. <a class="ref-link" href="https://doi.org/10.1111/cgf.14198">doi.org/10.1111/cgf.14198</a></li>
+<li id="ref-sugiyama-1981">Sugiyama, K., Tagawa, S., &#x26; Toda, M. (1981). Methods for visual understanding of hierarchical system structures. <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, 11(2), 109-125. <a class="ref-link" href="https://doi.org/10.1109/TSMC.1981.4308636">doi.org/10.1109/TSMC.1981.4308636</a></li>
+<li id="ref-xiao-2009">Xiao, N., &#x26; Chun, Y. (2009). Visualizing migration flows using kriskograms. <em>Cartography and Geographic Information Science</em>, 36(2), 183-191. <a class="ref-link" href="https://doi.org/10.1559/152304009788188763">doi.org/10.1559/152304009788188763</a></li>
+<li id="ref-van-wijk-1999">van Wijk, J. J., &#x26; van de Wetering, H. (1999). Cushion treemaps: Visualization of hierarchical information. <em>Proceedings of IEEE InfoVis ‘99</em>, 73-78. <a class="ref-link" href="https://doi.org/10.1109/INFVIS.1999.801860">doi.org/10.1109/INFVIS.1999.801860</a></li>
+</ul>
+<p><strong>9. Tid</strong></p>
+<ul>
+<li id="ref-aigner-2011">Aigner, W., Miksch, S., Schumann, H., &#x26; Tominski, C. (2011). <em>Visualization of Time-Oriented Data</em>. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-0-85729-079-3">doi.org/10.1007/978-0-85729-079-3</a></li>
+<li id="ref-hagerstrand-1970">Hägerstrand, T. (1970). What about people in regional science? <em>Papers of the Regional Science Association</em>, 24, 7-21. <a class="ref-link" href="https://doi.org/10.1007/BF01936872">doi.org/10.1007/BF01936872</a></li>
+<li id="ref-kapler-2004">Kapler, T., &#x26; Wright, W. (2004). GeoTime information visualization. <em>Proceedings of IEEE InfoVis 2004</em>, 25-32. <a class="ref-link" href="https://doi.org/10.1109/INFVIS.2004.27">doi.org/10.1109/INFVIS.2004.27</a></li>
+<li id="ref-maceachren-1995">MacEachren, A. M. (1995). <em>How Maps Work: Representation, Visualization, and Design</em>. Guilford Press. <a class="ref-link" href="https://www.guilford.com/books/How-Maps-Work/Alan-MacEachren/9781572300408">guilford.com</a></li>
+</ul>
+<p><strong>10. Kart</strong></p>
+<ul>
+<li id="ref-muth-2018">Muth, L. C. (2018). What to consider when creating choropleth maps. Blog post, Datawrapper. <a class="ref-link" href="https://www.datawrapper.de/blog/choroplethmaps">datawrapper.de</a></li>
+</ul>
+<p><strong>11. Visuell analyse</strong></p>
+<ul>
+<li id="ref-breiman-2001">Breiman, L. (2001). Statistical modeling: The two cultures. <em>Statistical Science</em>, 16(3), 199-231. <a class="ref-link" href="https://doi.org/10.1214/ss/1009213726">doi.org/10.1214/ss/1009213726</a></li>
+<li id="ref-doleisch-2003">Doleisch, H., Gasser, M., &#x26; Hauser, H. (2003). Interactive feature specification for focus+context visualization of complex simulation data. <em>Proceedings of VisSym ‘03</em>, 239-248. <a class="ref-link" href="https://doi.org/10.2312/VisSym/VisSym03/239-248">doi.org/10.2312/VisSym/VisSym03/239-248</a></li>
+<li id="ref-hauser-2002">Hauser, H., Ledermann, F., &#x26; Doleisch, H. (2002). Angular brushing of extended parallel coordinates. <em>Proceedings of IEEE InfoVis 2002</em>, 127-130. <a class="ref-link" href="https://doi.org/10.1109/INFVIS.2002.1173157">doi.org/10.1109/INFVIS.2002.1173157</a></li>
+<li id="ref-meuschke-2016">Meuschke, M., Köhler, B., Preim, U., Preim, B., &#x26; Lawonn, K. (2016). Semi-automatic vortex flow classification in 4D PC-MRI data of the aorta. <em>Computer Graphics Forum</em>, 35(3). <a href="https://doi.org/10.1111/cgf.12911">https://doi.org/10.1111/cgf.12911</a></li>
+<li id="ref-muigg-2008">Muigg, P., Kehrer, J., Oeltze, S., Piringer, H., Doleisch, H., Preim, B., &#x26; Hauser, H. (2008). A four-level focus+context approach to interactive visual analysis of temporal features in large scientific data. <em>Computer Graphics Forum</em>, 27(3), 775-782. <a class="ref-link" href="https://doi.org/10.1111/j.1467-8659.2008.01207.x">doi.org/10.1111/j.1467-8659.2008.01207.x</a></li>
+</ul>
+<p><strong>12. Mengder og tekst</strong></p>
+<ul>
+<li id="ref-alsallakh-2014">Alsallakh, B., Micallef, L., Aigner, W., Hauser, H., Miksch, S., &#x26; Rodgers, P. (2014). Visualizing sets and set-typed data: State-of-the-art and future challenges. <em>EuroVis State of the Art Reports</em>. <a class="ref-link" href="https://doi.org/10.2312/eurovisstar.20141170">doi.org/10.2312/eurovisstar.20141170</a></li>
+<li id="ref-dhont-2012">D’Hont, A., Denoeud, F., Aury, J.-M., et al. (2012). The banana (<em>Musa acuminata</em>) genome and the evolution of monocotyledonous plants. <em>Nature</em>, 488(7410), 213-217. <a class="ref-link" href="https://doi.org/10.1038/nature11241">doi.org/10.1038/nature11241</a></li>
+<li id="ref-hohman-2017">Hohman, F., Soni, S., Stewart, I., &#x26; Stasko, J. (2017). A viz of ice and fire: Exploring entertainment video using color and dialogue. <em>VIS4DH Workshop at IEEE VIS 2017</em>.</li>
+<li id="ref-kucher-2015">Kucher, K., &#x26; Kerren, A. (2015). Text visualization techniques: Taxonomy, visual survey, and community insights. <em>Proceedings of IEEE PacificVis 2015</em>, 117-121. The survey is browsable at textvis.lnu.se. <a class="ref-link" href="https://doi.org/10.1109/PACIFICVIS.2015.7156366">doi.org/10.1109/PACIFICVIS.2015.7156366</a></li>
+<li id="ref-lex-2014">Lex, A., Gehlenborg, N., Strobelt, H., Vuillemot, R., &#x26; Pfister, H. (2014). UpSet: Visualization of intersecting sets. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 20(12), 1983-1992. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2014.2346248">doi.org/10.1109/TVCG.2014.2346248</a></li>
+<li id="ref-van-ham-2009">van Ham, F., Wattenberg, M., &#x26; Viégas, F. B. (2009). Mapping text with phrase nets. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 15(6), 1169-1176. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2009.165">doi.org/10.1109/TVCG.2009.165</a></li>
+<li id="ref-wattenberg-2008">Wattenberg, M., &#x26; Viégas, F. B. (2008). The word tree, an interactive visual concordance. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 14(6), 1221-1228. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2008.172">doi.org/10.1109/TVCG.2008.172</a></li>
+</ul>
+<p><strong>13. Felt og volumer</strong></p>
+<ul>
+<li id="ref-kniss-2002">Kniss, J., Kindlmann, G., &#x26; Hansen, C. (2002). Multidimensional transfer functions for interactive volume rendering. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 8(3), 270-285. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2002.1021579">doi.org/10.1109/TVCG.2002.1021579</a></li>
+<li id="ref-levoy-1988">Levoy, M. (1988). Display of surfaces from volume data. <em>IEEE Computer Graphics and Applications</em>, 8(3), 29-37. <a class="ref-link" href="https://doi.org/10.1109/38.511">doi.org/10.1109/38.511</a></li>
+<li id="ref-lorensen-1987">Lorensen, W. E., &#x26; Cline, H. E. (1987). Marching cubes: A high resolution 3D surface construction algorithm. <em>SIGGRAPH ‘87, Computer Graphics</em>, 21(4), 163-169. <a class="ref-link" href="https://doi.org/10.1145/37402.37422">doi.org/10.1145/37402.37422</a></li>
+<li id="ref-marschner-1994">Marschner, S. R., &#x26; Lobb, R. J. (1994). An evaluation of reconstruction filters for volume rendering. <em>Proceedings of IEEE Visualization ‘94</em>, 100-107. <a class="ref-link" href="https://doi.org/10.1109/VISUAL.1994.346331">doi.org/10.1109/VISUAL.1994.346331</a></li>
+</ul>
+<p><strong>14. Strømning</strong></p>
+<ul>
+<li id="ref-cabral-1993">Cabral, B., &#x26; Leedom, L. C. (1993). Imaging vector fields using line integral convolution. <em>SIGGRAPH ‘93</em>, 263-270. <a class="ref-link" href="https://doi.org/10.1145/166117.166151">doi.org/10.1145/166117.166151</a></li>
+<li id="ref-jobard-1997">Jobard, B., &#x26; Lefer, W. (1997). Creating evenly-spaced streamlines of arbitrary density. <em>Visualization in Scientific Computing ‘97</em>, 43-55. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-3-7091-6876-9_5">doi.org/10.1007/978-3-7091-6876-9_5</a></li>
+<li id="ref-post-1993">Post, F. H., &#x26; van Walsum, T. (1993). Fluid flow visualization. In H. Hagen, H. Müller, &#x26; G. M. Nielson (Eds.), <em>Focus on Scientific Visualization</em>, 1-40. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-3-642-77165-1_1">doi.org/10.1007/978-3-642-77165-1_1</a></li>
+<li id="ref-van-wijk-1991">van Wijk, J. J. (1991). Spot noise: Texture synthesis for data visualization. <em>SIGGRAPH ‘91, Computer Graphics</em>, 25(4), 309-318. <a class="ref-link" href="https://doi.org/10.1145/127719.122751">doi.org/10.1145/127719.122751</a></li>
+<li id="ref-van-wijk-2002">van Wijk, J. J. (2002). Image based flow visualization. <em>ACM Transactions on Graphics</em>, 21(3), 745-754. <a class="ref-link" href="https://doi.org/10.1145/566654.566646">doi.org/10.1145/566654.566646</a></li>
+</ul>
+<p><strong>15. Å kommunisere med data</strong></p>
+<ul>
+<li id="ref-bateman-2010">Bateman, S., Mandryk, R. L., Gutwin, C., Genest, A., McDine, D., &#x26; Brooks, C. (2010). Useful junk? The effects of visual embellishment on comprehension and memorability of charts. <em>Proceedings of CHI 2010</em>, 2573-2582. <a class="ref-link" href="https://doi.org/10.1145/1753326.1753716">doi.org/10.1145/1753326.1753716</a></li>
+<li id="ref-blair-2024">Blair, C., Wang, X., &#x26; Perin, C. (2024). Quantifying emotional responses to immutable data characteristics and designer choices in data visualizations. <em>IEEE Transactions on Visualization and Computer Graphics</em>. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2024.3456361">doi.org/10.1109/TVCG.2024.3456361</a></li>
+<li id="ref-borkin-2013">Borkin, M. A., Vo, A. A., Bylinskii, Z., Isola, P., Sunkavalli, S., Oliva, A., &#x26; Pfister, H. (2013). What makes a visualization memorable? <em>IEEE Transactions on Visualization and Computer Graphics</em>, 19(12), 2306-2315. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2013.234">doi.org/10.1109/TVCG.2013.234</a></li>
+<li id="ref-borkin-2016">Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., &#x26; Oliva, A. (2016). Beyond memorability: Visualization recognition and recall. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 22(1), 519-528. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2015.2467732">doi.org/10.1109/TVCG.2015.2467732</a></li>
+<li id="ref-cleveland-1988">Cleveland, W. S., McGill, M. E., &#x26; McGill, R. (1988). The shape parameter of a two-variable graph. <em>Journal of the American Statistical Association</em>, 83(402), 289-300. <a class="ref-link" href="https://doi.org/10.1080/01621459.1988.10478598">doi.org/10.1080/01621459.1988.10478598</a></li>
+<li id="ref-doherty-2018">Doherty, K., &#x26; Doherty, G. (2018). Engagement in HCI: Conception, theory and measurement. <em>ACM Computing Surveys</em>, 51(5), 1-39. <a class="ref-link" href="https://doi.org/10.1145/3234149">doi.org/10.1145/3234149</a></li>
+<li id="ref-hullman-2011">Hullman, J., &#x26; Diakopoulos, N. (2011). Visualization rhetoric: Framing effects in narrative visualization. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 17(12), 2231-2240. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2011.255">doi.org/10.1109/TVCG.2011.255</a></li>
+<li id="ref-kennedy-2018">Kennedy, H., &#x26; Hill, R. L. (2018). The feeling of numbers: Emotions in everyday engagements with data and their visualisation. <em>Sociology</em>, 52(4), 830-848. <a class="ref-link" href="https://doi.org/10.1177/0038038516674675">doi.org/10.1177/0038038516674675</a></li>
+<li id="ref-kosara-2016">Kosara, R. (2016). Presentation-oriented visualization techniques. <em>IEEE Computer Graphics and Applications</em>, 36(1), 80-85. <a class="ref-link" href="https://doi.org/10.1109/MCG.2016.2">doi.org/10.1109/MCG.2016.2</a></li>
+<li id="ref-segel-2010">Segel, E., &#x26; Heer, J. (2010). Narrative visualization: Telling stories with data. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 16(6), 1139-1148. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2010.179">doi.org/10.1109/TVCG.2010.179</a></li>
+<li id="ref-talbot-2012">Talbot, J., Gerth, J., &#x26; Hanrahan, P. (2012). An empirical model of slope ratio comparisons. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 18(12), 2613-2620. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2012.196">doi.org/10.1109/TVCG.2012.196</a></li>
+<li id="ref-talbot-2010">Talbot, J., Lin, S., &#x26; Hanrahan, P. (2010). An extension of Wilkinson’s algorithm for positioning tick labels on axes. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 16(6), 1036-1043. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2010.130">doi.org/10.1109/TVCG.2010.130</a></li>
+</ul>
+<p><strong>16. Usikkerhet</strong></p>
+<ul>
+<li id="ref-hullman-2020">Hullman, J. (2020). Why authors don’t visualize uncertainty. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 26(1), 130-139. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2019.2934287">doi.org/10.1109/TVCG.2019.2934287</a></li>
+<li id="ref-liu-2019">Liu, L., Padilla, L., Creem-Regehr, S. H., &#x26; House, D. H. (2019). Visualizing uncertain tropical cyclone predictions using representative samples from ensembles of forecast tracks. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 25(1), 882-891. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2018.2865193">doi.org/10.1109/TVCG.2018.2865193</a></li>
+<li id="ref-newman-2012">Newman, G. E., &#x26; Scholl, B. J. (2012). Bar graphs depicting averages are perceptually misinterpreted: The within-the-bar bias. <em>Psychonomic Bulletin &#x26; Review</em>, 19(4), 601-607. <a class="ref-link" href="https://doi.org/10.3758/s13423-012-0247-5">doi.org/10.3758/s13423-012-0247-5</a></li>
+<li id="ref-potter-2012">Potter, K., Rosen, P., &#x26; Johnson, C. R. (2012). From quantification to visualization: A taxonomy of uncertainty visualization approaches. In <em>Uncertainty Quantification in Scientific Computing</em>, IFIP AICT 377, 226-249. Springer. <a class="ref-link" href="https://doi.org/10.1007/978-3-642-32677-6_15">doi.org/10.1007/978-3-642-32677-6_15</a></li>
+<li id="ref-weiskopf-2022">Weiskopf, D. (2022). Uncertainty visualization: Concepts, methods, and applications in biological data visualization. <em>Frontiers in Bioinformatics</em>, 2, 793819. <a class="ref-link" href="https://doi.org/10.3389/fbinf.2022.793819">doi.org/10.3389/fbinf.2022.793819</a></li>
+</ul>
+<p><strong>17. Hvordan vet du at en visualisering fungerer?</strong></p>
+<ul>
+<li id="ref-munzner-2009">Munzner, T. (2009). A nested model for visualization design and validation. <em>IEEE Transactions on Visualization and Computer Graphics</em>, 15(6), 921-928. <a class="ref-link" href="https://doi.org/10.1109/TVCG.2009.111">doi.org/10.1109/TVCG.2009.111</a></li>
+</ul>
+<p><strong>18. Tilgjengelighet</strong></p>
+<ul>
+<li id="ref-elavsky-2022">Elavsky, F., Bennett, C., &#x26; Moritz, D. (2022). How accessible is my visualization? Evaluating visualization accessibility with Chartability. <em>Computer Graphics Forum</em>, 41(3), 57-70. <a class="ref-link" href="https://doi.org/10.1111/cgf.14522">doi.org/10.1111/cgf.14522</a></li>
+<li id="ref-geere-2022">Geere, D. (2022). A record-breaking heatwave, a colony ship, a moment of freedom. Newsletter, 20 July 2022. <a class="ref-link" href="https://buttondown.com/duncangeere/archive/a-record-breaking-heatwave-a-colony-ship-a-moment">buttondown.com</a></li>
+<li id="ref-microsoft-2016">Microsoft (2016). <em>Inclusive Microsoft Design</em> toolkit manual. <a class="ref-link" href="https://download.microsoft.com/download/b/0/d/b0d4bf87-09ce-4417-8f28-d60703d672ed/inclusive_toolkit_manual_final.pdf">microsoft.com</a></li>
+<li id="ref-who">World Health Organization. Disability and health. Fact sheet. <a class="ref-link" href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health">who.int</a></li>
+<li id="ref-w3c-2023">W3C (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. <a class="ref-link" href="https://www.w3.org/TR/WCAG22/">w3.org</a></li>
+</ul>
+<p><strong>19. Hva jeg tok med meg</strong></p>
+<ul>
+<li id="ref-cairo-2019">Cairo, A. (2019). <em>How Charts Lie: Getting Smarter about Visual Information</em>. W. W. Norton. <a class="ref-link" href="https://wwnorton.com/books/9781324001560">wwnorton.com</a></li>
+</ul>
+<p><strong>Et notat om eksemplene</strong></p>
+<p>Mange av eksemplene i denne artikkelen ble brukt i visualiseringskursene jeg tok under masteren. Originalkildene er oppgitt over der jeg har klart å spore dem. Eventuelle feil i gjenfortellingen er mine.</p>

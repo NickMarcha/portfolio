@@ -33,6 +33,7 @@ const siteDescription = t('siteDescription', lang);
 			</div>
 			<div class="home-block home-block-intro">
 				<p class="intro">{siteDescription}</p>
+				<p class="translation-note">{t('translationNote', lang)}</p>
 			</div>
 			<div class="projects-grid">
 				{projectData.map((project, i) => {
@@ -42,11 +43,11 @@ const siteDescription = t('siteDescription', lang);
 						{/* The Seeing data article sits third in the grid, among the projects. */}
 						{i === 2 && (
 							<ProjectCard
-								title="Seeing data"
+								title={t('articleSeeingDataTitle', lang)}
 								description={t('articleSeeingDataCard', lang)}
 								image={getCardThumbBySlug('seeing-data')!}
 								placeholder={getCardPlaceholderBySlug('seeing-data')}
-								href="/articles/seeing-data/"
+								href={withLang('/articles/seeing-data/', lang)}
 								slug="seeing-data"
 								tags={[17, 13, 39]}
 								lang={lang}
@@ -88,6 +89,11 @@ const siteDescription = t('siteDescription', lang);
 	}
 	.title-row h1 {
 		margin: 0;
+	}
+	.translation-note {
+		margin: 0.75em 0 0;
+		font-size: 0.85em;
+		color: var(--text-muted);
 	}
 	.intro {
 		margin: 0;
