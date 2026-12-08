@@ -165,6 +165,10 @@ const { title, description, image, placeholder, href, slug, pixelArt = false, us
 	.project-card :global(.tag-list-wrapper[data-expanded="true"] .tag-list) {
 		flex-wrap: wrap;
 	}
+	/* Anchors the tags TagList hides for not fitting. */
+	.project-card :global(.tag-list) {
+		position: relative;
+	}
 	.project-card :global(.tag-list li) {
 		flex-shrink: 0;
 	}
