@@ -66,7 +66,7 @@
   "4.1": {
     "title": "En feltguide i miniatyrer",
     "caption": "Ett lite eksempel for hvert diagram i feltguiden nedenfor. Hvert av dem er et valg av merke og kanaler for en bestemt form på dataene: hvor mange nøkler, hvor mange verdier, og om de er ordnet.",
-    "credit": "Inndeling etter Munzner 2014. Palmer Penguins-data fra Horst, Hill og Gorman (CC0). Temperatur: NASA GISTEMP v4 (offentlig eiendom). Dataene i strømgrafen er syntetiske."
+    "credit": "Inndeling etter Munzner 2014. Palmer Penguins-data fra Horst, Hill og Gorman (CC0). Temperatur: NASA GISTEMP v4 (offentlig eiendom). Dataene i streamgraphen (strømgrafen) er syntetiske."
   },
   "4.2": {
     "title": "En linje mellom kategorier finner opp en trend",
@@ -80,8 +80,8 @@
   },
   "5.1": {
     "title": "Flytte grunnlinjen",
-    "caption": "De samme to tallene, 6 millioner påmeldinger mot et mål på 7 millioner. Jo høyere aksen starter, jo større ser forskjellen ut. Løgnfaktoren sammenligner forskjellen stolpene viser, med den virkelige.",
-    "credit": "Eksempel fra Franconeri et al. 2021. Løgnfaktor etter Tufte 1983."
+    "caption": "De samme to tallene, 6 millioner påmeldinger mot et mål på 7 millioner. Jo høyere aksen starter, jo større ser forskjellen ut. Lie factor (løgnfaktor) sammenligner forskjellen stolpene viser, med den virkelige.",
+    "credit": "Eksempel fra Franconeri et al. 2021. Lie factor etter Tufte 1983."
   },
   "5.2": {
     "title": "Ærlig om null, uærlig om endringen",
@@ -119,13 +119,13 @@
     "credit": "Oppdiktede data. Paletter: ColorBrewer, Harrower og Brewer 2003. Simulering: Machado, Oliveira og Fernandes 2009, full alvorlighetsgrad. Forskjellen er CIEDE2000, der 1 er omtrent ett knapt merkbart steg."
   },
   "7.1": {
-    "title": "Oversikt, zoom og filtrering, detaljer ved behov",
+    "title": "Overview, zoom and filter, details on demand",
     "caption": "Først alle de 342 målte pingvinene, så filtrert etter art eller øy, så detaljene om én fugl. Med “Keep axes fixed” slått av hopper aksene for å passe til det som er igjen, og det samme punktet havner et nytt sted hver gang.",
     "credit": "Data: Palmer Penguins, Gorman, Williams og Fraser 2014, via Horst, Hill og Gorman 2020 (CC0). Mantra: Shneiderman 1996."
   },
   "7.2": {
     "title": "Hvem spiller med hvem",
-    "caption": "En gjenoppbygging av akkorddiagrammet fra min tredje programmeringsoppgave, uten plakatrutenettet som sto ved siden av. Hver bue er en skuespiller, hvert bånd et par skuespillere som har spilt i samme filmer blant IMDBs best rangerte filmer fra 2000 til 2020.",
+    "caption": "En gjenoppbygging av chord-diagrammet fra min tredje programmeringsoppgave, uten plakatrutenettet som sto ved siden av. Hver bue er en skuespiller, hvert bånd et par skuespillere som har spilt i samme filmer blant IMDBs best rangerte filmer fra 2000 til 2020.",
     "credit": "Eget arbeid, oppgave 3 i INF252. Data: IMDB top 1000 movies, samlet av Harshit Shankhdhar på Kaggle (CC0). Fargene er forenklet fra originalen, som ga hver skuespiller sin egen fargetone."
   },
   "7.3": {
@@ -134,18 +134,18 @@
     "credit": "Data: Palmer Penguins, Gorman, Williams og Fraser 2014, via Horst, Hill og Gorman 2020 (CC0). Begreper: Munzner 2014."
   },
   "7.4": {
-    "title": "Brushing og koblede visninger",
+    "title": "Brushing (markering) og koblede visninger",
     "caption": "Tre visninger av de samme 342 pingvinene, som hver viser to målinger. Et utvalg i én visning lyser opp de samme fuglene i de to andre, og en gruppe som overlapper i én visning, kan skille seg ut i en annen.",
     "credit": "Data: Palmer Penguins, Gorman, Williams og Fraser 2014, via Horst, Hill og Gorman 2020 (CC0)."
   },
   "7.5": {
-    "title": "Fokus pluss kontekst",
+    "title": "Focus plus context",
     "caption": "Karbondioksid i lufta på Mauna Loa, én verdi per måned siden 1958. Den tynne stripen viser hele måleserien; vinduet i den velger utsnittet det store diagrammet viser. Zoomet inn på noen få år ser du årssyklusen når planter på den nordlige halvkule tar opp CO₂ hver sommer; stripen holder den lange stigningen i syne.",
     "credit": "Data: NOAA Global Monitoring Laboratory og Scripps Institution of Oceanography (C. D. Keeling), månedlig gjennomsnitt av CO₂ på Mauna Loa, gml.noaa.gov/ccgg/trends, fritt tilgjengelig for allmennheten. Mønster etter det klassiske D3-eksempelet focus + context (Bostock)."
   },
   "8.1": {
     "title": "Les Misérables som prikker og streker",
-    "caption": "Personer i Victor Hugos roman, koblet når de opptrer i samme kapittel. En kraftbasert layout trekker koblede personer mot hverandre, og gruppene danner seg av seg selv.",
+    "caption": "Personer i Victor Hugos roman, koblet når de opptrer i samme kapittel. En force-directed layout (kraftstyrt oppsett) trekker koblede personer mot hverandre, og gruppene danner seg av seg selv.",
     "credit": "Data: nettverket av felles opptredener i Les Misérables fra D. E. Knuth, The Stanford GraphBase (1993), via vega-datasets. Layout: d3-force."
   },
   "8.2": {
@@ -165,11 +165,11 @@
   },
   "8.5": {
     "title": "Én mappe, tegnet på fem måter",
-    "caption": "Et lite nettstedsprosjekt: tre mapper, noen undermapper og femten filer, med størrelse i kilobyte. Tegnet som innrykk, et ryddig node-lenke-tre (tidy tree), et trekart, et istappdiagram (icicle) og et sunburst-diagram. Dataene endrer seg aldri; det du lett kan se, gjør det."
+    "caption": "Et lite nettstedsprosjekt: tre mapper, noen undermapper og femten filer, med størrelse i kilobyte. Tegnet som innrykk, et tidy tree (ryddig node-lenke-tre), et treemap (trekart), et icicle plot (istappdiagram) og et sunburst-diagram. Dataene endrer seg aldri; det du lett kan se, gjør det."
   },
   "8.6": {
-    "title": "Flate og puteskyggede trekart",
-    "caption": "Et oppdiktet spillprosjekt med noen hundre filer i mapper opptil fire nivåer dypt, som et trekart uten rammer mellom nivåene. Flatt er rektanglene en mosaikk, og mappene er usynlige. Med puteskyggelegging legger hvert nivå til en rygg i overflaten, så filer i samme mappe buler ut sammen, og mappekonturene trer fram som folder.",
+    "title": "Flate treemaps og cushion treemaps",
+    "caption": "Et oppdiktet spillprosjekt med noen hundre filer i mapper opptil fire nivåer dypt, som et treemap (trekart) uten rammer mellom nivåene. Flatt er rektanglene en mosaikk, og mappene er usynlige. Med cushion shading (puteskyggelegging) legger hvert nivå til en rygg i overflaten, så filer i samme mappe buler ut sammen, og mappekonturene trer fram som folder.",
     "credit": "Skyggelegging etter van Wijk og van de Wetering 1999."
   },
   "9.1": {
@@ -208,18 +208,18 @@
   },
   "11.1": {
     "title": "Fire nøstede løkker i interaktiv visuell analyse",
-    "caption": "Hver løkke starter og slutter i “Show”. Den innerste løkken er rask og enkel; hver ytre løkke tar lengre tid og når lenger, og det den gir, kommer tilbake for å bli vist og markert igjen.",
+    "caption": "Hver løkke starter og slutter i “Show”. Den innerste løkken er rask og enkel; hver ytre løkke tar lengre tid og når lenger, og det den gir, kommer tilbake til visning og brushing (markering) igjen.",
     "credit": "Nivåer etter Muigg et al. 2008. Tegning etter diagrammet med nøstede løkker i forelesningene om visuell analyse fra Helwig Hausers gruppe ved Universitetet i Bergen."
   },
   "11.2": {
-    "title": "Vis og marker",
-    "caption": "Nivå én i interaktiv visuell analyse. Å markere verdier i histogrammet (brushing) og se hvor de forekommer i kjølekappen, er lokalisering av egenskaper.",
+    "title": "Visning og brushing",
+    "caption": "Nivå én i interaktiv visuell analyse. Å bruke brushing (markering) på verdier i histogrammet og se hvor de forekommer i kjølekappen, er feature localization (lokalisering av trekk).",
     "credit": "Syntetiske data: en oppdiktet 2D-erstatning for motorens kjølekappe som brukes i kurset, ikke simuleringsresultater. Nivåer etter Muigg et al. 2008."
   },
   "11.3": {
-    "title": "Kombinere markeringer",
+    "title": "Kombinere brushing-utvalg",
     "caption": "Nivå to. Varm OG langsom står igjen med stedene der kjølevæsken står stille bak hver sylinder og varmes opp. Bytt B til temperaturgradienten, en egenskap avledet fra dataene, for en smakebit av nivå tre.",
-    "credit": "Syntetiske data: en oppdiktet 2D-erstatning for motorens kjølekappe, ikke simuleringsresultater. Nivåer etter Muigg et al. 2008; markeringslogikk etter Doleisch, Gasser og Hauser 2003."
+    "credit": "Syntetiske data: en oppdiktet 2D-erstatning for motorens kjølekappe, ikke simuleringsresultater. Nivåer etter Muigg et al. 2008; brushing-logikk etter Doleisch, Gasser og Hauser 2003."
   },
   "11.4": {
     "title": "AVOCLA, et verktøy på nivå fire",
@@ -242,7 +242,7 @@
     "credit": "Tekst: Lewis Carroll, Alice’s Adventures in Wonderland (1865), Project Gutenberg eBook #11, offentlig eiendom."
   },
   "12.4": {
-    "title": "Et ordtre",
+    "title": "Et word tree",
     "caption": "Hver frase i Alice’s Adventures in Wonderland som følger det valgte ordet, slått sammen der frasene begynner likt. Større tekst betyr at flere fraser går den veien. Bare de vanligste grenene er tegnet.",
     "credit": "Tekst: Lewis Carroll, Alice’s Adventures in Wonderland, Project Gutenberg eBook #11, offentlig eiendom. Teknikk etter Wattenberg og Viégas 2008."
   },
@@ -263,7 +263,7 @@
   },
   "13.4": {
     "title": "Redigere en overføringsfunksjon",
-    "caption": "Overføringsfunksjonen bestemmer hvor ugjennomsiktig hver tetthet er. Hev en topp, så dukker det materialet opp; senk den, så går strålen rett gjennom. Maksimal intensitet og gjennomsnitt ser helt bort fra den.",
+    "caption": "Overføringsfunksjonen bestemmer hvor ugjennomsiktig hver tetthet er. Hev en topp, så dukker det materialet opp; senk den, så går strålen rett gjennom. Maximum intensity projection (maksimumsintensitetsprojeksjon) og gjennomsnitt ser helt bort fra den.",
     "credit": "Det samme syntetiske fantomet som i Figur 13.1. Strålekasting etter Levoy 1988."
   },
   "14.1": {
@@ -276,16 +276,16 @@
   },
   "14.3": {
     "title": "Piler mot tekstur",
-    "caption": "Den samme strømningen, to virvler i en svak vind, tegnet som et pinnsvin av piler og som linjeintegralkonvolusjon (LIC). Pilene viser retning, men etterlater hull; teksturen viser hver virvel, men ikke hvilken vei strømningen går langs en stripe.",
+    "caption": "Den samme strømningen, to virvler i en svak vind, tegnet som piler i et hedgehog plot (pinnsvinplott) og som line integral convolution (LIC). Pilene viser retning, men etterlater hull; teksturen viser hver virvel, men ikke hvilken vei strømningen går langs en stripe.",
     "credit": "LIC etter Cabral og Leedom 1993."
   },
   "14.4": {
-    "title": "Bildebasert strømningsvisualisering, fra kilden",
+    "title": "Image-based flow visualization, fra kilden",
     "caption": "Jarke van Wijks side om IBFV har artikkelen, eksempelkode i C og korte animasjoner av én strømning tegnet som spot noise, LIC, partikler, strømlinjer, tidslinjer og topologi, alle laget med samme metode.",
     "credit": "van Wijk 2002. Lenket til, ikke gjengitt."
   },
   "15.1": {
-    "title": "Banking til 45 grader",
+    "title": "Banking to 45 degrees",
     "caption": "Tjue år med månedlige CO₂-målinger fra Mauna Loa. Når diagrammet er skalert slik at det typiske linjestykket ligger på 45 grader, kommer formen på årssyklusen fram: CO₂ faller raskt hver sommer og klatrer sakte tilbake.",
     "credit": "Data: månedlig gjennomsnitt av CO₂ på Mauna Loa, Xin Lan, NOAA Global Monitoring Laboratory (gml.noaa.gov/ccgg/trends), og Ralph Keeling, Scripps Institution of Oceanography; fritt tilgjengelige data fra amerikanske myndigheter. Metode etter Cleveland, McGill og McGill 1988."
   },
@@ -300,7 +300,7 @@
     "credit": "Beskrevet, ikke gjengitt. Følg lenkene for å se originalene."
   },
   "15.4": {
-    "title": "Fra forfatterstyrt til leserstyrt",
+    "title": "Fra author-driven til reader-driven",
     "caption": "Segel og Heer plasserer datahistorier på et spekter. Tre vanlige strukturer ligger midt imellom, og hver blander en fast sti lagt av forfatteren med rom for leseren til å utforske.",
     "credit": "Etter Segel og Heer 2010."
   },
@@ -319,18 +319,18 @@
     "credit": "Syntetiske data, ingen ekte storm eller kart. Feilstolpedemo etter Newman og Scholl 2012; baner etter Liu et al. 2019."
   },
   "16.4": {
-    "title": "Ikonmatriser",
+    "title": "Icon arrays",
     "caption": "En risiko på 3 av 100, tegnet som 100 personer der 3 er markert. Når du sammenligner to risikoer, villeder ulike totaler, mens samme total lar deg telle.",
     "credit": "Råd fra Franconeri et al. 2021."
   },
   "17.1": {
-    "title": "Munzners nøstede modell",
+    "title": "Munzners nested model",
     "caption": "Fire nivåer, hvert inne i det forrige. Hvert nivå har sin egen trussel og sine egne kontroller, under utviklingen og etterpå. En feil på et ytre nivå gjør alt innenfor ubrukelig, uansett hvor godt de indre nivåene er gjort.",
     "credit": "Etter Munzner 2009."
   },
   "17.2": {
     "title": "Oslo on Two Wheels",
-    "caption": "Tittelskjermen til datahistorien gruppen min laget om Oslos bysykler. Åpne den og vurder den selv opp mot den nøstede modellen.",
+    "caption": "Tittelskjermen til datahistorien gruppen min laget om Oslos bysykler. Åpne den og vurder den selv opp mot nested model.",
     "credit": "Gruppeprosjekt i INF252 ved Universitetet i Bergen. Bakgrunnskart © OpenStreetMap contributors © CARTO."
   },
   "18.1": {

@@ -80,8 +80,8 @@
 	},
 	"5.1": {
 		"title": "Mover la línea base",
-		"caption": "Los mismos dos números, 6 millones de inscripciones frente a un objetivo de 7 millones. Cuanto más arriba empieza el eje, más grande parece la diferencia. El factor de mentira compara la diferencia que muestran las barras con la real.",
-		"credit": "Ejemplo de Franconeri et al. 2021. Factor de mentira según Tufte 1983."
+		"caption": "Los mismos dos números, 6 millones de inscripciones frente a un objetivo de 7 millones. Cuanto más arriba empieza el eje, más grande parece la diferencia. El lie factor (factor de mentira) compara la diferencia que muestran las barras con la real.",
+		"credit": "Ejemplo de Franconeri et al. 2021. Lie factor según Tufte 1983."
 	},
 	"5.2": {
 		"title": "Honesto con el cero, deshonesto con el cambio",
@@ -119,13 +119,13 @@
 		"credit": "Datos inventados. Paletas: ColorBrewer, Harrower y Brewer 2003. Simulación: Machado, Oliveira y Fernandes 2009, severidad máxima. La diferencia es CIEDE2000, donde 1 es aproximadamente un paso apenas perceptible."
 	},
 	"7.1": {
-		"title": "Vista general, zoom y filtro, detalles a demanda",
+		"title": "Overview, zoom and filter, details on demand (vista general, zoom y filtro, detalles bajo demanda)",
 		"caption": "Primero los 342 pingüinos medidos, luego filtrados por especie o isla, luego los detalles de un ave. Con “Keep axes fixed” desactivado, los ejes saltan para ajustarse a lo que queda, y el mismo punto acaba en otro sitio cada vez.",
 		"credit": "Datos: Palmer Penguins, Gorman, Williams y Fraser 2014, vía Horst, Hill y Gorman 2020 (CC0). Mantra: Shneiderman 1996."
 	},
 	"7.2": {
 		"title": "Quién actúa con quién",
-		"caption": "Una reconstrucción del diagrama de cuerdas de mi tercer ejercicio de programación, sin la cuadrícula de pósteres que tenía al lado. Cada arco es un actor, y cada cinta, una pareja de actores que comparten películas entre las mejor valoradas de IMDB de 2000 a 2020.",
+		"caption": "Una reconstrucción del chord diagram (diagrama de cuerdas) de mi tercer ejercicio de programación, sin la cuadrícula de pósteres que tenía al lado. Cada arco es un actor, y cada cinta, una pareja de actores que comparten películas entre las mejor valoradas de IMDB de 2000 a 2020.",
 		"credit": "Trabajo propio, ejercicio 3 de INF252. Datos: IMDB top 1000 movies, recopilado por Harshit Shankhdhar en Kaggle (CC0). Colores simplificados respecto al original, que daba a cada actor su propio tono."
 	},
 	"7.3": {
@@ -134,18 +134,18 @@
 		"credit": "Datos: Palmer Penguins, Gorman, Williams y Fraser 2014, vía Horst, Hill y Gorman 2020 (CC0). Términos: Munzner 2014."
 	},
 	"7.4": {
-		"title": "Brushing y vistas enlazadas",
+		"title": "Brushing and linking (selección y vistas enlazadas)",
 		"caption": "Tres vistas de los mismos 342 pingüinos, cada una con dos medidas. Una selección en una vista ilumina las mismas aves en las otras dos, y un grupo que se solapa en una vista puede quedar aparte en otra.",
 		"credit": "Datos: Palmer Penguins, Gorman, Williams y Fraser 2014, vía Horst, Hill y Gorman 2020 (CC0)."
 	},
 	"7.5": {
-		"title": "Foco más contexto",
+		"title": "Focus+context (foco y contexto)",
 		"caption": "Dióxido de carbono en el aire de Mauna Loa, un valor por mes desde 1958. La franja delgada muestra todo el registro; la ventana sobre ella elige el tramo que muestra el gráfico grande. Con el zoom en unos pocos años, ves el ciclo anual a medida que las plantas del hemisferio norte absorben CO₂ cada verano; la franja mantiene a la vista la larga subida.",
 		"credit": "Datos: NOAA Global Monitoring Laboratory y Scripps Institution of Oceanography (C. D. Keeling), media mensual de CO₂ en Mauna Loa, gml.noaa.gov/ccgg/trends, de libre acceso para el público. Patrón basado en el clásico ejemplo de D3 focus + context (Bostock)."
 	},
 	"8.1": {
 		"title": "Les Misérables como puntos y líneas",
-		"caption": "Personajes de la novela de Victor Hugo, enlazados cuando aparecen en el mismo capítulo. Una disposición dirigida por fuerzas acerca a los personajes enlazados, y los grupos se forman solos.",
+		"caption": "Personajes de la novela de Victor Hugo, enlazados cuando aparecen en el mismo capítulo. Un force-directed layout (disposición dirigida por fuerzas) acerca a los personajes enlazados, y los grupos se forman solos.",
 		"credit": "Datos: red de coapariciones de Les Misérables de D. E. Knuth, The Stanford GraphBase (1993), vía vega-datasets. Disposición: d3-force."
 	},
 	"8.2": {
@@ -165,11 +165,11 @@
 	},
 	"8.5": {
 		"title": "Una carpeta, dibujada de cinco maneras",
-		"caption": "Un pequeño proyecto de sitio web: tres carpetas, algunas subcarpetas y quince archivos, con su tamaño en kilobytes. Dibujado como sangría, un árbol nodo-enlace ordenado (tidy tree), un mapa de árbol, un diagrama de carámbanos (icicle) y un sunburst. Los datos nunca cambian; lo que puedes ver con facilidad, sí."
+		"caption": "Un pequeño proyecto de sitio web: tres carpetas, algunas subcarpetas y quince archivos, con su tamaño en kilobytes. Dibujado como sangría, un tidy tree (árbol ordenado de nodos y enlaces), un treemap (mapa de árbol), un icicle plot (diagrama de carámbano) y un sunburst (diagrama solar). Los datos nunca cambian; lo que puedes ver con facilidad, sí."
 	},
 	"8.6": {
-		"title": "Mapas de árbol planos y acolchados",
-		"caption": "Un proyecto de videojuego inventado con unos cientos de archivos en carpetas de hasta cuatro niveles de profundidad, como mapa de árbol sin bordes entre niveles. En plano, los rectángulos son un mosaico y las carpetas son invisibles. Con sombreado de cojín, cada nivel añade un relieve a la superficie, así que los archivos de una misma carpeta se abomban juntos y los contornos de las carpetas aparecen como pliegues.",
+		"title": "Treemaps planos y cushion treemaps (acolchados)",
+		"caption": "Un proyecto de videojuego inventado con unos cientos de archivos en carpetas de hasta cuatro niveles de profundidad, como treemap sin bordes entre niveles. En plano, los rectángulos son un mosaico y las carpetas son invisibles. Con sombreado de cojín, cada nivel añade un relieve a la superficie, así que los archivos de una misma carpeta se abomban juntos y los contornos de las carpetas aparecen como pliegues.",
 		"credit": "Sombreado basado en van Wijk y van de Wetering 1999."
 	},
 	"9.1": {
@@ -208,12 +208,12 @@
 	},
 	"11.1": {
 		"title": "Cuatro bucles anidados del análisis visual interactivo",
-		"caption": "Cada bucle empieza y termina en “Show”. El bucle interior es rápido y sencillo; cada bucle exterior tarda más y llega más lejos, y lo que produce vuelve para mostrarse y seleccionarse de nuevo.",
+		"caption": "Cada bucle empieza y termina en “Show”. El bucle interior es rápido y sencillo; cada bucle exterior tarda más y llega más lejos, y lo que produce vuelve para mostrarse y pasar de nuevo por el brushing.",
 		"credit": "Niveles basados en Muigg et al. 2008. Dibujo basado en el diagrama de bucles anidados de las clases de analítica visual del grupo de Helwig Hauser en la Universidad de Bergen."
 	},
 	"11.2": {
-		"title": "Mostrar y seleccionar",
-		"caption": "Nivel uno del análisis visual interactivo. Seleccionar valores en el histograma (brushing) y ver dónde aparecen en la camisa de refrigeración es localización de características.",
+		"title": "Mostrar y hacer brushing",
+		"caption": "Nivel uno del análisis visual interactivo. Hacer brushing (selección) sobre valores del histograma y ver dónde aparecen en la camisa de refrigeración es feature localization (localización de características).",
 		"credit": "Datos sintéticos: un sustituto 2D inventado de la camisa de refrigeración del motor usada en el curso, no resultados de una simulación. Niveles basados en Muigg et al. 2008."
 	},
 	"11.3": {
@@ -242,7 +242,7 @@
 		"credit": "Texto: Lewis Carroll, Alice’s Adventures in Wonderland (1865), Project Gutenberg eBook #11, dominio público."
 	},
 	"12.4": {
-		"title": "Un árbol de palabras",
+		"title": "Un word tree (árbol de palabras)",
 		"caption": "Cada frase de Alice’s Adventures in Wonderland que sigue a la palabra elegida, fusionadas donde las frases empiezan igual. Un texto más grande significa que más frases siguen ese camino. Solo se dibujan las ramas más comunes.",
 		"credit": "Texto: Lewis Carroll, Alice’s Adventures in Wonderland, Project Gutenberg eBook #11, dominio público. Técnica basada en Wattenberg y Viégas 2008."
 	},
@@ -263,7 +263,7 @@
 	},
 	"13.4": {
 		"title": "Editar una función de transferencia",
-		"caption": "La función de transferencia decide lo opaca que es cada densidad. Sube un pico y ese material aparece; bájalo y el rayo pasa de largo. La intensidad máxima y el promedio la ignoran por completo.",
+		"caption": "La función de transferencia decide lo opaca que es cada densidad. Sube un pico y ese material aparece; bájalo y el rayo pasa de largo. La maximum intensity projection (proyección de máxima intensidad) y el promedio la ignoran por completo.",
 		"credit": "El mismo fantoma sintético que en la Figura 13.1. Lanzamiento de rayos (ray casting) basado en Levoy 1988."
 	},
 	"14.1": {
@@ -276,7 +276,7 @@
 	},
 	"14.3": {
 		"title": "Flechas frente a textura",
-		"caption": "El mismo flujo, dos vórtices en un viento suave, dibujado como un erizo de flechas y como convolución integral de línea (LIC). Las flechas muestran la dirección pero dejan huecos; la textura muestra cada remolino, pero no en qué sentido va el flujo a lo largo de una estela.",
+		"caption": "El mismo flujo, dos vórtices en un viento suave, dibujado como un hedgehog plot (gráfico de erizo) de flechas y como convolución integral de línea (LIC). Las flechas muestran la dirección pero dejan huecos; la textura muestra cada remolino, pero no en qué sentido va el flujo a lo largo de una estela.",
 		"credit": "LIC basada en Cabral y Leedom 1993."
 	},
 	"14.4": {
@@ -285,7 +285,7 @@
 		"credit": "van Wijk 2002. Enlazado, no reproducido."
 	},
 	"15.1": {
-		"title": "Banking a 45 grados",
+		"title": "Banking to 45 degrees (inclinar a 45 grados)",
 		"caption": "Veinte años de mediciones mensuales de CO₂ en Mauna Loa. Con la proporción ajustada para que el segmento típico de la línea quede a 45 grados, se ve la forma del ciclo anual: el CO₂ baja rápido cada verano y vuelve a subir despacio.",
 		"credit": "Datos: media mensual de CO₂ en Mauna Loa, Xin Lan, NOAA Global Monitoring Laboratory (gml.noaa.gov/ccgg/trends), y Ralph Keeling, Scripps Institution of Oceanography; datos del gobierno de EE. UU. de libre acceso. Método basado en Cleveland, McGill y McGill 1988."
 	},
@@ -300,7 +300,7 @@
 		"credit": "Descritos, no reproducidos. Sigue los enlaces para ver los originales."
 	},
 	"15.4": {
-		"title": "De guiado por el autor a guiado por el lector",
+		"title": "De author-driven a reader-driven (de guiado por el autor a guiado por el lector)",
 		"caption": "Segel y Heer sitúan las historias de datos en un espectro. Tres estructuras comunes quedan en medio, y cada una mezcla un recorrido fijo marcado por el autor con margen para que el lector explore.",
 		"credit": "Basado en Segel y Heer 2010."
 	},
@@ -324,13 +324,13 @@
 		"credit": "Consejo de Franconeri et al. 2021."
 	},
 	"17.1": {
-		"title": "El modelo anidado de Munzner",
+		"title": "El nested model (modelo anidado) de Munzner",
 		"caption": "Cuatro niveles, cada uno dentro del anterior. Cada nivel tiene su propia amenaza y sus propias comprobaciones, durante el desarrollo y después. Un error en un nivel exterior inutiliza todo lo que hay dentro, por bien hechos que estén los niveles interiores.",
 		"credit": "Basado en Munzner 2009."
 	},
 	"17.2": {
 		"title": "Oslo on Two Wheels",
-		"caption": "La pantalla de título de la historia de datos que construyó mi equipo sobre las bicicletas compartidas de Oslo. Ábrela y júzgala tú mismo con el modelo anidado.",
+		"caption": "La pantalla de título de la historia de datos que construyó mi equipo sobre las bicicletas compartidas de Oslo. Ábrela y júzgala tú mismo con el nested model (modelo anidado).",
 		"credit": "Proyecto de equipo para INF252 en la Universidad de Bergen. Mapa base © OpenStreetMap contributors © CARTO."
 	},
 	"18.1": {
