@@ -9,7 +9,7 @@ import { GlobalSearch, SearchCommandTrigger } from '../../components/SearchComma
 import ProjectCard from '../../components/ProjectCard.astro';
 import { projectData } from '../../data/projectData';
 import { getProjectContent, t, withLang } from '../../i18n';
-import { getProjectCardPlaceholder, getProjectCardThumb } from '../../data/projectImages';
+import { getCardPlaceholderBySlug, getCardThumbBySlug, getProjectCardPlaceholder, getProjectCardThumb } from '../../data/projectImages';
 import WatermarkBackground from '../../components/WatermarkBackground.astro';
 
 const lang = 'es';
@@ -35,9 +35,23 @@ const siteDescription = t('siteDescription', lang);
 				<p class="intro">{siteDescription}</p>
 			</div>
 			<div class="projects-grid">
-				{projectData.map((project) => {
+				{projectData.map((project, i) => {
 					const content = getProjectContent(project.slug, lang);
 					return (
+						<>
+						{/* The Seeing data article sits third in the grid, among the projects. */}
+						{i === 2 && (
+							<ProjectCard
+								title="Seeing data"
+								description={t('articleSeeingDataCard', lang)}
+								image={getCardThumbBySlug('seeing-data')!}
+								placeholder={getCardPlaceholderBySlug('seeing-data')}
+								href="/articles/seeing-data/"
+								slug="seeing-data"
+								tags={[17, 13, 39]}
+								lang={lang}
+							/>
+						)}
 						<ProjectCard
 							title={content?.shortTitle ?? project.slug}
 							description={content?.shortDescription ?? ''}
@@ -50,6 +64,7 @@ const siteDescription = t('siteDescription', lang);
 							tags={project.tags}
 							lang={lang}
 						/>
+						</>
 					);
 				})}
 			</div>

@@ -25,5 +25,6 @@
   "reportIssue": "Rapporter et problem med denne siden",
   "articles": "Artikler",
   "articleSeeingDataDescription": "Hva visualisering er og hvordan det fungerer, fra stolpediagrammer og fargeskalaer til volumvisualisering og strømning. Basert på kursarbeidet mitt ved Universitetet i Bergen.",
-  "inEnglish": "på engelsk"
+  "inEnglish": "på engelsk",
+  "articleSeeingDataCard": "Artikkel (på engelsk): en lettfattelig guide til visualisering, med interaktive figurer."
 }

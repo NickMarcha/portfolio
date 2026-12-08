@@ -25,5 +25,6 @@
   "reportIssue": "Report an issue with this site",
   "articles": "Articles",
   "articleSeeingDataDescription": "What visualization is and how it works, from bar charts and color scales to volume rendering and flow. Based on my course work at the University of Bergen.",
-  "inEnglish": "in English"
+  "inEnglish": "in English",
+  "articleSeeingDataCard": "Article: a plain-language guide to visualization, with interactive figures."
 }

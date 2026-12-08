@@ -49,12 +49,21 @@ export function getProjectCardImage(project: IProjectData): string {
  * icon, which should stay crisp.
  */
 export function getProjectCardThumb(project: IProjectData): string {
-	return thumbFiles[`../assets/images/thumbs/${project.slug}.webp`]?.default.src ?? getProjectCardImage(project);
+	return getCardThumbBySlug(project.slug) ?? getProjectCardImage(project);
+}
+
+/** Card thumbnail by slug, also for cards that aren't projects (the article card). */
+export function getCardThumbBySlug(slug: string): string | undefined {
+	return thumbFiles[`../assets/images/thumbs/${slug}.webp`]?.default.src;
 }
 
 /** ThumbHash (base64) of the card image; ProjectCard decodes it into a blurred preview. */
 export function getProjectCardPlaceholder(project: IProjectData): string | undefined {
-	return (cardThumbHashes as Record<string, string>)[project.slug];
+	return getCardPlaceholderBySlug(project.slug);
+}
+
+export function getCardPlaceholderBySlug(slug: string): string | undefined {
+	return (cardThumbHashes as Record<string, string>)[slug];
 }
 
 export function resolveCarouselItemSrc(src: string): string {

@@ -28,6 +28,7 @@ const CARDS = {
 	badlands: "src/assets/images/Wxuam7W.png",
 	"school-assignments": "src/assets/images/9gFfLAO.png",
 	"raffle-dashboard": "public/images/raffle/raffle-pagea.webp",
+	"seeing-data": "src/assets/images/seeing-data.png",
 };
 
 fs.mkdirSync(outDir, { recursive: true });

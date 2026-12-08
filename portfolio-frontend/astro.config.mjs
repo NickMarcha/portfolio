@@ -19,7 +19,7 @@ export default defineConfig({
 		mdx(),
 		react(),
 		// Articles stay out of the sitemap while they're unlisted drafts.
-		sitemap({ filter: (page) => !page.includes('/articles/') }),
+		sitemap(),
 	],
 	vite: {
 		plugins: [tailwindcss()],
