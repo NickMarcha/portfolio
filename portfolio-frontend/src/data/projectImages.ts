@@ -17,6 +17,7 @@ import thumbXvYLPXT from "../assets/images/thumbs/xvYLPXT.webp";
 import thumbUgyJk8U from "../assets/images/thumbs/UgyJk8U.webp";
 import thumbWxuam7W from "../assets/images/thumbs/Wxuam7W.webp";
 import thumb9gFfLAO from "../assets/images/thumbs/9gFfLAO.webp";
+import thumbRaffle from "../assets/images/thumbs/raffle-dashboard.webp";
 
 const projectCardAssets: Record<string, ImageMetadata> = {
 	bio: iconMe,
@@ -59,6 +60,7 @@ const projectCardThumbs: Record<string, ImageMetadata> = {
 	games: thumbUgyJk8U,
 	badlands: thumbWxuam7W,
 	"school-assignments": thumb9gFfLAO,
+	"raffle-dashboard": thumbRaffle,
 };
 
 export function getProjectCardThumb(project: IProjectData): string {
