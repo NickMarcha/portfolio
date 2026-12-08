@@ -177,11 +177,11 @@
 	},
 	"6.3": {
 		"heading": "Why the rainbow scale is a problem",
-		"what": "The Nova Scotia sea floor map",
-		"status": "LINK",
-		"interactive": "",
-		"data": "Find the original source if you want to mention it",
-		"credit": ""
+		"what": "Liu and Heer triplet task: pick the colour closer to a reference, scored per colormap",
+		"status": "OWN",
+		"interactive": "Yes",
+		"data": "None",
+		"credit": "After Liu and Heer 2018"
 	},
 	"6.4": {
 		"heading": "Color blindness",
