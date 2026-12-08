@@ -189,9 +189,11 @@ hr {
 	.share-button,
 	.language-toggle,
 	.github-button,
-	.theme-toggle {
+	.theme-toggle,
+	.toc-button {
 		transition: opacity 0.2s;
 	}
+	body[data-side-buttons-hidden] .toc-button,
 	body[data-side-buttons-hidden] .share-button,
 	body[data-side-buttons-hidden] .language-toggle,
 	body[data-side-buttons-hidden] .github-button,
@@ -200,6 +202,7 @@ hr {
 		pointer-events: none;
 	}
 	/* First tap after unhide passes through to content underneath */
+	body[data-side-buttons-ignore-first] .toc-button,
 	body[data-side-buttons-ignore-first] .share-button,
 	body[data-side-buttons-ignore-first] .language-toggle,
 	body[data-side-buttons-ignore-first] .github-button,

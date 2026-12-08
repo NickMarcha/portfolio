@@ -507,3 +507,107 @@ details.viz-table th.num {
 		margin: 1.5em -4px;
 	}
 }
+
+/* ---------- Contents button and sheet (narrow screens) ---------- */
+
+.toc-button {
+	position: fixed;
+	bottom: 1.5rem;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	/* Fits between Share (left) and Theme (right) on a 360px phone. */
+	max-width: min(calc(100vw - 16.5rem), 260px);
+	padding: 0.5rem 0.9rem;
+	background: var(--surface);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	box-shadow: var(--shadow);
+	font: inherit;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+.toc-button svg {
+	flex: none;
+}
+.toc-button-label {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.toc-button:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+@media (min-width: 1240px) {
+	.toc-button {
+		display: none;
+	}
+}
+
+.toc-sheet {
+	margin: auto auto 0;
+	width: min(100%, 560px);
+	max-width: 100%;
+	max-height: 75vh;
+	padding: 0;
+	border: 1px solid var(--border);
+	border-bottom: none;
+	border-radius: 14px 14px 0 0;
+	background: var(--surface);
+	color: var(--text);
+	box-shadow: var(--shadow);
+}
+.toc-sheet::backdrop {
+	background: rgb(0 0 0 / 0.35);
+}
+.toc-sheet-head {
+	position: sticky;
+	top: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px 8px;
+	background: var(--surface);
+	border-bottom: 1px solid var(--border);
+}
+.toc-sheet .toc-title {
+	margin: 0;
+	font-weight: 700;
+}
+.toc-sheet-close {
+	width: 36px;
+	height: 36px;
+	border: none;
+	background: none;
+	color: var(--text);
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+}
+.toc-sheet ol {
+	list-style: none;
+	margin: 0;
+	padding: 6px 0 calc(12px + env(safe-area-inset-bottom));
+}
+.toc-sheet a {
+	display: block;
+	padding: 10px 16px;
+	border-left: 3px solid transparent;
+	color: var(--text);
+	text-decoration: none;
+	font-size: 16px;
+}
+.toc-sheet a[aria-current='true'] {
+	border-left-color: var(--primary);
+	background: var(--primary-soft);
+	font-weight: 700;
+}
+.toc-sheet a:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: -2px;
+}
