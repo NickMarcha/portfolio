@@ -152,19 +152,6 @@
 	margin-bottom: 0.75em;
 }
 
-.ai-note {
-	margin: 0 0 2.5em;
-	padding: 12px 16px;
-	border: 1px solid var(--border);
-	border-left: 3px solid var(--primary);
-	border-radius: 8px;
-	background: var(--surface);
-	font-size: 16px;
-	color: var(--text);
-}
-.article .ai-note p {
-	margin: 0;
-}
 
 .article h2 {
 	font-size: 1.7em;

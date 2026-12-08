@@ -42,13 +42,6 @@ const sections = [...articleHtml.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]
 				<header class="article-header">
 					<a class="back-link" href="/">← Nick Marcha · Projects</a>
 					<h1>{title}</h1>
-					<aside class="ai-note" aria-label="About this article">
-						<p>
-							A note before you start: this article was written with heavy help from AI. The content comes
-							from my own course work, notes and experience in visualization at the University of Bergen,
-							and I mainly made it as a reference for myself to come back to.
-						</p>
-					</aside>
 				</header>
 				<article set:html={body} />
 			</main>
