@@ -12,22 +12,19 @@ import {
 	scaleSequential,
 	extent,
 	select,
-	type GeoOrthographicProjection,
+	type GeoProjection,
 } from 'd3';
 import { feature } from 'topojson-client';
+import type { GeometryCollection, Topology } from 'topojson-specification';
 
 import worldAtlas from 'world-atlas/countries-110m.json';
 
 import type { Visit } from '@/lib/adminVisit';
 import { aggregateVisitsToPoints, clusterInScreenSpace, type GeoPoint } from '@/lib/visitsGeo';
 
-const topology = worldAtlas as {
-	type: string;
-	objects: { countries: { type: string; geometries: unknown[] } };
-	arcs: unknown[];
-};
+const topology = worldAtlas as unknown as Topology<{ countries: GeometryCollection }>;
 
-const landFeature = feature(topology as Parameters<typeof feature>[0], topology.objects.countries);
+const landFeature = feature(topology, topology.objects.countries);
 
 const BASE_SCALE_DIV = 4.2;
 const MIN_SCALE_MULT = 0.55;
@@ -36,7 +33,7 @@ const COLOR_LOW = '#e8e4e0';
 const COLOR_HIGH = '#6b4540';
 
 function pointOnFrontHemisphere(
-	projection: GeoOrthographicProjection,
+	projection: GeoProjection,
 	lon: number,
 	lat: number,
 	cx: number,
@@ -51,7 +48,7 @@ function pointOnFrontHemisphere(
 export default function AdminVisitGlobe(_props: { visits: Visit[] }) {
 	const wrapRef = React.useRef<HTMLDivElement>(null);
 	const svgRef = React.useRef<SVGSVGElement>(null);
-	const projectionRef = React.useRef<GeoOrthographicProjection | null>(null);
+	const projectionRef = React.useRef<GeoProjection | null>(null);
 	const baseScaleRef = React.useRef(200);
 	const sizeRef = React.useRef({ width: 400, height: 360 });
 	const pointsRef = React.useRef<GeoPoint[]>([]);

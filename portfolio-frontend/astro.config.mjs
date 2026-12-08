@@ -18,11 +18,12 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		react(),
-		// Articles stay out of the sitemap while they're unlisted drafts.
 		sitemap(),
 	],
 	vite: {
-		plugins: [tailwindcss()],
+		// Cast: @tailwindcss/vite and Astro bundle different Vite versions, whose Plugin types
+		// differ only on paper.
+		plugins: [/** @type {any} */ (tailwindcss())],
 		resolve: {
 			dedupe: ['react', 'react-dom'],
 		},

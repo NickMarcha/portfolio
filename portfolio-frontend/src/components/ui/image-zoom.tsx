@@ -46,9 +46,8 @@ function ZoomContentFill({
 		<>
 			<div style={containerStyle}>
 				{img &&
-					React.cloneElement(img, {
-						...img.props,
-						style: { ...img.props.style, ...imgStyle },
+					React.cloneElement(img as React.ReactElement<{ style?: React.CSSProperties }>, {
+						style: { ...(img.props as { style?: React.CSSProperties }).style, ...imgStyle },
 					})}
 			</div>
 			{buttonUnzoom}
