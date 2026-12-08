@@ -130,6 +130,22 @@
 	line-height: 1.65;
 }
 
+.back-link {
+	display: inline-block;
+	margin-bottom: 1.2em;
+	font-size: 15px;
+	color: var(--text-muted);
+	text-decoration: none;
+}
+.back-link:hover {
+	color: var(--text);
+	text-decoration: underline;
+}
+.back-link:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
 .article-header h1 {
 	font-size: 2.4em;
 	line-height: 1.15;
@@ -146,7 +162,7 @@
 	font-size: 16px;
 	color: var(--text);
 }
-.ai-note p {
+.article .ai-note p {
 	margin: 0;
 }
 

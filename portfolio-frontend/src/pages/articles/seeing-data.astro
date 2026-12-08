@@ -22,7 +22,7 @@ const sections = [...articleHtml.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} lang="en" />
+		<BaseHead title={title} description={description} image={{ src: '/articles/seeing-data/og.png' }} lang="en" />
 		<!-- Unlisted draft: reachable by link, kept out of search engines. -->
 		<meta name="robots" content="noindex, nofollow" />
 	</head>
@@ -40,6 +40,7 @@ const sections = [...articleHtml.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]
 			</nav>
 			<main class="article">
 				<header class="article-header">
+					<a class="back-link" href="/">← Nick Marcha · Projects</a>
 					<h1>{title}</h1>
 					<aside class="ai-note" aria-label="About this article">
 						<p>
