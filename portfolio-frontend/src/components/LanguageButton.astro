@@ -10,7 +10,7 @@ const translatePath = useTranslatedPath(currentLang);
 const basePath = getPathWithoutLocale(url);
 ---
 <div id="language-toggle" class="language-toggle">
-	<button type="button" class="language-toggle-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+	<button type="button" class="language-toggle-btn" aria-haspopup="listbox" aria-expanded="false" aria-label={`Language: ${localeLabels[currentLang]}`}>
 		<span class="language-label">{localeLabels[currentLang]}</span>
 	</button>
 	<ul class="language-menu" role="listbox" aria-label="Language selection">

@@ -71,15 +71,15 @@ export const projectData: IProjectData[] = [
 	},
 	{
 		slug: "raffle-dashboard",
-		short: { image: "https://github.com/NickMarcha/RaffleDashboard/blob/main/documentation/images/RafflePageA.PNG?raw=true" },
+		short: { image: "/images/raffle/raffle-pagea.webp" },
 		long: {
 			descriptionComponent: "RaffleDashboard",
 			carouselItems: [
-				{ type: "image", src: "https://github.com/NickMarcha/RaffleDashboard/blob/main/documentation/images/RafflePageA.PNG?raw=true" },
-				{ type: "image", src: "https://github.com/NickMarcha/RaffleDashboard/blob/main/documentation/images/HomePage.PNG?raw=true" },
-				{ type: "image", src: "https://github.com/NickMarcha/RaffleDashboard/blob/main/documentation/images/HistoryPage.PNG?raw=true" },
-				{ type: "image", src: "https://github.com/NickMarcha/RaffleDashboard/blob/main/documentation/images/Stats.PNG?raw=true" },
-				{ type: "image", src: "https://github.com/NickMarcha/RaffleDashboard/blob/main/documentation/images/RafflePageB.PNG?raw=true" },
+				{ type: "image", src: "/images/raffle/raffle-pagea.webp" },
+				{ type: "image", src: "/images/raffle/home-page.webp" },
+				{ type: "image", src: "/images/raffle/history-page.webp" },
+				{ type: "image", src: "/images/raffle/stats.webp" },
+				{ type: "image", src: "/images/raffle/raffle-pageb.webp" },
 			],
 		},
 		tags: [11, 12, 24, 25, 26, 27],
