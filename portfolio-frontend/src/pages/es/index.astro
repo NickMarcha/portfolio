@@ -11,6 +11,7 @@ import { projectData } from '../../data/projectData';
 import { getProjectContent, t, withLang } from '../../i18n';
 import { getCardPlaceholderBySlug, getCardThumbBySlug, getProjectCardPlaceholder, getProjectCardThumb } from '../../data/projectImages';
 import WatermarkBackground from '../../components/WatermarkBackground.astro';
+import HomeHeader from '../../components/HomeHeader.astro';
 
 const lang = 'es';
 const siteTitle = t('siteTitle', lang);
@@ -25,15 +26,12 @@ const siteDescription = t('siteDescription', lang);
 	<body>
 		<WatermarkBackground />
 		<main>
+			<HomeHeader lang={lang} />
 			<div class="title-row">
 				<div class="home-block home-block-title">
-					<h1>{t('projects', lang)}</h1>
+					<h2 data-i18n-key="projects">{t('projects', lang)}</h2>
 				</div>
 				<SearchCommandTrigger lang={lang} client:load />
-			</div>
-			<div class="home-block home-block-intro">
-				<p class="intro">{siteDescription}</p>
-				<p class="translation-note">{t('translationNote', lang)}</p>
 			</div>
 			<div class="projects-grid">
 				{projectData.map((project, i) => {
@@ -87,21 +85,20 @@ const siteDescription = t('siteDescription', lang);
 		gap: 0.75rem;
 		margin: 0 0 1em 0;
 	}
-	.title-row h1 {
+	.title-row h2 {
 		margin: 0;
+		font-size: 1.5em;
 	}
-	.translation-note {
-		margin: 0.75em 0 0;
-		font-size: 0.85em;
-		color: var(--text-muted);
-	}
-	.intro {
+	.title-row .home-block-title {
 		margin: 0;
-		color: var(--text-muted);
+		min-width: 0;
+	}
+	.title-row :global(button) {
+		flex-shrink: 0;
 	}
 	.projects-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
 		gap: 1.5em;
 	}
 </style>

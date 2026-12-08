@@ -1,0 +1,56 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props {
+	lang: Locale;
+}
+
+const { lang } = Astro.props;
+// Same CV choice as the footer: Norwegian on /no, English otherwise.
+const cvHref = lang === 'no' ? '/cv/Nicolas-Marchant-Mjos-CV-no.pdf' : '/cv/Nicolas-Marchant-Mjos-CV-en.pdf';
+const translationNote = t('translationNote', lang);
+---
+
+<header class="home-block home-header">
+	<h1>Nicolas Marchant Mjøs</h1>
+	<p class="home-header-line" data-i18n-key="siteDescription">{t('siteDescription', lang)}</p>
+	<p class="home-header-links">
+		<a href={cvHref} target="_blank" rel="noopener">{t('footerCv', lang)}</a>
+		<span aria-hidden="true">·</span>
+		<a href="mailto:nicolasmmjoes@outlook.com">nicolasmmjoes@outlook.com</a>
+		<span aria-hidden="true">·</span>
+		<a href="https://github.com/NickMarcha" target="_blank" rel="noopener noreferrer">GitHub</a>
+	</p>
+	{translationNote && <p class="home-header-note">{translationNote}</p>}
+</header>
+
+<style>
+	.home-header {
+		margin-bottom: 1.5em;
+	}
+	.home-header h1 {
+		font-size: 1.75em;
+		margin: 0 0 0.35em 0;
+	}
+	.home-header-line {
+		margin: 0 0 0.5em 0;
+	}
+	.home-header-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25em 0.6em;
+		margin: 0;
+		font-size: 0.9em;
+	}
+	.home-header-links a {
+		overflow-wrap: anywhere;
+	}
+	.home-header-links span {
+		color: var(--text-muted);
+	}
+	.home-header-note {
+		margin: 0.75em 0 0;
+		font-size: 0.85em;
+		color: var(--text-muted);
+	}
+</style>

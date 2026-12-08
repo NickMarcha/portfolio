@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react"
 import {
 	Carousel,
+	type CarouselApi,
 	CarouselContent,
 	CarouselItem,
 	CarouselNext,
@@ -22,7 +24,7 @@ function CarouselMedia({ item }: { item: CarouselItemType }) {
 						src={item.src}
 						alt=""
 						loading="lazy"
-						className="w-full h-auto object-contain"
+						className="block mx-auto w-auto max-w-full h-auto max-h-[70vh] object-contain"
 					/>
 				</ImageZoom>
 			</div>
@@ -57,15 +59,45 @@ function CarouselMedia({ item }: { item: CarouselItemType }) {
 	)
 }
 
+/**
+ * Embla lays the slides out in one flex row, so by default the row is as tall as the
+ * tallest slide and a short screenshot sits above a big empty gap. Slides align to the
+ * top instead, and the viewport takes the height of the slide on screen.
+ */
+function useFollowSlideHeight(api: CarouselApi | undefined) {
+	useEffect(() => {
+		if (!api) return
+		const viewport = api.rootNode()
+		const update = () => {
+			const slide = api.slideNodes()[api.selectedScrollSnap()]
+			if (slide) viewport.style.height = `${slide.offsetHeight}px`
+		}
+		update()
+		api.on("select", update)
+		api.on("reInit", update)
+		// Images load lazily and captions rewrap on resize, so slide heights change later.
+		const ro = new ResizeObserver(update)
+		for (const slide of api.slideNodes()) ro.observe(slide)
+		return () => {
+			api.off("select", update)
+			api.off("reInit", update)
+			ro.disconnect()
+		}
+	}, [api])
+}
+
 export function ProjectImageCarousel({ items, projectSlug }: ProjectImageCarouselProps) {
 	const showControls = items.length > 1
+	const [api, setApi] = useState<CarouselApi>()
+	useFollowSlideHeight(api)
 
 	return (
 		<Carousel
 			opts={{ loop: showControls, align: "start" }}
+			setApi={setApi}
 			className="w-full px-14 max-md:px-0 flex max-md:flex-col max-md:gap-2"
 		>
-			<CarouselContent className="-ml-0">
+			<CarouselContent className="-ml-0 items-start">
 				{items.map((item, index) => (
 					<CarouselItem key={item.type === "youtube" ? item.videoId : `${item.src}-${index}`} className="pl-0 basis-full">
 						<div className="space-y-2">

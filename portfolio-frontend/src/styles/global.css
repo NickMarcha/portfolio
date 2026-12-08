@@ -181,7 +181,8 @@ hr {
 
 @media (max-width: 720px) {
 	body { font-size: 18px; }
-	main { padding: 1em; }
+	/* 16px side gutter; main is border-box (Tailwind preflight), so the padding is the gutter. */
+	main { max-width: 100%; padding: 1em 16px; }
 }
 
 /* Side buttons (language, theme, GitHub, share): hide on mobile after 3s idle */
