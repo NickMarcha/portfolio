@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import {
 	Carousel,
 	type CarouselApi,
@@ -9,22 +9,34 @@ import {
 } from "@/components/ui/carousel"
 import { ImageZoom } from "@/components/ui/image-zoom"
 import type { CarouselItem as CarouselItemType } from "@/data/projectData"
+import { cn } from "@/lib/utils"
 
 interface ProjectImageCarouselProps {
 	items: (CarouselItemType & { caption?: string })[]
 	projectSlug?: string
 }
 
-function CarouselMedia({ item }: { item: CarouselItemType }) {
+function CarouselMedia({ item, eager }: { item: CarouselItemType; eager: boolean }) {
 	if (item.type === "image") {
+		const { width, height } = item
+		const sized = Boolean(width && height)
 		return (
 			<div className="overflow-hidden rounded-lg">
 				<ImageZoom>
 					<img
 						src={item.src}
 						alt=""
-						loading="lazy"
-						className="block mx-auto w-auto max-w-full h-auto max-h-[70vh] object-contain"
+						width={width}
+						height={height}
+						loading={eager ? "eager" : "lazy"}
+						// With a known size the box is right before the image arrives: at most its own
+						// width, the column width, or the width that makes it 70vh tall.
+						style={sized ? { aspectRatio: `${width} / ${height}`, maxWidth: `min(100%, calc(70vh * ${width} / ${height}))` } : undefined}
+						className={
+							sized
+								? "block mx-auto h-auto object-contain"
+								: "block mx-auto w-auto max-w-full h-auto max-h-[70vh] object-contain"
+						}
 					/>
 				</ImageZoom>
 			</div>
@@ -64,7 +76,7 @@ function CarouselMedia({ item }: { item: CarouselItemType }) {
  * tallest slide and a short screenshot sits above a big empty gap. Slides align to the
  * top instead, and the viewport takes the height of the slide on screen.
  */
-function useFollowSlideHeight(api: CarouselApi | undefined) {
+function useFollowSlideHeight(api: CarouselApi | undefined, onMeasured: () => void) {
 	useEffect(() => {
 		if (!api) return
 		const viewport = api.rootNode()
@@ -73,6 +85,7 @@ function useFollowSlideHeight(api: CarouselApi | undefined) {
 			if (slide) viewport.style.height = `${slide.offsetHeight}px`
 		}
 		update()
+		onMeasured()
 		api.on("select", update)
 		api.on("reInit", update)
 		// Images load lazily and captions rewrap on resize, so slide heights change later.
@@ -83,13 +96,17 @@ function useFollowSlideHeight(api: CarouselApi | undefined) {
 			api.off("reInit", update)
 			ro.disconnect()
 		}
-	}, [api])
+	}, [api, onMeasured])
 }
 
 export function ProjectImageCarousel({ items, projectSlug }: ProjectImageCarouselProps) {
 	const showControls = items.length > 1
 	const [api, setApi] = useState<CarouselApi>()
-	useFollowSlideHeight(api)
+	// Until the viewport has been given the first slide's height, the other slides are
+	// collapsed so they can't make the server-rendered row taller than the first slide.
+	const [measured, setMeasured] = useState(false)
+	const onMeasured = useCallback(() => setMeasured(true), [])
+	useFollowSlideHeight(api, onMeasured)
 
 	return (
 		<Carousel
@@ -99,9 +116,12 @@ export function ProjectImageCarousel({ items, projectSlug }: ProjectImageCarouse
 		>
 			<CarouselContent className="-ml-0 items-start">
 				{items.map((item, index) => (
-					<CarouselItem key={item.type === "youtube" ? item.videoId : `${item.src}-${index}`} className="pl-0 basis-full">
+					<CarouselItem
+						key={item.type === "youtube" ? item.videoId : `${item.src}-${index}`}
+						className={cn("pl-0 basis-full", index > 0 && !measured && "max-h-0 overflow-hidden")}
+					>
 						<div className="space-y-2">
-							<CarouselMedia item={item} />
+							<CarouselMedia item={item} eager={index === 0} />
 							{item.caption && (
 								<p
 									className="text-sm text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:opacity-80"

@@ -118,7 +118,7 @@ function SearchCommand({
 	const handleSelectProject = useCallback(
 		(slug: string) => {
 			onOpenChange(false);
-			window.location.href = withLang(`/projects/${slug}`, lang);
+			window.location.href = withLang(`/projects/${slug}/`, lang);
 		},
 		[lang, onOpenChange],
 	);

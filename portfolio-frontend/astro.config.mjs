@@ -10,6 +10,8 @@ import { defineConfig, passthroughImageService } from 'astro/config';
 export default defineConfig({
 	site: 'https://portfolio.nickmarcha.com',
 	base: '/',
+	// GitHub Pages redirects /projects/bio to /projects/bio/, so links use the slash form.
+	trailingSlash: 'always',
 	i18n: {
 		defaultLocale: 'en',
 		locales: ['en', 'no', 'es'],

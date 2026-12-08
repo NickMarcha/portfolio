@@ -43,6 +43,7 @@ Monorepo: Astro frontend (static, GitHub Pages) + Node/Express backend (Docker, 
 - **Page structure**: `index.astro` (en), `no/index.astro`, `es/index.astro`; `projects/[slug].astro` (en), `no/projects/[slug].astro`, `es/projects/[slug].astro`. Blog at `/blog` (en only).
 - **Config**: `astro.config.mjs` has `i18n: { defaultLocale: 'en', locales: ['en','no','es'], routing: { prefixDefaultLocale: false } }`.
 - **Helpers**: `getLangFromUrl(url)` (from pathname), `getPathWithoutLocale(url)`, `useTranslatedPath(lang)`, `withLang(path, lang)`, `t(key, lang)`, `getProjectContent(slug, lang)`.
+- **Trailing slashes**: `trailingSlash: 'always'` in `astro.config.mjs`. Internal page links end in `/` (`/projects/bio/`, `/docs/bachelor/`); GitHub Pages redirects the slashless form. `withLang`/`useTranslatedPath` add the slash; file links (`.pdf`, images) don't get one.
 - **Content**: `src/i18n/ui/*.json` (UI strings), `src/i18n/projects/*.json` (per-project: shortTitle, shortDescription, longTitle, body, carouselCaptions). Missing `body` falls back to default locale.
 - **Layout**: Top-left LanguageButton, top-right GitHubButton, bottom-left ShareButton, bottom-right ThemeToggle. All receive `lang` and use `t()` for labels.
 
@@ -54,7 +55,7 @@ Monorepo: Astro frontend (static, GitHub Pages) + Node/Express backend (Docker, 
 ## Share
 
 - **ShareButton**: Fixed bottom-left. Mobile: Web Share API + Copy link + Show QR. Desktop: Copy link + Show QR. No Facebook/Twitter share buttons.
-- **QR codes**: Pre-generated at build (`npm run generate-qr` in prebuild). `public/qr/home-{lang}.svg`, `public/qr/projects-{slug}-{lang}.svg`. Path-based URLs (e.g. `https://portfolio.nickmarcha.com/no/projects/bio`).
+- **QR codes**: Pre-generated at build (`npm run generate-qr` in prebuild). `public/qr/home-{lang}.svg`, `public/qr/projects-{slug}-{lang}.svg`. Path-based URLs with a trailing slash (e.g. `https://portfolio.nickmarcha.com/no/projects/bio/`).
 - **QR overlay**: Full-screen modal; Language/GitHub/Theme buttons render underneath (lower z-index).
 
 ## ExternalLink (Live + Archived)

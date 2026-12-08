@@ -46,7 +46,7 @@ async function main() {
 	// Projects: 1 per project per language (path-based)
 	for (const slug of projectSlugs) {
 		for (const lang of LOCALES) {
-			const url = lang === "en" ? `${SITE}/projects/${slug}` : `${SITE}/${lang}/projects/${slug}`;
+			const url = lang === "en" ? `${SITE}/projects/${slug}/` : `${SITE}/${lang}/projects/${slug}/`;
 			const svg = await QRCode.toString(url, { type: "svg" });
 			fs.writeFileSync(path.join(outDir, `projects-${slug}-${lang}.svg`), svg);
 			console.log(`Generated projects-${slug}-${lang}.svg`);

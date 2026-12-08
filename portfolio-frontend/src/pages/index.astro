@@ -56,7 +56,7 @@ const siteDescription = t('siteDescription', lang);
 							description={content?.shortDescription ?? ''}
 							image={getProjectCardThumb(project)}
 							placeholder={getProjectCardPlaceholder(project)}
-							href={withLang(`/projects/${project.slug}`, lang)}
+							href={withLang(`/projects/${project.slug}/`, lang)}
 							slug={project.slug}
 							pixelArt={project.slug === 'bio'}
 							useIcon={project.slug === 'school-assignments'}

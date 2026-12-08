@@ -60,12 +60,23 @@ export function getPathWithoutLocale(url: URL): string {
 	return path;
 }
 
+/**
+ * Page paths end in "/": GitHub Pages answers /projects/bio with a redirect to
+ * /projects/bio/. Paths to files (anything with an extension, like .pdf) are left alone.
+ */
+export function withTrailingSlash(path: string): string {
+	const [, pathname, rest] = path.match(/^([^?#]*)(.*)$/) ?? ['', path, ''];
+	const last = pathname.split('/').pop() ?? '';
+	if (pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(last)) return path;
+	return `${pathname}/${rest}`;
+}
+
 /** Build path for a locale. For default (en), no prefix. For no/es, prefix with /no or /es */
 export function useTranslatedPath(lang: Locale) {
 	return function translatePath(path: string, targetLang: Locale = lang): string {
 		const clean = path === '/' ? '' : path.replace(/^\//, '');
-		if (targetLang === defaultLocale) return clean ? `/${clean}` : '/';
-		return `/${targetLang}${clean ? `/${clean}` : ''}`;
+		if (targetLang === defaultLocale) return withTrailingSlash(clean ? `/${clean}` : '/');
+		return withTrailingSlash(`/${targetLang}${clean ? `/${clean}` : ''}`);
 	};
 }
 

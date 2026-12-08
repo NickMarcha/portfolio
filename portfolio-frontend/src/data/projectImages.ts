@@ -11,6 +11,7 @@ import Wxuam7W from "../assets/images/Wxuam7W.png";
 import ninegFfLAO from "../assets/images/9gFfLAO.png";
 import dovreKamikaze from "../assets/images/dovre-kamikaze.png";
 import cardThumbHashes from "./cardThumbHashes.json";
+import { getPublicImageSize } from "./imageSize";
 
 // Made by scripts/make-card-thumbs.mjs, named by project slug.
 const thumbFiles = import.meta.glob<{ default: ImageMetadata }>("../assets/images/thumbs/*.webp", { eager: true });
@@ -26,20 +27,28 @@ const projectCardAssets: Record<string, ImageMetadata> = {
 	"school-assignments": ninegFfLAO,
 };
 
-const pathToResolvedSrc: Record<string, string> = {
-	"/icon-me.png": iconMe.src,
-	"/inkypen.jpg": inkypen.src,
-	"/Kriskogram.png": Kriskogram.src,
-	"/OsloOnTwoWheels.png": OsloOnTwoWheels.src,
-	"/images/xvYLPXT.png": xvYLPXT.src,
-	"/images/UgyJk8U.png": UgyJk8U.src,
-	"/images/Wxuam7W.png": Wxuam7W.src,
-	"/images/9gFfLAO.png": ninegFfLAO.src,
-	"/images/dovre-kamikaze.png": dovreKamikaze.src,
+const pathToAsset: Record<string, ImageMetadata> = {
+	"/icon-me.png": iconMe,
+	"/inkypen.jpg": inkypen,
+	"/Kriskogram.png": Kriskogram,
+	"/OsloOnTwoWheels.png": OsloOnTwoWheels,
+	"/images/xvYLPXT.png": xvYLPXT,
+	"/images/UgyJk8U.png": UgyJk8U,
+	"/images/Wxuam7W.png": Wxuam7W,
+	"/images/9gFfLAO.png": ninegFfLAO,
+	"/images/dovre-kamikaze.png": dovreKamikaze,
 };
 
 export function getProjectCardImage(project: IProjectData): string {
 	return projectCardAssets[project.slug]?.src ?? project.short.image;
+}
+
+/**
+ * Image for og:image / twitter:image. LinkedIn and Facebook don't reliably show WebP, so
+ * projects whose card image is WebP have a JPEG made from it (1200px wide, q82, with sharp).
+ */
+export function getProjectShareImage(project: IProjectData): string {
+	return project.short.ogImage ?? getProjectCardImage(project);
 }
 
 /**
@@ -67,14 +76,23 @@ export function getCardPlaceholderBySlug(slug: string): string | undefined {
 }
 
 export function resolveCarouselItemSrc(src: string): string {
-	return pathToResolvedSrc[src] ?? src;
+	return pathToAsset[src]?.src ?? src;
 }
 
-export function resolveCarouselItems(items: CarouselItem[]): CarouselItem[] {
+/**
+ * Points local carousel images at their built URL and adds their pixel size (from the
+ * bundled asset, or read from public/), so each <img> gets width/height and the page
+ * doesn't jump as images load.
+ */
+export function resolveCarouselItems<T extends CarouselItem>(items: T[]): T[] {
 	return items.map((item) => {
-		if (item.type === "image" && item.src.startsWith("/")) {
-			return { ...item, src: resolveCarouselItemSrc(item.src) };
-		}
-		return item;
+		if (item.type !== "image" || !item.src.startsWith("/")) return item;
+		const asset = pathToAsset[item.src];
+		const size = item.width && item.height ? { width: item.width, height: item.height } : asset ?? getPublicImageSize(item.src);
+		return {
+			...item,
+			src: asset?.src ?? item.src,
+			...(size && { width: size.width, height: size.height }),
+		};
 	});
 }

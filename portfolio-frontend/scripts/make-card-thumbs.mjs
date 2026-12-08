@@ -21,8 +21,8 @@ const hashFile = path.join(root, "src/data/cardThumbHashes.json");
 // slug -> source image, relative to portfolio-frontend/
 const CARDS = {
 	inkypen: "src/assets/images/inkypen.jpg",
-	bragi: "public/images/bragi/dashboard.png",
-	"d-scribe": "public/images/d-scribe/session.png",
+	bragi: "public/images/bragi/dashboard.webp",
+	"d-scribe": "public/images/d-scribe/session.webp",
 	kriskogram: "src/assets/images/Kriskogram.png",
 	"oslo-on-two-wheels": "src/assets/images/OsloOnTwoWheels.png",
 	"bachelors-project": "src/assets/images/xvYLPXT.png",
