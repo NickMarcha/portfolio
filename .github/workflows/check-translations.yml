@@ -1,0 +1,23 @@
+name: Check article translations
+
+# Warns (never fails) when the English "Seeing data" article or a figure caption has
+# changed since the Norwegian and Spanish translations were last brought up to date.
+# The changed paragraphs show up as warnings on the commit and in the run summary.
+on:
+  push:
+    paths:
+      - 'portfolio-frontend/src/articles/seeing-data/**'
+  pull_request:
+    paths:
+      - 'portfolio-frontend/src/articles/seeing-data/**'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Compare the English with the translated versions
+        run: node portfolio-frontend/scripts/check-translations.mjs --github
