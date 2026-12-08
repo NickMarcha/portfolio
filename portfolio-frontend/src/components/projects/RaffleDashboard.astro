@@ -1,32 +1,6 @@
 ---
 ---
 <div class="raffle-dashboard">
-	<p>
-		A web app which was used in a charity drive to gather raffle entries and roll them, and subsequently update a Google Spreadsheet Database. The entries were scraped from an ASPX website using node libraries Cheerio and Axios. A backend API was created using Express and NodeJS to handle the scraping and database updating as well as providing a JWT authenticated REST API for the front end to use. The charity drive has raised <span id="raffle-total" title="Fetched from API when available">…</span> USD so far!
-	</p>
-	<p>
-		<a href="https://www.againstmalaria.com/Fundraiser.aspx?FundraiserID=8960" target="_blank" rel="noopener noreferrer">Against Malaria Charity</a><br />
-		<a href="https://github.com/NickMarcha/RaffleDashboard" target="_blank" rel="noopener noreferrer">GitHub Repository for web app</a> (includes documentation)
-	</p>
+	<p>A web app which was used in a charity drive to gather raffle entries and roll them, and subsequently update a Google Spreadsheet Database. The entries were scraped from an ASPX website using node libraries Cheerio and Axios. A backend API was created using Express and NodeJS to handle the scraping and database updating as well as providing a JWT authenticated REST API for the front end to use. The fundraiser raised about $35,000 for the Against Malaria Foundation.</p>
+	<p><a href="https://www.againstmalaria.com/Fundraiser.aspx?FundraiserID=8960" target="_blank" rel="noopener noreferrer">Against Malaria Charity</a><br /><a href="/docs/raffle-dashboard">Operator instructions and setup diagram</a></p>
 </div>
-
-<script>
-	(async () => {
-		const el = document.getElementById('raffle-total');
-		if (!el) return;
-		const isLocal =
-			typeof window !== 'undefined' &&
-			(window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-		const apiUrl = isLocal ? 'http://localhost:3000' : 'https://api-portfolio.nickmarcha.com';
-		try {
-			const res = await fetch(`${apiUrl}/api/raffledashboardlatest`);
-			if (res.ok) {
-				const data = (await res.json()) as { donationTotal?: number };
-				el.textContent = Math.round(data.donationTotal ?? 0).toLocaleString('en-US');
-				el.title = '';
-			}
-		} catch {
-			// API not available, keep placeholder
-		}
-	})();
-</script>

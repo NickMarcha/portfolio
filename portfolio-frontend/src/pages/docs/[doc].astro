@@ -1,0 +1,83 @@
+---
+// Copies of READMEs and docs from private repositories, linked from the project pages.
+// English only; the project pages in every language link here.
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
+import WatermarkBackground from '../../components/WatermarkBackground.astro';
+import { getProjectContent, t } from '../../i18n';
+
+interface DocModule {
+	frontmatter: { title: string; description: string; project: string };
+	Content: any;
+}
+
+export function getStaticPaths() {
+	const docs = import.meta.glob<DocModule>('../../docs/*.md', { eager: true });
+	return Object.entries(docs).map(([file, mod]) => ({
+		params: { doc: file.split('/').pop()!.replace(/\.md$/, '') },
+		props: { mod },
+	}));
+}
+
+const { mod } = Astro.props as { mod: DocModule };
+const { title, description, project } = mod.frontmatter;
+const { Content } = mod;
+const projectTitle = getProjectContent(project, 'en')?.longTitle ?? project;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`${title} | ${t('siteTitle', 'en')}`} description={description} />
+	</head>
+	<body>
+		<WatermarkBackground />
+		<main>
+			<div class="home-block">
+				<a href={`/projects/${project}`} class="back-link">← {projectTitle}</a>
+			</div>
+			<article class="project-content-block doc">
+				<h1>{title}</h1>
+				<Content />
+			</article>
+		</main>
+		<Footer />
+		<ThemeToggle lang="en" />
+	</body>
+</html>
+
+<style>
+	.back-link {
+		text-decoration: none;
+		color: var(--primary);
+	}
+	.back-link:hover {
+		text-decoration: underline;
+	}
+	.doc h1 {
+		font-size: 2em;
+		margin-bottom: 1rem;
+	}
+	.doc :global(h2) {
+		font-size: 1.5em;
+		margin-top: 1.5em;
+	}
+	.doc :global(h3),
+	.doc :global(h4) {
+		font-size: 1.15em;
+		margin-top: 1.25em;
+	}
+	.doc :global(img) {
+		display: block;
+		margin: 0.75em 0;
+		border: 1px solid var(--border);
+	}
+	.doc :global(pre) {
+		font-size: 0.75em;
+		overflow-x: auto;
+	}
+	.doc :global(code) {
+		font-size: 0.9em;
+	}
+</style>

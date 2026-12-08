@@ -18,7 +18,7 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		react(),
-		sitemap(),
+		sitemap({ filter: (page) => !page.includes('/admin') }),
 	],
 	vite: {
 		// Cast: @tailwindcss/vite and Astro bundle different Vite versions, whose Plugin types

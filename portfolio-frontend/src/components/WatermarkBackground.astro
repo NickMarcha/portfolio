@@ -5,8 +5,8 @@ import {
 	getAllTagLabels,
 } from "../utils/watermark";
 
-const tagText = getAllTagLabels();
-const watermarkLines = buildWatermarkLines(tagText, "upper");
+const tagLabels = getAllTagLabels();
+const watermarkLines = buildWatermarkLines(tagLabels, "upper");
 const speedMin = 392;
 const speedMax = 784;
 ---

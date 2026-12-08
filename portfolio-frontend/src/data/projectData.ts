@@ -36,6 +36,31 @@ export const projectData: IProjectData[] = [
 		tags: [1, 0, 2, 3, 5, 6, 33, 34, 35, 16, 44, 45, 46, 43, 47, 48, 49],
 	},
 	{
+		slug: "bragi",
+		short: { image: "/images/bragi/dashboard.png" },
+		long: {
+			descriptionComponent: "",
+			carouselItems: [
+				{ type: "image", src: "/images/bragi/dashboard.png" },
+				{ type: "image", src: "/images/bragi/kvm-layout.png" },
+				{ type: "image", src: "/images/bragi/mobile.png" },
+			],
+		},
+		tags: [8, 60, 56, 0, 1, 57, 58, 59, 61, 62, 41],
+	},
+	{
+		slug: "d-scribe",
+		short: { image: "/images/d-scribe/session.png" },
+		long: {
+			descriptionComponent: "",
+			carouselItems: [
+				{ type: "image", src: "/images/d-scribe/session.png" },
+				{ type: "image", src: "/images/d-scribe/overview.png" },
+			],
+		},
+		tags: [63, 64, 2, 3, 65, 66, 67],
+	},
+	{
 		slug: "kriskogram",
 		short: { image: "/Kriskogram.png" },
 		long: {
@@ -55,7 +80,7 @@ export const projectData: IProjectData[] = [
 				{ type: "video", src: "/video/oslo-on-two-wheels.mp4" },
 			],
 		},
-		tags: [3, 4, 8, 12, 13, 14, 15, 17],
+		tags: [52, 13, 53, 54, 3, 8, 55, 17],
 	},
 	{
 		slug: "bachelors-project",

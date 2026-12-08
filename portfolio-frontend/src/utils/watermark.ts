@@ -15,9 +15,9 @@ function shuffleWords(words: string[], seed: number): string[] {
 	return result;
 }
 
-export function buildWatermarkLines(text: string, textCase: TextCase): string[] {
-	const rawWords = text.split(/\s+/).filter(Boolean);
-	const words = Array.from(new Set(rawWords));
+/** Tags are kept whole (multi-word tags like "Ludum Dare" stay together) and separated by " · ". */
+export function buildWatermarkLines(tags: string[], textCase: TextCase): string[] {
+	const words = Array.from(new Set(tags.filter(Boolean)));
 	if (words.length === 0) return [];
 	const transform =
 		textCase === "upper"
@@ -27,8 +27,8 @@ export function buildWatermarkLines(text: string, textCase: TextCase): string[] 
 				: (s: string) => s;
 	return Array.from({ length: 65 }, (_, i) => {
 		const shuffled = shuffleWords(words, i + 1);
-		const line = shuffled.join(" ");
-		return (transform(line) + " ").repeat(5);
+		const line = shuffled.join(" · ");
+		return (transform(line) + " · ").repeat(5);
 	});
 }
 
@@ -42,7 +42,7 @@ export function getLineAnimationDuration(
 	return min + frac * (max - min);
 }
 
-export function getAllTagLabels(): string {
+export function getAllTagLabels(): string[] {
 	const tagIds = new Set<number>();
 	for (const project of projectData) {
 		for (const id of project.tags) {
@@ -53,5 +53,5 @@ export function getAllTagLabels(): string {
 		.map((id) => getTagLabel(id))
 		.filter(Boolean)
 		.sort();
-	return labels.join(" ");
+	return labels;
 }

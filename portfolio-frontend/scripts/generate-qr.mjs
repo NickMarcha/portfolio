@@ -17,6 +17,8 @@ const LOCALES = ["en", "no", "es"];
 const projectSlugs = [
 	"bio",
 	"inkypen",
+	"bragi",
+	"d-scribe",
 	"kriskogram",
 	"oslo-on-two-wheels",
 	"bachelors-project",

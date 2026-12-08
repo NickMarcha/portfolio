@@ -1,9 +1,21 @@
 ---
+import { getLangFromUrl, t } from '../i18n';
+
 const today = new Date();
+const lang = getLangFromUrl(Astro.url);
+// Norwegian CV on /no pages; English on the English and Spanish pages.
+const cvHref = lang === 'no' ? '/cv/Nicolas-Marchant-Mjos-CV-no.pdf' : '/cv/Nicolas-Marchant-Mjos-CV-en.pdf';
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Nick Marcha.
+	<p class="footer-links">
+		<a href={cvHref} target="_blank" rel="noopener">{t('footerCv', lang)}</a>
+		<span aria-hidden="true">·</span>
+		<a href="mailto:nicolasmmjoes@outlook.com">nicolasmmjoes@outlook.com</a>
+		<span aria-hidden="true">·</span>
+		<a href="https://github.com/NickMarcha" target="_blank" rel="noopener noreferrer">GitHub</a>
+	</p>
+	<p class="footer-copy">&copy; {today.getFullYear()} Nick Marcha.</p>
 </footer>
 <style>
 	footer {
@@ -11,5 +23,15 @@ const today = new Date();
 		background: var(--bg);
 		color: var(--text-muted);
 		text-align: center;
+		font-size: 0.85em;
+	}
+	footer p {
+		margin: 0 0 0.25em 0;
+	}
+	.footer-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25em 0.6em;
 	}
 </style>
