@@ -11,7 +11,7 @@ const cvHref = lang === 'no' ? '/cv/Nicolas-Marchant-Mjos-CV-no.pdf' : '/cv/Nico
 	<p class="footer-links">
 		<a href={cvHref} target="_blank" rel="noopener">{t('footerCv', lang)}</a>
 		<span aria-hidden="true">·</span>
-		<a href="mailto:nicolasmmjoes@outlook.com">nicolasmmjoes@outlook.com</a>
+		<Fragment set:html={'<!--email_off--><a href="mailto:nicolasmmjoes@outlook.com">nicolasmmjoes@outlook.com</a><!--/email_off-->'} />
 		<span aria-hidden="true">·</span>
 		<a href="https://github.com/NickMarcha" target="_blank" rel="noopener noreferrer">GitHub</a>
 	</p>
